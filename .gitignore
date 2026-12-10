@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Test, lint & type check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw, interim, and processed datasets (never commit raw business data or filenames)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/README.md
+!data/**/.gitkeep
+
+# Large tabular files and binary model artifacts across the repo
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.bin
+*.model
+*.cbm
+*.npy
+*.npz
+*.zip
+*.tar.gz
+*.7z
+
+# Local worktrees & temporary outputs
+.worktrees/
+*.log
+*.tmp
+
+# Environment & secrets
+.env
+.env.*
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
