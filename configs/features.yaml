@@ -1,0 +1,47 @@
+version: 2
+
+valve_switch_delta_pct: 2.0
+valve_frequent_switch_count: 3
+steady_valve_stability_limit_pct: 2.0
+p4b_early_window_sec: 30.0
+
+rolling:
+  windows: [5, 10, 20]
+  min_history: 3
+  normal_scale: 1.4826
+  export: robust_z_and_delta
+  delta_features:
+    - temp_P2A_mean_c
+    - temp_P2A_rebound_c
+    - temp_P2B_mean_c
+    - temp_P3A_mean_abs_step_c
+    - temp_P3B_mean_c
+    - temp_P3B_mean_abs_step_c
+    - temp_steady_mean_c
+    - temp_P4A_rise_c
+    - temp_P4A_peak_c
+    - temp_B_min_c
+    - temp_P4B_mean_c
+    - temp_P4B_early_rise_c
+    - valve_steady_std_pct
+    - pressure_steady_std_bar
+    - pressure_P4A_decay_to_zero_floor_s
+    - cross_steady_valve_to_pressure_std_ratio
+  mad_floor_by_group:
+    temperature_levels: 0.03
+    temperature_mean_abs_steps: 0.0001
+    temperature_slopes: 0.0001
+    valve_levels_and_std: 0.02
+    valve_rates: 0.002
+    pressure_levels_and_std: 0.0005
+    pressure_rates_and_trends: 0.00001
+    correlations: 0.001
+    durations_and_peak_times: 1.0
+    mechanical_ratio: 0.1
+
+outputs:
+  parquet: data/processed/cu412_wide_features.parquet
+  schema_json: data/processed/feature_schema.json
+  audit_json: data/processed/dataset_build_audit.json
+  parquet_engine: pyarrow
+  compression: zstd

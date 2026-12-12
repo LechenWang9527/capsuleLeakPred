@@ -1,0 +1,21 @@
+﻿ M src/capsule_leak_pred/data/__init__.py
+ M src/capsule_leak_pred/features/__init__.py
+?? configs/data.yaml
+?? configs/features.yaml
+?? configs/segmentation.yaml
+?? docs/HANDOFF_TO_GPT.md
+?? docs/plans/
+?? link.txt
+?? reports/cu412_eda_v1/
+?? scripts/build_feature_table.py
+?? scripts/plot_leak_case_comparison.py
+?? scripts/plot_release_phase_zoom.py
+?? scripts/plot_single_tire_phases.py
+?? scripts/validate_ratio_segmentation.py
+?? src/capsule_leak_pred/data/raw_io.py
+?? src/capsule_leak_pred/data/segmentation.py
+?? src/capsule_leak_pred/features/phase_sensor.py
+?? src/capsule_leak_pred/features/rolling.py
+?? src/capsule_leak_pred/features/table.py
+?? tests/test_raw_io_and_features.py
+?? tests/test_segmentation_invariance.py

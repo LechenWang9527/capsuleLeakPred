@@ -1,0 +1,121 @@
+{
+  "valid_timeseries_workbooks": 20,
+  "invalid_timeseries_workbooks": 1,
+  "label_workbooks": 1,
+  "numeric_barcode_observations": 3505,
+  "unique_numeric_barcodes": 3505,
+  "complete_cycles_detected": 3503,
+  "unique_barcodes_without_detected_cycle": 2,
+  "normal_reference_cycles": 3498,
+  "confirmed_leaks": 1,
+  "fc60_barcode_matches_all_machine_rows": 1,
+  "fc60_barcode_matches_same_machine_rows": 1,
+  "excluded_after_detection": {
+    "main_pulse_crosses_pressure_recording_break": 2,
+    "phase_segmentation_failed": 2
+  },
+  "normal_vacuum_capped": 158,
+  "normal_post_process_change": 362,
+  "excluded_cycle_details": [
+    {
+      "reason": "main_pulse_crosses_pressure_recording_break",
+      "duration_sec": 87442.824
+    },
+    {
+      "reason": "phase_segmentation_failed",
+      "duration_sec": 652.026
+    },
+    {
+      "reason": "phase_segmentation_failed",
+      "duration_sec": 669.246
+    },
+    {
+      "reason": "main_pulse_crosses_pressure_recording_break",
+      "duration_sec": 58287.948
+    }
+  ],
+  "pressure_recording_break_cutoff_sec": 300.0,
+  "normal_min_main_duration_sec": 646.092,
+  "normal_max_main_duration_sec": 756.267,
+  "leak_start": "2026-12-07 01:45:57",
+  "leak_qc_class": "X/",
+  "leak_duration_sec": 653.22,
+  "leak_phase_bounds": {
+    "P0": {
+      "start_s": -43,
+      "last_sample_s": -1,
+      "n_samples": 43
+    },
+    "P1": {
+      "start_s": 0,
+      "last_sample_s": 26,
+      "n_samples": 27
+    },
+    "P2A": {
+      "start_s": 27,
+      "last_sample_s": 111,
+      "n_samples": 85
+    },
+    "P2B": {
+      "start_s": 112,
+      "last_sample_s": 267,
+      "n_samples": 156
+    },
+    "P3A": {
+      "start_s": 268,
+      "last_sample_s": 533,
+      "n_samples": 266
+    },
+    "P3B": {
+      "start_s": 534,
+      "last_sample_s": 644,
+      "n_samples": 111
+    },
+    "P4A": {
+      "start_s": 645,
+      "last_sample_s": 677,
+      "n_samples": 33
+    },
+    "B": {
+      "start_s": 678,
+      "last_sample_s": 703,
+      "n_samples": 26
+    },
+    "P4B": {
+      "start_s": 704,
+      "last_sample_s": 740,
+      "n_samples": 37
+    }
+  },
+  "phase_grid_step_sec": 1,
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyyaml": "6.0.4",
+  "top3_false_alarms_by_workflow_period": {
+    "temp_P3A_mean_abs_step_c": {
+      "before_change": 42,
+      "after_change": 12
+    },
+    "temp_P4A_relative_to_cycle_min_mean_c": {
+      "before_change": 46,
+      "after_change": 17
+    },
+    "temp_P3B_mean_abs_step_c": {
+      "before_change": 13,
+      "after_change": 4
+    }
+  },
+  "p4a_rise_gt_20_n": 0,
+  "p4a_rise_gt_20_rate": 0.0,
+  "p4a_observed_rise_c": 45.0,
+  "normal_feature_matrix_nonfinite": 0,
+  "leak_feature_vector_nonfinite": 0,
+  "candidate_features": 257,
+  "features_by_channel": {
+    "temp": 125,
+    "valve": 67,
+    "pressure": 57,
+    "cross": 8
+  }
+}

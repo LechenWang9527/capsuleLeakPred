@@ -1,0 +1,111 @@
+# Dynamic single-tire cycle & 9-phase segmentation configuration (dimensionless ratios & window rules).
+# Strict rule: No hardcoded physical bar thresholds in core code.
+
+channels:
+  pressure: "PressureInBladder_Actual"
+  valve: "PercentageControlValveOpenPressureInBladder_Actual"
+  temp: "TemperatureLeakyBladder_Actual"
+  barcode: "Barcode_Actual"
+  good_quality_tokens: ["good", "192", "ok", "true", "1"]
+
+cycle_detection:
+  # Adaptive coarse pulse anchor: P_anchor = anchor_peak_ratio * median(upper-envelope pressure peaks)
+  anchor_peak_ratio: 0.12
+  # Percentile of pressure values above half-max used to estimate nominal peak pressure across dataset
+  peak_estimate_percentile: 90.0
+  min_cycle_duration_sec: 100.0
+  # Valid numeric barcode binding window relative to t_cure_start (s)
+  barcode_window_pre_sec: 90.0
+  barcode_window_post_sec: 60.0
+  # Gap threshold (s) separating normal continuous production from downtime / maintenance
+  downtime_gap_sec: 300.0
+  # Hard rejection limits for pressure pulses containing a historian recording break.
+  max_recording_gap_in_pulse_sec: 120.0
+  max_pulse_duration_sec: 1800.0
+  # Numeric identifiers are the production Historian convention; tests may override this pattern.
+  barcode_pattern: "\\d+"
+  # Minimum data margin (s) after t_cure_end required to keep trailing cycle at dataset end
+  min_tail_margin_sec: 75.0
+
+resampling:
+  grid_pre_sec: 90
+  grid_post_sec: 150
+  dt_sec: 1
+
+reference_scales:
+  # First fraction of main curing pulse [0, high_p_front_fraction * dur] used to compute P_high (P95)
+  high_p_front_fraction: 0.40
+  high_p_percentile: 95.0
+  # Window before main pulse end [dur + mid_p_window_start_offset, dur + mid_p_window_end_offset] for p_mid_ratio
+  mid_p_window_start_offset_sec: -50
+  mid_p_window_end_offset_sec: -10
+  # Window [v_shape_window_start_sec, v_shape_window_end_sec] for V_shape (P95 of valve opening)
+  v_shape_window_start_sec: -80
+  v_shape_window_end_sec: 40
+  v_shape_percentile: 95.0
+  min_p_high: 1.0e-3
+  min_v_shape: 1.0
+
+phases:
+  p0_shaping:
+    search_start_sec: -80
+    search_end_sec: -10
+    valve_ratio_thresh: 0.50
+    default_start_sec: -45.0
+    max_start_sec: -5.0
+
+  p1_pressurize:
+    search_end_sec: 120
+    p_norm_thresh: 0.96
+    steady_window_sec: 5
+    max_rise_ratio: 0.015
+
+  p2a_highp_cool:
+    nominal_duration_sec: 85.0
+    min_gap_before_ramp_sec: 15.0
+
+  p2b_highp_steady:
+    # Search from t_high + min_offset_from_high_sec up to dur - min_before_end_sec
+    min_offset_from_high_sec: 40
+    min_before_end_sec: 150
+    slope_window_sec: 10
+    min_drop_ratio: 0.008
+    max_p_norm: 0.992
+
+  p3a_ramp_down:
+    min_offset_from_ramp_sec: 20
+    min_before_end_sec: 25
+    mid_band_margin_ratio: 0.015
+    hold_check_window_sec: 15
+    max_hold_drop_ratio: 0.010
+    min_mid_fraction_of_ref: 0.85
+
+  p3b_midp_hold:
+    # Search backward/forward near main pulse end for valve closed + pressure breaking below mid-hold band
+    search_pre_end_sec: 60
+    search_post_end_sec: 10
+    valve_closed_pct: 0.5
+    mid_break_fraction: 0.92
+    fallback_pre_end_sec: 5.0
+
+  p4a_exhaust:
+    min_offset_from_exh_sec: 15
+    max_offset_from_exh_sec: 70
+    zero_floor_ratio: 0.010
+    valve_closed_pct: 0.5
+    valve_lift_pct: 3.0
+    no_unload_bump_post_zero_settle_sec: 5.0
+
+  bump_unload:
+    max_bump_search_sec: 55
+    valve_closed_pct: 0.5
+    bump_zero_floor_ratio: 0.002
+    # Auto-close offset (s) after valve closes if severe leak prevents pressure bump
+    no_bump_fallback_offset_sec: 3.0
+
+  p4b_vacuum:
+    min_offset_from_vac_sec: 10
+    max_offset_from_vac_sec: 80
+    next_valve_ratio_thresh: 0.50
+    # Median vacuum window fallback (s) when followed by downtime / dataset end
+    downtime_fallback_duration_sec: 37.0
