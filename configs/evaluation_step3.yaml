@@ -1,0 +1,56 @@
+version: 1
+inputs:
+  parquet: data/processed/cu412_wide_features.parquet
+  schema: data/processed/feature_schema.json
+  cache: data/interim/channels_cache
+  workcenter: CU412
+outputs:
+  experiments: experiments/cu412_step3_v1
+  figures: reports/figures
+  prefix: cu412_step3_v1
+split:
+  december_cutoff: "2026-12-01"
+  post_shift_cutoff: "2026-12-04"
+  warmup_min_history: 3
+  early_run_max_cycles: 10
+windows: [5, 10, 20]
+audit_cycles: [3, 1955]
+tails: [0.99, 0.995]
+rules:
+  extreme: 0.999
+  delta_floor_c: 4.0
+  warm_buffer_c: 2.0
+  pressure_drop_bar: 0.5
+  severe_drop_bar: 1.0
+  decay_bar_per_s: 0.002
+  valve_mean_pp: 4.0
+  valve_std_pp: 1.0
+shrinkage: 0.1
+online:
+  horizon_s: 600
+  heat_start_s: 120
+  mechanical_start_s: 140
+  mechanical_stop_s: 250
+  persistence_s: 10
+  heat_buffer_c: 2.0
+  pressure_buffer_bar: 0.5
+  valve_buffer_pp: 3.0
+  high_bar: 16.0
+  cool_s: 85
+  ramp_bar: 16.4
+  mid_bar: 12.1
+stress:
+  thermal: [0.10, 0.20, 0.35, 0.50, 0.75, 1.00]
+  pressure: [-0.5, -1.0, -2.0, -3.0]
+  valve: [3, 6, 10, 15]
+  decay_interval_s: 150
+  valve_sag_bar: -0.3
+  valve_std_fraction: 0.5
+  recall_target: 0.95
+plot:
+  dpi: 150
+  target_per_1000: 5
+  colors: ["#0072B2", "#D55E00", "#009E73", "#73528C"]
+  text: "#203449"
+  grid: "#DEE5EB"
+  bg: "#FFFFFF"

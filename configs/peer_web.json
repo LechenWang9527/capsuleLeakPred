@@ -1,0 +1,6 @@
+{
+  "channels": [
+    {"id": "exa_web", "executable": "E:\\apps\\Python\\Scripts\\agent-reach.exe"},
+    {"id": "ddgs_web", "executable": "E:\\apps\\Python\\python.exe"}
+  ]
+}

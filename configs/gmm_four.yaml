@@ -1,0 +1,26 @@
+inputs:
+  parquet: data/processed/cu412_wide_features.parquet
+  schema: data/processed/feature_schema.json
+output: experiments/cu412_gmm_four_v1
+split:
+  start: "2026-11-01"
+  calibration: "2026-11-21"
+  december_cutoff: "2026-12-01"
+  post_shift_cutoff: "2026-12-04"
+  end: "2027-01-01"
+  warmup_min_history: 3
+  early_run_max_cycles: 10
+windows: [5, 10, 20]
+shrinkage: 0.1
+threshold_quantile: 0.995
+gmm:
+  floor: 0.01
+  tol: 0.000001
+  max_iter: 500
+stress:
+  thermal: [0.10, 0.20, 0.35, 0.50, 0.75, 1.00]
+  pressure: [-0.5, -1.0, -2.0, -3.0]
+  valve: [3, 6, 10, 15]
+  decay_interval_s: 150
+  valve_sag_bar: -0.3
+  valve_std_fraction: 0.5

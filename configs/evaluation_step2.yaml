@@ -1,0 +1,99 @@
+version: 1
+
+inputs:
+  parquet_path: data/processed/cu412_wide_features.parquet
+  schema_path: data/processed/feature_schema.json
+
+outputs:
+  experiments_dir: experiments/cu412_step2_v1
+  figures_dir: reports/figures
+
+temporal_split:
+  december_cutoff: "2026-12-01"
+  post_shift_cutoff: "2026-12-04"
+  warmup_min_history: 3
+  early_run_max_cycles: 10
+
+calibration:
+  primary_quantile: 0.99
+  tail_quantile: 0.995
+  two_sided_low_quantile: 0.005
+  two_sided_high_quantile: 0.995
+  dual_gate_nov_delta_quantile: 0.95
+
+rolling:
+  windows: [5, 10, 20]
+
+features:
+  two_sided_features:
+    - temp_P4B_early_rise_c
+    - temp_P4B_early_rise_slope_c_per_s
+  dual_gate_min_delta:
+    temp_P2A_mean_c: 1.0
+    temp_P2A_rebound_c: 1.0
+    temp_P2B_mean_c: 1.0
+    temp_P3A_mean_abs_step_c: 0.004
+    temp_P3B_mean_c: 1.0
+    temp_P3B_mean_abs_step_c: 0.004
+    temp_steady_mean_c: 1.0
+    temp_P4A_rise_c: 1.5
+    temp_P4A_peak_c: 1.5
+    temp_B_min_c: 1.5
+    temp_P4B_mean_c: 5.0
+    temp_P4B_early_rise_c: 5.0
+    valve_steady_std_pct: 0.5
+    pressure_steady_std_bar: 0.015
+    pressure_P4A_decay_to_zero_floor_s: 2.0
+    cross_steady_valve_to_pressure_std_ratio: 0.25
+
+phenotyping:
+  top_n_per_lens: 30
+  audit_export_limit: 200
+  mad_floor_tolerance_factor: 1.25
+  quantization_steady_delta_c: 1.5
+  outlier_probe_features:
+    - temp_P2A_mean_c
+    - temp_P2A_rebound_c
+    - temp_P2B_mean_c
+    - temp_P3A_mean_abs_step_c
+    - temp_P3B_mean_c
+    - temp_P3B_mean_abs_step_c
+    - temp_steady_mean_c
+    - temp_P4A_rise_c
+    - temp_P4A_peak_c
+    - temp_B_min_c
+    - temp_P4B_mean_c
+    - temp_P4B_early_rise_c
+    - valve_steady_std_pct
+    - pressure_steady_std_bar
+    - pressure_P4A_decay_to_zero_floor_s
+    - cross_steady_valve_to_pressure_std_ratio
+  step_noise_probes:
+    - temp_P3A_mean_abs_step_c
+    - temp_P3B_mean_abs_step_c
+    - temp_P2A_rebound_c
+    - valve_steady_std_pct
+    - pressure_steady_std_bar
+    - cross_steady_valve_to_pressure_std_ratio
+  stop_boundary_probes:
+    - temp_B_min_c
+    - temp_P4B_mean_c
+    - temp_P4B_early_rise_c
+    - pressure_P4A_decay_to_zero_floor_s
+  p4b_local_probes:
+    - temp_B_min_c
+    - temp_P4B_mean_c
+    - temp_P4B_early_rise_c
+
+plotting:
+  dpi: 180
+  palette:
+    navy: "#1f4e79"
+    orange: "#e69f00"
+    sky: "#56b4e9"
+    bluish_green: "#009e73"
+    vermilion: "#d55e00"
+    slate: "#64748b"
+    dark_text: "#0f172a"
+    grid: "#e2e8f0"
+    bg: "#ffffff"
