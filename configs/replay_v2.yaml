@@ -1,0 +1,80 @@
+version: 2
+study: joint_selection_v2
+seed: 42
+
+core_config_path: configs/joint_core.yaml
+
+v1_outputs:
+  experiments_dir: experiments/joint_selection_v1
+  baseline_cycle_scores_parquet: experiments/joint_selection_v1/baseline_cycle_scores.parquet
+  attribution_cycle_decisions_parquet: experiments/joint_selection_v1/attribution/cycle_decisions_frozen.parquet
+
+outputs:
+  experiments_dir: experiments/joint_selection_v2
+  e0_subdir: e0_check
+  truncated_samples_subdir: truncated_samples
+  replay_subdir: full_replay_v2
+
+replay_v2:
+  interface_version: joint_v2.0
+  arrival_delay_s: 0.0
+  arrival_time_mode: simulated_zero_delay_device_time
+  arrival_time_is_simulated: true
+  a_rt_max_tau_s: 20
+  a_rt_late_max_tau_s: 30
+  fallback_max_tau_s: 20
+  prefix_cutoffs_s: [0, 5, 10, 15, 20, 25, 30]
+  raw_corruption_sample_per_archetype: 2
+  cu308_bug_check:
+    machine: CU308
+    config_id: D_temp_pc3_joint
+    cutoffs_s: [10, 20, 30]
+    expected_v1:
+      "10":
+        buggy_full_first_hit: 0
+        buggy_full_scorable_norm: 150
+        trunc_first_hit: 2
+        trunc_scorable_norm: 1362
+      "20":
+        buggy_full_first_hit: 5
+        buggy_full_scorable_norm: 1472
+        trunc_first_hit: 6
+        trunc_scorable_norm: 1941
+      "30":
+        buggy_full_first_hit: 6
+        buggy_full_scorable_norm: 1941
+        trunc_first_hit: 6
+        trunc_scorable_norm: 1941
+
+e1_threshold_defaults:
+  alpha: 0.005
+  min_cal_rank_n: 199
+  window_w: 200
+  sensitivity_windows: [50, 100]
+  upper_quantile: 0.95
+  quantile_method: linear
+  quarantine_alarms: true
+  quarantine_unscorable: true
+
+e2_e3_residual_defaults:
+  cusum_tolerance_k: 0.5
+  max_valid_gap_s: 15.0
+  ridge_alpha: 1.0
+  scale_floor: 0.25
+
+e4_regime_defaults:
+  short_window_w: 200
+  regime_bounds_q_low: 0.01
+  regime_bounds_q_high: 0.99
+  regime_min_deviating_metrics: 2
+  candidate_window_n: 5
+  candidate_min_deviating_cycles: 3
+  regime_check_features:
+    - p1_pressurize_dur_s
+    - p1_plateau_pressure_bar
+    - p3b_hold_pressure_bar
+
+routes_v2_modules:
+  threshold_v2: capsule_leak_pred.models.threshold_v2
+  residual_v2: capsule_leak_pred.models.residual_v2
+  regime_v2: capsule_leak_pred.models.regime_v2

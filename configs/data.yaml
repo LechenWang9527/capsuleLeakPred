@@ -1,6 +1,8 @@
 raw_dir: data/raw
 cache_dir: data/interim/channels_cache
 recursive: true
+exclude_subdirs:
+  - CU308
 max_workers: 8
 hash_chunk_bytes: 1048576
 cache_schema_version: 2

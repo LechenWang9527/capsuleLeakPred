@@ -1,0 +1,217 @@
+version: 1
+seed: 42
+
+inputs:
+  segmentation_config: configs/segmentation.yaml
+  cu308:
+    workcenter: CU308
+    cycle_index_parquet: data/interim/cu308/cu308_cycle_index.parquet
+    channels_cache: data/interim/cu308_channels_cache
+    proxy_pressure_tag: PressureInBladder_Setpoint
+    proxy_is_setpoint: true
+  cu412:
+    workcenter: CU412
+    features_parquet: data/processed/cu412_wide_features.parquet
+    channels_cache: data/interim/channels_cache
+    proxy_pressure_tag: PressureInBladder_Actual
+    proxy_is_setpoint: false
+
+outputs:
+  experiments_dir: experiments/online_p4a_v1
+
+splits:
+  plant_timezone: Asia/Singapore
+  cu308:
+    start_date: "2026-11-01"
+    eval_start_date: "2026-11-09"
+    end_date: "2026-12-01"
+    fit_count: 500
+    cal_count: 253
+    eval_count: 1945
+  cu412:
+    start_date: "2026-11-01"
+    cal_start_date: "2026-11-21"
+    eval_start_date: "2026-12-01"
+    post_shift_cutoff: "2026-12-04"
+    end_date: "2027-01-01"
+
+detector:
+  max_hold_sec: 60.0
+  proxy_max_hold_sec: 400.0
+  recording_break_gap_sec: 120.0
+  min_confirm_samples: 2
+  min_confirm_span_s: 5.0
+  scale_floor_c: 1.0
+  mad_scale_factor: 1.4826
+
+  depress_onset:
+    min_elapsed_dur_frac: 0.65
+    max_cure_scan_s: 1200
+    high_on_ratio: 0.90
+    ramp_min_offset_s: 20
+    ramp_drop_ratio: 0.95
+    mid_band_margin: 0.05
+    mid_min_ratio: 0.20
+    mid_break_fraction: 0.92
+    valve_closed_pct: 0.5
+    break_confirm_s: 2
+    anchor_peak_ratio: 0.12
+    bump_min_tau_s: 15
+    p_low_ratio: 0.05
+    valve_lift_pct: 3.0
+    bump_close_vac_delay_s: 3
+    bump_close_max_delay_s: 10
+    next_shape_min_vac_offset_s: 10
+    next_shape_fallback_tau_s: 55
+    next_shape_valve_ratio: 0.50
+    v_shape_window_start_s: -80
+    v_shape_window_end_s: 40
+    v_shape_percentile: 95.0
+    min_v_shape: 1.0
+    high_front_fraction: 0.40
+    high_percentile: 95.0
+    mid_ref_start_offset_s: -50
+    mid_ref_end_offset_s: -10
+
+  early:
+    max_horizon_s: 720
+    min_fit_support_frac: 0.50
+    upper_scale_quantile: 0.95
+
+  tail:
+    pre_window_sec: 30.0
+    history_k: 5
+    history_min_cycles: 3
+    history_max_buffer: 30
+    min_fit_support_frac: 0.50
+    feature_norm_quantile: 0.99
+    tail_max_tau_s: 100
+    p4b_max_duration_s: 37
+    no_bump_max_tau_s: 70
+
+p4a_features:
+  pre_window_sec: 30.0
+  max_hold_sec: 60.0
+  min_slope_dt_sec: 0.5
+  min_span_sec: 1.0
+  pos_dur_margin_c: 0.5
+  traj_half_window_sec: 3.0
+  traj_min_bin_samples: 10
+  traj_max_tau_sec: 60
+  candidates:
+    - max_rise_c
+    - net_rise_c
+    - mean_rise_c
+    - p4a_internal_delta_c
+    - robust_slope_c_per_s
+    - max_adj_rise_rate_c_per_s
+    - pos_excess_area_cs
+    - pos_excess_dur_s
+    - persist_second_rise_c
+    - persist_pos_step_frac
+    - traj_delta_dev_max_c
+    - traj_abs_dev_max_c
+    - t_pre_temp_c
+
+md_model:
+  shrinkage_method: ledoit_wolf
+  min_shrinkage: 0.05
+  max_shrinkage: 1.0
+  min_feature_std: 1.0e-8
+  cone_max_iter: 200
+  cone_tol: 1.0e-11
+
+calibration:
+  branch_order_stat_quantile: 0.9975
+  joint_order_stat_quantile: 0.9975
+  wilson_z: 1.959963984540054
+  target_fa_per_1000: 5.0
+  event_gap_sec: 21600.0
+
+online_p4a:
+  group_a_features:
+    - mean_rise_c
+    - traj_abs_dev_max_c
+  base_2d_features:
+    - mean_rise_c
+    - traj_delta_dev_max_c
+  expanded_3d_features:
+    - mean_rise_c
+    - traj_delta_dev_max_c
+    - robust_slope_c_per_s
+  expanded_4d_features:
+    - mean_rise_c
+    - traj_delta_dev_max_c
+    - robust_slope_c_per_s
+    - persist_second_rise_c
+  online_p4a_cap_quantile: 0.99
+  online_p4a_min_cap_tau_sec: 20.0
+  online_p4a_max_tau_sec: 60.0
+  progress_bins_sec:
+    - [0.0, 12.0]
+    - [12.0, 24.0]
+    - [24.0, 60.0]
+  min_bucket_samples_2d: 10
+  min_bucket_samples_expanded: 15
+  expanded_min_span_sec: 5.0
+  expanded_max_pair_abs_corr: 0.92
+  expanded_max_cond_number: 30.0
+  score_norm_quantile: 0.95
+  score_norm_floor: 0.5
+  cycle_scale_quantile: 0.99
+  strong_scale_mult: 1.15
+  global_strong_scale_mult: 1.15
+  min_confirm_samples: 2
+  min_confirm_span_s: 5.0
+  max_confirm_gap_sec: 60.0
+
+  context:
+    pre_trend_window_sec: 120.0
+    pre_trend_min_span_sec: 5.0
+    pre_proc_start_offset_s: -60.0
+    pre_proc_end_offset_s: -10.0
+    pre_proc_step_s: 5.0
+    pre_high_end_offset_s: -30.0
+    pre_high_percentile: 95.0
+    feature_names:
+      - t_pre_temp_c
+      - pre_temp_slope_c_per_min
+      - depress_rel_s
+      - pre_pressure_mid_bar
+      - pre_pressure_high_bar
+      - pre_valve_mean_pct
+    min_feature_std: 1.0e-3
+    min_fit_coverage: 0.80
+    const_guard_rel_tol: 0.05
+    const_guard_abs_tol:
+      t_pre_temp_c: 2.0
+      pre_temp_slope_c_per_min: 1.0
+      depress_rel_s: 20.0
+      pre_pressure_mid_bar: 0.5
+      pre_pressure_high_bar: 0.5
+      pre_valve_mean_pct: 5.0
+    gmm_max_components: 4
+    gmm_min_cluster_samples: 30
+    gmm_min_cluster_frac: 0.05
+    gmm_min_cluster_p4a_cycles: 25
+    gmm_reg_covar: 0.02
+    gmm_n_init: 6
+    gmm_max_iter: 200
+    gmm_tol: 1.0e-6
+    gmm_bic_min_improvement: 10.0
+    log_density_quantile: 0.005
+
+  recent:
+    history_k: 20
+    min_cycles: 5
+    max_buffer: 40
+    context_bandwidth: 2.0
+    recency_decay: 0.92
+    max_shift_std: 1.5
+    admit_max_frozen_unified_score: 1.0
+    pending_regime_min_cycles: 3
+
+  diagnosis:
+    pre_level_low_q: 0.01
+    pre_level_high_q: 0.99
+    rel_rise_high_q: 0.99

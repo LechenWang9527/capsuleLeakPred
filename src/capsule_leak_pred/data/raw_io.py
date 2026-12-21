@@ -27,6 +27,7 @@ import pandas as pd
 LOGGER = logging.getLogger(__name__)
 
 TAG_PRESSURE = "PressureInBladder_Actual"
+TAG_PRESSURE_SETPOINT = "PressureInBladder_Setpoint"
 TAG_VALVE = "PercentageControlValveOpenPressureInBladder_Actual"
 TAG_TEMP = "TemperatureLeakyBladder_Actual"
 TAG_BARCODE = "Barcode_Actual"
@@ -555,10 +556,19 @@ def _discover_workbooks(
     raw_dir: Path | str,
     chunk_bytes: int,
     recursive: bool = True,
+    exclude_subdirs: Sequence[str] = (),
 ) -> Tuple[List[SourceEntry], int]:
     root = Path(raw_dir)
+    excluded = {str(item).strip().casefold() for item in exclude_subdirs if str(item).strip()}
     candidates = root.rglob("*.xlsx") if recursive else root.glob("*.xlsx")
-    paths = sorted(candidates, key=lambda path: path.as_posix().casefold())
+    paths = sorted(
+        (
+            path
+            for path in candidates
+            if not (excluded & {part.casefold() for part in path.relative_to(root).parts[:-1]})
+        ),
+        key=lambda path: path.as_posix().casefold(),
+    )
     if not paths:
         raise FileNotFoundError("No .xlsx workbooks found under the configured raw data directory")
     entries: List[SourceEntry] = []
@@ -887,7 +897,13 @@ def _prepare_inputs(
     cache_root = _cache_root(raw_cfg)
 
     recursive = bool(raw_cfg.get("recursive", True))
-    entries, duplicate_count = _discover_workbooks(raw_dir, chunk_bytes, recursive)
+    exclude_subdirs = tuple(str(item) for item in raw_cfg.get("exclude_subdirs", ()))
+    entries, duplicate_count = _discover_workbooks(
+        raw_dir,
+        chunk_bytes,
+        recursive,
+        exclude_subdirs=exclude_subdirs,
+    )
     catalogue = _read_catalogue(cache_root)
     unknown_entries = [entry for entry in entries if entry.digest not in catalogue]
     parsed_unknown = _parse_entries(
@@ -1104,7 +1120,13 @@ def load_fc60_labels(raw_dir: Path | str, *, cfg: Mapping[str, Any]) -> pd.DataF
     good_quality_tokens = tuple(cfg.get("good_quality_tokens", DEFAULT_GOOD_QUALITY_TOKENS))
     plant_timezone = _zone_info(str(cfg.get("plant_timezone", DEFAULT_PLANT_TIMEZONE))).key
     cache_root = _cache_root(cfg)
-    entries, _ = _discover_workbooks(raw_dir, chunk_bytes, bool(cfg.get("recursive", True)))
+    exclude_subdirs = tuple(str(item) for item in cfg.get("exclude_subdirs", ()))
+    entries, _ = _discover_workbooks(
+        raw_dir,
+        chunk_bytes,
+        bool(cfg.get("recursive", True)),
+        exclude_subdirs=exclude_subdirs,
+    )
     catalogue = _read_catalogue(cache_root)
     unknown_entries = [entry for entry in entries if entry.digest not in catalogue]
     parsed_unknown = _parse_entries(

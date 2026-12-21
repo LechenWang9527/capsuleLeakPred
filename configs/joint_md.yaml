@@ -1,0 +1,177 @@
+version: 1
+route: B
+study: joint_selection_v1
+seed: 42
+
+calibration:
+  scale_floor: 0.5
+  scale_upper_quantile: 0.95
+
+model:
+  min_feature_std: 1.0e-8
+  min_fit_cycles: 5
+  min_fit_rows: 10
+  md_min_shrinkage: 0.05
+  md_max_shrinkage: 1.0
+  max_cond_number: 100.0
+  cone_max_iter: 200
+  cone_tol: 1.0e-11
+  p4a_main_min_tau_s: 0
+  p4a_main_max_tau_s: 20
+  p4a_late_min_tau_s: 21
+  p4a_late_max_tau_s: 30
+
+input_groups:
+  pair_only:
+    features:
+      - running_max_temp_rise
+      - running_max_traj_dev
+    signs: [1, 1]
+    requires_valve_p4a: false
+    base_dim: 2
+  pair_plus_pressure:
+    features:
+      - running_max_temp_rise
+      - running_max_traj_dev
+      - press_pos_dev_abs
+    signs: [1, 1, 1]
+    requires_valve_p4a: false
+    base_dim: 3
+  pair_plus_valve:
+    features:
+      - running_max_temp_rise
+      - running_max_traj_dev
+      - valve_pprog_dev_abs
+    signs: [1, 1, 1]
+    requires_valve_p4a: true
+    base_dim: 3
+
+early_branch:
+  branch_name: early_p2_p3
+  features:
+    - p2a_temp_dev_med_c
+    - p2b_temp_resid_med_c
+    - p3a_temp_dev_at_p_c
+    - p3b_online_slope_c
+  signs: [1, 1, 1, 1]
+
+configs:
+  - config_id: B_pair_base
+    input_group: pair_only
+    is_default_start: true
+    complexity_dim: 2
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: false
+    uses_late_branch: false
+    description: "Default Route B 2D cone MD on causal running max temp rise and signed traj dev (0..20s)"
+
+  - config_id: B_pair_early
+    input_group: pair_only
+    is_default_start: false
+    complexity_dim: 6
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: false
+    description: "Route B 2D temp pair (0..20s) plus causal P2/P3 residual cone-MD branch"
+
+  - config_id: B_pair_late
+    input_group: pair_only
+    is_default_start: false
+    complexity_dim: 3
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: false
+    uses_late_branch: true
+    description: "Route B 2D temp pair (0..20s) plus unload-gated late P4A branch (21..30s)"
+
+  - config_id: B_pair_early_late
+    input_group: pair_only
+    is_default_start: false
+    complexity_dim: 7
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: true
+    description: "Route B 2D temp pair (0..20s) plus causal P2/P3 early and gated late P4A branches"
+
+  - config_id: B_press_base
+    input_group: pair_plus_pressure
+    is_default_start: false
+    complexity_dim: 3
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: false
+    uses_late_branch: false
+    description: "Route B 3D cone MD adding unsigned pressure-position deviation (0..20s)"
+
+  - config_id: B_press_early
+    input_group: pair_plus_pressure
+    is_default_start: false
+    complexity_dim: 7
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: false
+    description: "Route B 3D temp pair + pressure position (0..20s) plus causal P2/P3 early branch"
+
+  - config_id: B_press_late
+    input_group: pair_plus_pressure
+    is_default_start: false
+    complexity_dim: 4
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: false
+    uses_late_branch: true
+    description: "Route B 3D temp pair + pressure position (0..20s) plus gated late P4A branch (21..30s)"
+
+  - config_id: B_press_early_late
+    input_group: pair_plus_pressure
+    is_default_start: false
+    complexity_dim: 8
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: true
+    description: "Route B 3D temp pair + pressure position (0..20s) plus early P2/P3 and gated late P4A branches"
+
+  - config_id: B_valve_base
+    input_group: pair_plus_valve
+    is_default_start: false
+    complexity_dim: 3
+    requires_valve_p4a: true
+    requires_valve_p3b: false
+    uses_early_branch: false
+    uses_late_branch: false
+    description: "Route B 3D cone MD adding unsigned pressure-progress valve deviation (0..20s)"
+
+  - config_id: B_valve_early
+    input_group: pair_plus_valve
+    is_default_start: false
+    complexity_dim: 7
+    requires_valve_p4a: true
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: false
+    description: "Route B 3D temp pair + valve compensation (0..20s) plus causal P2/P3 early branch"
+
+  - config_id: B_valve_late
+    input_group: pair_plus_valve
+    is_default_start: false
+    complexity_dim: 4
+    requires_valve_p4a: true
+    requires_valve_p3b: false
+    uses_early_branch: false
+    uses_late_branch: true
+    description: "Route B 3D temp pair + valve compensation (0..20s) plus gated late P4A branch (21..30s)"
+
+  - config_id: B_valve_early_late
+    input_group: pair_plus_valve
+    is_default_start: false
+    complexity_dim: 8
+    requires_valve_p4a: true
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: true
+    description: "Route B 3D temp pair + valve compensation (0..20s) plus early P2/P3 and gated late P4A branches"

@@ -1,0 +1,241 @@
+version: 2
+route: RESID
+study: joint_selection_v2
+seed: 42
+
+model:
+  cusum_tolerance_k: 0.5
+  max_valid_gap_s: 15.0
+  max_pressure_gap_s: 60.0
+  ridge_alpha: 1.0
+  scale_floor: 0.25
+  n_prog_bins: 20
+  p3a_prog_bins: 12
+  min_bin_samples: 5
+  n_cv_blocks: 3
+  min_fit_cycles: 5
+  min_fit_rows: 10
+  min_feature_std: 1.0e-8
+  min_target_std: 1.0e-6
+  p4a_main_max_tau_s: 20
+  p4a_late_max_tau_s: 30
+  p3a_max_dur_s: 150
+  valve_active_min_std: 0.1
+  valve_active_min_p99: 1.0
+  require_fresh_target: true
+  long_stop_gap_s: 1800.0
+
+stage_groups:
+  temp:
+    - P2A
+    - P2B
+    - P3A
+    - P3B
+    - P4A
+  pressure:
+    - P2A
+    - P2B
+    - P3B
+  valve:
+    - P2A
+    - P2B
+    - P3B
+  tp_pprog:
+    - P3A
+    - P4A
+  tp_time:
+    - P3A
+    - P4A
+
+configs:
+  - config_id: R_temp_up_peak
+    input_group: temp_up
+    is_default_start: true
+    complexity_dim: 1
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: true
+    params:
+      residual_family: temp
+      direction: up
+      predictor_mode: ridge
+      score_mode: peak
+      scale_mode: fit_branch_robust
+    description: "Stage-wise temperature residual (warming +, Ridge peak) across P2, P3, and gated P4A"
+
+  - config_id: R_temp_up_cusum
+    input_group: temp_up
+    is_default_start: false
+    complexity_dim: 1
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: true
+    params:
+      residual_family: temp
+      direction: up
+      predictor_mode: ridge
+      score_mode: cusum
+      scale_mode: fit_branch_robust
+    description: "Stage-wise temperature residual (warming +, one-sided intra-cycle CUSUM) across P2, P3, P4A"
+
+  - config_id: R_temp_up_joint
+    input_group: temp_up
+    is_default_start: false
+    complexity_dim: 2
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: true
+    params:
+      residual_family: temp
+      direction: up
+      predictor_mode: ridge
+      score_mode: joint
+      scale_mode: fit_branch_robust
+    description: "Stage-wise temperature residual (warming +, Ridge peak + CUSUM joint) preserving single-point spikes"
+
+  - config_id: R_temp_down_joint
+    input_group: temp_down
+    is_default_start: false
+    complexity_dim: 2
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: true
+    params:
+      residual_family: temp
+      direction: down
+      predictor_mode: ridge
+      score_mode: joint
+      scale_mode: fit_branch_robust
+    description: "Stage-wise temperature residual (cooling - separated direction, Ridge peak + CUSUM)"
+
+  - config_id: R_temp_up_median_ctrl
+    input_group: temp_up
+    is_default_start: false
+    complexity_dim: 1
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: true
+    params:
+      residual_family: temp
+      direction: up
+      predictor_mode: median_baseline
+      score_mode: peak
+      scale_mode: fit_branch_robust
+    description: "Simple stage-progress historical median baseline control for E2 temperature residual"
+
+  - config_id: R_press_drop_peak
+    input_group: press_drop
+    is_default_start: false
+    complexity_dim: 1
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: false
+    params:
+      residual_family: pressure
+      direction: drop
+      predictor_mode: ridge
+      score_mode: peak
+      scale_mode: fit_branch_robust
+    description: "Hold-stage pressure loss residual (pred - obs, Ridge peak) in P2A, P2B, P3B"
+
+  - config_id: R_press_drop_cusum
+    input_group: press_drop
+    is_default_start: false
+    complexity_dim: 1
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: false
+    params:
+      residual_family: pressure
+      direction: drop
+      predictor_mode: ridge
+      score_mode: cusum
+      scale_mode: fit_branch_robust
+    description: "Hold-stage pressure loss residual (pred - obs, one-sided CUSUM) in P2A, P2B, P3B"
+
+  - config_id: R_press_drop_joint
+    input_group: press_drop
+    is_default_start: false
+    complexity_dim: 2
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: false
+    params:
+      residual_family: pressure
+      direction: drop
+      predictor_mode: ridge
+      score_mode: joint
+      scale_mode: fit_branch_robust
+    description: "Hold-stage pressure loss residual (pred - obs, Ridge peak + CUSUM joint) in P2A, P2B, P3B"
+
+  - config_id: R_valve_excess_joint
+    input_group: valve_excess
+    is_default_start: false
+    complexity_dim: 2
+    requires_valve_p4a: false
+    requires_valve_p3b: true
+    uses_early_branch: true
+    uses_late_branch: false
+    params:
+      residual_family: valve
+      direction: up
+      predictor_mode: ridge
+      score_mode: joint
+      scale_mode: fit_branch_robust
+    description: "Active hold-stage valve compensation excess (obs - pred, peak + CUSUM); not_applicable when constant/missing"
+
+  - config_id: R_tp_pprog_peak
+    input_group: tp_pprog
+    is_default_start: false
+    complexity_dim: 1
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: true
+    params:
+      residual_family: tp_pprog
+      direction: up
+      predictor_mode: ridge
+      score_mode: peak
+      scale_mode: fit_branch_robust
+    description: "Temp-pressure relation residual aligned by pressure-drop progress in P3A and gated P4A (peak)"
+
+  - config_id: R_tp_pprog_joint
+    input_group: tp_pprog
+    is_default_start: false
+    complexity_dim: 2
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: true
+    params:
+      residual_family: tp_pprog
+      direction: up
+      predictor_mode: ridge
+      score_mode: joint
+      scale_mode: fit_branch_robust
+    description: "Temp-pressure relation residual aligned by pressure-drop progress in P3A and gated P4A (peak + CUSUM)"
+
+  - config_id: R_tp_time_ctrl
+    input_group: tp_time
+    is_default_start: false
+    complexity_dim: 2
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: true
+    params:
+      residual_family: tp_time
+      direction: up
+      predictor_mode: ridge
+      score_mode: joint
+      scale_mode: fit_branch_robust
+    description: "Elapsed-time aligned temperature control in P3A and gated P4A for timing-shift diagnosis"

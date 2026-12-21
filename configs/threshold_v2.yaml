@@ -1,0 +1,98 @@
+version: 2
+study: joint_selection_v2
+module: capsule_leak_pred.models.threshold_v2
+core_config_path: configs/joint_core.yaml
+replay_config_path: configs/replay_v2.yaml
+
+defaults:
+  alpha: 0.005
+  min_cal_rank_n: 199
+  window_w: 200
+  sensitivity_windows: [50, 100]
+  upper_quantile: 0.95
+  quantile_method: linear
+  quarantine_alarms: true
+  quarantine_unscorable: true
+
+policies:
+  - policy_id: T0_fixed_h0
+    mode: fixed_h0
+    window_w: 0
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    role: fixed_baseline
+    description: Fixed order-statistic H0 baseline threshold policy.
+  - policy_id: T1_rolling_all_w200
+    mode: rolling_all
+    window_w: 200
+    quarantine_alarms: false
+    quarantine_unscorable: true
+    role: contamination_stress_control
+    description: Rolling W=200 window admitting all scorable cycles (contamination control).
+  - policy_id: T2_quarantine_w200
+    mode: rolling_quarantine
+    window_w: 200
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    role: primary_candidate
+    description: Rolling W=200 window quarantining alarm and unscorable cycles.
+  - policy_id: T2_quarantine_w50
+    mode: rolling_quarantine
+    window_w: 50
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    role: sensitivity_short_window
+    description: Rolling W=50 quarantine window for sensitivity diagnostics only.
+  - policy_id: T2_quarantine_w100
+    mode: rolling_quarantine
+    window_w: 100
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    role: sensitivity_medium_window
+    description: Rolling W=100 quarantine window for sensitivity diagnostics only.
+
+t1_sensitivity_policies:
+  - policy_id: T1_rolling_all_w50
+    mode: rolling_all
+    window_w: 50
+    quarantine_alarms: false
+    quarantine_unscorable: true
+    role: v1_diagnostic_control
+    description: Rolling W=50 admitting all scorable cycles for v1 diagnostic reproduction.
+  - policy_id: T1_rolling_all_w100
+    mode: rolling_all
+    window_w: 100
+    quarantine_alarms: false
+    quarantine_unscorable: true
+    role: v1_diagnostic_control
+    description: Rolling W=100 admitting all scorable cycles for v1 diagnostic reproduction.
+
+stress_tests:
+  remove_top_k: [0, 1, 2, 3]
+  leave_one_cal_day_out: true
+  inject_burst_lengths: [1, 5, 6]
+  inject_score_temp_c: 40.9
+  inject_score_fallback_multiplier: 5.0
+  inject_position: 0
+  recovery_atol: 1.0e-9
+
+v1_diagnostic:
+  score_col: p4a_r20_max_c
+  machine_col: machine
+  day_col: day
+  start_col: start_sec
+  cycle_idx_col: cycle_idx
+  fit_end_day: 3
+  cal_end_day: 6
+  eval_start_day: 6
+  cu412_shift_day: 33
+  event_gap_sec: 21600.0
+  expected_reference:
+    t0_pooled_first_hit: 19
+    t0_pooled_first_tires: 20
+    t0_pooled_fp: 12
+    t0_pooled_scorable: 7642
+    t2_w200_pooled_first_hit: 19
+    t2_w200_pooled_fp: 5
+    t2_w200_cu412_post_fp: 47
+    t2_w200_cu412_post_scorable: 368

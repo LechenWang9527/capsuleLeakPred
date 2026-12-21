@@ -1,0 +1,23 @@
+version: 1
+study: joint_selection_v1_attribution
+seed: 42
+
+core_config_path: configs/joint_core.yaml
+
+scope:
+  dev_machines:
+    - CU109
+    - CU119
+    - CU308
+  split_mode: frozen_initial
+
+outputs:
+  attribution_dir: experiments/joint_selection_v1/attribution
+
+attribution:
+  include_fallback_eval: true
+  route_c_no_restart_all_configs: true
+  minimal_temp_max_tau_s: 20
+  route_b_min_temp_feature: running_max_temp_rise
+  route_d_min_temp_n_components: 1
+  route_d_min_temp_score_mode: upward_residual

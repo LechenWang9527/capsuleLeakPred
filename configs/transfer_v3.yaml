@@ -1,0 +1,190 @@
+version: 3
+study: transfer_weak_leak_v3
+interface_version: transfer_v3.0
+seed: 42
+
+core_config_path: configs/joint_core.yaml
+replay_v2_config_path: configs/replay_v2.yaml
+
+scope:
+  dev_machines:
+    - CU109
+    - CU119
+    - CU308
+  disabled_machines:
+    - CU412
+    - CUG02
+    - G02
+  holdout_machine: CU410
+  holdout_requires_freeze: true
+  holdout_requires_independent_review: true
+
+holdout_source:
+  machine: CU410
+  npz_path: data/interim/batch_candidates_v1/CU410.npz
+  temp_source_type: held_1hz_export
+  valve_semantic_status: unknown_valve_signal
+
+f0_contract:
+  frozen_cycle_key:
+    - machine
+    - cycle_idx
+    - start_sec
+  arrival_delay_s: 0.0
+  arrival_time_mode: simulated_zero_delay_device_time
+  arrival_time_is_simulated: true
+  has_site_deadline_clock: false
+  disable_machine_id_branching: true
+  hold_stages:
+    - P2A
+    - P2B
+    - P3B
+  p4a_main_max_tau_s: 20
+  p4a_late_max_tau_s: 30
+  p4a_report_cutoffs_s: [10, 20, 30]
+  prefix_cutoffs_s: [0, 5, 10, 15, 20, 25, 30]
+  resolution_min_floor: 0.05
+
+f1_splits:
+  outer_folds:
+    - fold_id: 1
+      source_machines: [CU109, CU308]
+      target_machine: CU119
+    - fold_id: 2
+      source_machines: [CU119, CU308]
+      target_machine: CU109
+    - fold_id: 3
+      source_machines: [CU109, CU119]
+      target_machine: CU308
+  fit_start_day: 0
+  fit_end_day: 3
+  cal_start_day: 3
+  cal_end_day: 6
+  eval_start_day: 6
+  weekly_windows:
+    - name: W1_Nov07_13
+      start_day: 6
+      end_day: 13
+    - name: W2_Nov14_20
+      start_day: 13
+      end_day: 20
+    - name: W3_Nov21_27
+      start_day: 20
+      end_day: 27
+    - name: W4_Nov28_end
+      start_day: 27
+      end_day: null
+  cold_start_cycle_bins:
+    - [1, 20]
+    - [21, 50]
+    - [51, 100]
+    - [101, 200]
+    - [201, null]
+  z2_start_days: [13, 20, 27]
+  auto_local_fit_complete_days: 3
+  auto_local_min_cal_n: 199
+
+g_reference_defaults:
+  alpha: 0.005
+  min_cal_rank_n: 199
+  rolling_window_w: 200
+  min_target_blend_n: 20
+  blend_shrinkage_k: 50.0
+  iqr_to_sigma_divisor: 1.349
+  upper_quantile: 0.95
+  quantile_method: linear
+  quarantine_alarms: true
+  quarantine_unscorable: true
+  quarantine_suspected_switch: true
+  stress_inject_window_cycles: 20
+  stress_inject_bursts: [1, 5, 6]
+  stress_inject_score_c: 40.9
+  stress_inject_multiplier: 5.0
+
+w_compensation_defaults:
+  hold_stages: [P2A, P2B, P3B]
+  action_pos_delta_quantile: 0.90
+  action_merge_window_s: 5.0
+  response_window_start_s: 5.0
+  response_window_end_s: 7.0
+  integral_window_s: 30.0
+  integral_min_valid_s: 20.0
+  integral_max_gap_s: 3.0
+  ridge_alpha: 1.0
+  scale_floor: 0.25
+  cusum_tolerance_k: 0.5
+  supplement_tail_alpha: 0.005
+  min_actions_for_applicable: 10
+
+f3_evaluation:
+  run_id: default_v3
+  baseline_policy_id: G1_local_T2
+  baseline_config_id: A_rt_r20
+  fpca_config_id: D_temp_pc3_joint
+  target_fp_per_1000: 5.0
+  event_gap_sec: 21600.0
+  wilson_z: 1.959963984540054
+  day_block_bootstrap_iters: 500
+  min_repeat_gain_weeks: 2
+  capacity_state_counts: [100, 500]
+  capacity_n_cycles_per_state: 20
+  allow_w_zero_history_transfer: true
+  w4_exploratory_enabled: true
+  preset_combinations:
+    - G1_local_T0+A_rt_r20
+    - G1_local_T2+A_rt_r20
+    - G1_local_T2+D_temp_pc3_joint
+    - G0_source_frozen+A_rt_r20
+    - G2_shared_blend+A_rt_r20
+    - G3_shared_to_local_T2+A_rt_r20
+    - G3_shared_to_local_T2+D_temp_pc3_joint
+    - G1_local_T2+A_rt_r20+W1_valve_peak
+    - G1_local_T2+A_rt_r20+W1_valve_cost_30s
+    - G1_local_T2+A_rt_r20+W2_press_recovery
+    - G1_local_T2+A_rt_r20+W3_joint_w1_w2
+  v2_repro_expected:
+    G1_T2_A_rt:
+      CU109:
+        first_hit: 8
+        first_tires: 8
+        fp: 4
+        scorable: 2914
+      CU119:
+        first_hit: 5
+        first_tires: 6
+        fp: 1
+        scorable: 2787
+      CU308:
+        first_hit: 6
+        first_tires: 6
+        fp: 0
+        scorable: 1941
+    G1_T2_FPCA_plus_A:
+      pooled_first_hit: 19
+      pooled_first_tires: 20
+      pooled_fp: 3
+      pooled_scorable: 7642
+
+outputs:
+  experiments_dir: experiments/transfer_weak_leak_v3
+  contract_subdir: contract_check
+  truncated_samples_subdir: truncated_samples
+  checkpoints_subdir: checkpoints
+  predictions_subdir: predictions
+  holdout_subdir: holdout_cu410
+  required_formal_files:
+    - onboarding.csv
+    - machine_metrics.csv
+    - cold_start.csv
+    - weak_signal_ablation.csv
+    - coverage.csv
+    - capacity.csv
+    - failure_cases.csv
+    - freeze_manifest.json
+
+modules_v3:
+  auto_reference_v3: capsule_leak_pred.models.auto_reference_v3
+  compensation_v3: capsule_leak_pred.models.compensation_v3
+  compensation_features_v3: capsule_leak_pred.features.compensation_v3
+  sequence_v3: capsule_leak_pred.models.sequence_v3
+  onboarding_v3: capsule_leak_pred.evaluation.onboarding_v3

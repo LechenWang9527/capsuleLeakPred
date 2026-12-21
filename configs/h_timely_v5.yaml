@@ -1,0 +1,157 @@
+version: 5
+study: h_timely_warning_v5
+interface_version: h_timely_v5.0
+seed: 42
+
+verified_v4_dir: experiments/reference_weak_leak_v4/verified_v4
+output_dir: experiments/h_timely_v5
+
+scope:
+  dev_machines:
+    - CU109
+    - CU119
+    - CU308
+  disabled_machines:
+    - CU412
+    - CUG02
+    - G02
+  holdout_machine: CU410
+
+baseline:
+  scenario: H
+  policy_id: G1_local_T2
+  config_id: D_temp_pc3_joint
+  branch_mode: fpca_plus_a
+  control_config_id: A_rt_r20
+  control_branch_mode: standalone
+  eval_window: FULL_ONBOARDING
+  expected_pooled:
+    first_hit: 19
+    first_tires: 20
+    events_hit: 20
+    events: 20
+    fp: 3
+    norm_scorable: 7642
+    norm_unscorable: 187
+  expected_per_machine:
+    CU109:
+      first_hit: 8
+      first_tires: 8
+      events_hit: 8
+      events: 8
+      fp: 2
+      norm_scorable: 2914
+      norm_unscorable: 1
+    CU119:
+      first_hit: 5
+      first_tires: 6
+      events_hit: 6
+      events: 6
+      fp: 1
+      norm_scorable: 2787
+      norm_unscorable: 2
+    CU308:
+      first_hit: 6
+      first_tires: 6
+      events_hit: 6
+      events: 6
+      fp: 0
+      norm_scorable: 1941
+      norm_unscorable: 184
+
+splits:
+  fit_end_day: 3
+  cal_end_day: 6
+  eval_start_day: 6
+  event_gap_sec: 21600.0
+  weekly_windows:
+    - name: W1_Nov07_13
+      start_day: 6
+      end_day: 13
+    - name: W2_Nov14_20
+      start_day: 13
+      end_day: 20
+    - name: W3_Nov21_27
+      start_day: 20
+      end_day: 27
+    - name: W4_Nov28_end
+      start_day: 27
+      end_day: null
+
+calibration:
+  alpha: 0.005
+  min_cal_rank_n: 199
+  rolling_window_w: 200
+  target_fp_per_1000: 5.0
+  wilson_z: 1.959963984540054
+  scale_upper_quantile: 0.95
+  quantile_method: linear
+  scale_floor: 0.25
+  mad_scale_factor: 1.4826
+  resolution_min_floor: 0.05
+
+timing:
+  orig_p4a_max_tau_s: 30
+  arrival_delay_s: 0.0
+  arrival_time_is_simulated: true
+  has_site_completion_clock: false
+  has_site_deadline_clock: false
+  capsule_id_verified: false
+  station_id_verified: false
+
+h1_pre_recovery:
+  pre_lookback_s: 60
+  drop_step_s: 10
+  pre_drop_quantile: 0.99
+  pre_slope_quantile: 0.99
+  min_pre_fresh_n: 2
+  max_wait_s: 10
+  max_trigger_tau_s: 20
+  min_baseline_rise_q: 0.50
+  strong_override_ratio: 2.0
+  ridge_lambda: 1.0
+  min_fit_samples: 20
+
+h2_pprog_timing:
+  pprog_bin_width: 0.10
+  min_bin_cycles: 10
+  min_press_fresh_for_align: 2
+  min_temp_fresh_for_rate: 2
+  require_current_fresh_press: true
+  require_current_fresh_temp: true
+  rate_weight: 0.25
+  strong_override_ratio: 2.0
+  scale_floor_c: 0.25
+  rate_scale_floor_c_per_s: 0.05
+  p4a_max_tau_s: 20
+
+h3_full_cycle:
+  enabled_branches:
+    - h3_p2b_press_dev
+    - h3_p3a_dur_dev
+    - h3_p3b_press_dev
+    - h3_p4a_late_time
+    - h3_p4a_late_pprog
+    - h3_unload_temp_resid
+    - h3_unload_press_resid
+    - h3_tp_resp_slope
+  late_tau_start_s: 31
+  late_tau_end_s: 60
+  unload_post_end_s: 30
+  pprog_bin_width: 0.10
+  min_bin_cycles: 10
+  min_fresh_temp_tp_slope: 2
+  min_fresh_press_tp_slope: 2
+  min_dp_tp_slope_bar: 0.5
+  require_current_fresh_temp: true
+  require_current_fresh_press: true
+  min_branch_fit_n: 20
+  scale_floor: 0.25
+  press_scale_floor_bar: 0.10
+  dur_scale_floor_s: 1.0
+  slope_scale_floor: 0.10
+  late_ref_min_count: 10
+
+tp_funnel_diag:
+  p4a_max_tau_s: 20
+  min_consecutive_fresh: 3

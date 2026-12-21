@@ -1,0 +1,369 @@
+version: 1
+seed: 42
+
+scope:
+  dev_machines:
+    - CU109
+    - CU119
+    - CU308
+  shift_stress_machines:
+    - CU412
+  excluded_frozen_machines:
+    - CU410
+    - CUG02
+    - G02
+
+inputs:
+  interim_root: data/interim
+  batch_candidates_dir: data/interim/batch_candidates_v1
+  phase_screen_parquet: data/interim/phase_coldstart_screen_v1.parquet
+  cu308:
+    cycle_index_parquet: data/interim/cu308/cu308_cycle_index.parquet
+    channels_cache: data/interim/cu308_channels_cache
+    actual_pressure_dir: data/raw/batch_20261215/CU308
+    expected_pressure_len: 3283199
+  cu412:
+    features_parquet: data/processed/cu412_wide_features.parquet
+    channels_cache: data/interim/channels_cache
+  channel_defaults:
+    pressure: 0
+    valve: 1
+    temp: 2
+    temp_hold_sec: 30.0
+    pressure_hold_sec: 400.0
+    valve_hold_sec: 60.0
+
+outputs:
+  experiments_dir: experiments/stage_feature_selection_v1
+
+timing:
+  epoch_iso: "2026-11-01T00:00:00"
+  timezone: Asia/Singapore
+  cross_min_s: 450
+  cross_max_s: 800
+  pressure_drop_bar: 6.0
+  plateau_min_bar: 8.0
+  plateau_offset_start_s: -30
+  plateau_offset_end_s: -10
+  ref_window_start_s: -30
+  ref_window_end_s: 0
+  ref_fallback_start_s: -60
+  ref_fallback_end_s: 0
+  valid_temp_min_c: 0.0
+  valid_temp_max_c: 200.0
+  p4a_cutoffs_s: [10, 20, 30]
+  p4a_max_tau_s: 30
+  tail_margin_s: 35
+
+stages:
+  p0_init_window_s: 30
+  p0_restart_start_gap_s: 1800.0
+  p1_search_pre_s: 60
+  p1_search_post_s: 180
+  p1_anchor_ratio: 0.15
+  p1_high_ratio: 0.90
+  p1_steady_min_ratio: 0.88
+  p1_steady_window_s: 5
+  p1_steady_ptp_ratio: 0.08
+  p1_max_dur_s: 150
+  p2a_duration_s: 85
+  p2a_skip_initial_peak_s: 30
+  p2b_min_dur_s: 40
+  p2b_max_dur_s: 520
+  p2b_drop_ratio: 0.985
+  p2b_drop_delta_bar: 0.15
+  p2b_confirm_s: 3
+  p2b_persist_quantile: 0.95
+  p3a_min_dur_s: 10
+  p3a_max_dur_s: 150
+  p3a_settle_delta_bar: 0.25
+  p3a_min_mid_bar: 8.0
+  p3a_pressure_bins: 12
+  p3b_online_min_offset_from_p1_s: 150
+  p3b_online_step_s: 5
+  p3b_online_recent_window_s: 30
+  p3b_online_base_start_s: -120
+  p3b_online_base_end_s: -90
+  p3b_online_min_pressure_bar: 8.0
+  p3b_online_break_ratio: 0.92
+  p3b_hold_window_s: 60
+  p4a_pprog_bins: 20
+  p4a_min_bin_samples: 10
+  p4a_local_peak_drop_c: 0.3
+  p4a_tp_low_pressure_ratio: 0.15
+  p4a_tp_onset_min_c: 2.5
+  p4a_tp_onset_fit_quantile: 0.95
+  p4a_press_resid_start_s: 8
+  p4a_press_resid_end_s: 18
+  p4a_press_weight_floor: 0.20
+  bump_min_tau_s: 10
+  bump_low_pressure_bar: 1.0
+  bump_low_pressure_ratio: 0.08
+  bump_rebound_delta_bar: 0.35
+  bump_rebound_confirm_s: 2
+  valve_lift_pct: 3.0
+  valve_active_min_std: 0.1
+  valve_active_min_p99: 1.0
+  value_change_eps: 1.0e-6
+
+splits:
+  fixed:
+    fit_end_day: 3
+    cal_end_day: 6
+    eval_start_day: 6
+  rolling:
+    eval_start_days: [6, 13, 20, 27]
+    cal_days: 3
+  event_gap_sec: 21600.0
+  cu412_shift_day: 33
+  cu412_pilot_ns: [0, 20, 50, 100]
+  cu412_shift_n: 200
+
+calibration:
+  alpha: 0.005
+  target_fp_per_1000: 5.0
+  min_cal_rank_n: 199
+  wilson_z: 1.959963984540054
+  scale_floor: 0.5
+  scale_upper_quantile: 0.95
+
+selection:
+  spearman_redundancy_thresh: 0.92
+  max_branch_dim: 3
+  min_feature_std: 1.0e-8
+  max_cond_number: 30.0
+  md_min_shrinkage: 0.05
+  md_max_shrinkage: 1.0
+  cone_max_iter: 200
+  cone_tol: 1.0e-11
+  decimation_strides: [2, 3, 5]
+  min_repeat_folds_for_promotion: 2
+
+baseline_expected:
+  CU109:
+    r20: {detected: 8, positive: 8, fp: 6, scorable: 2914}
+    r30: {detected: 8, positive: 8, fp: 266, scorable: 2914}
+    split: {detected: 8, positive: 8, fp: 6, scorable: 2914}
+    split_trend: {detected: 8, positive: 8, fp: 2, scorable: 2914}
+  CU119:
+    r20: {detected: 6, positive: 9, fp: 2, scorable: 2787}
+    r30: {detected: 2, positive: 9, fp: 2, scorable: 2787}
+    split: {detected: 6, positive: 9, fp: 2, scorable: 2787}
+    split_trend: {detected: 6, positive: 9, fp: 2, scorable: 2787}
+  CU308:
+    r20: {detected: 6, positive: 6, fp: 4, scorable: 1941, normal: 2125}
+    r30: {detected: 6, positive: 6, fp: 0, scorable: 2086, normal: 2125}
+    split: {detected: 6, positive: 6, fp: 0}
+    split_trend: {detected: 6, positive: 6, fp: 0, scorable: 2100}
+  cu109_r30_fp_sec25_30_counts: [4, 28, 45, 51, 59, 79]
+  cu109_r30_fp_valve_ge3_count: 90
+  cu119_cluster_5c_seconds: [24, 23, 22]
+  cu119_norm_5c_22_24_count: 729
+  cu119_eval_valve_ge3_count: 0
+
+variants:
+  # Group A: exact baseline reproductions on fixed split
+  - name: A_r10
+    group: A
+    scorer: raw_1d
+    branches: [["p4a_r10_max_c"]]
+  - name: A_r20
+    group: A
+    scorer: raw_1d
+    branches: [["p4a_r20_max_c"]]
+  - name: A_r30
+    group: A
+    scorer: raw_1d
+    branches: [["p4a_r30_max_c"]]
+  - name: A_mean20
+    group: A
+    scorer: raw_1d
+    branches: [["p4a_r20_mean_c"]]
+  - name: A_split
+    group: A
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_r30_max_c"]]
+    base_branch_count: 1
+  - name: A_split_trend
+    group: A
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_r30_max_c"], ["p3b_pre_slope_at_t0_c"]]
+    base_branch_count: 2
+  - name: A_split_pre
+    group: A
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_r30_max_c"], ["p3b_pre_temp_at_t0_c"]]
+    base_branch_count: 2
+  - name: A_split_residual
+    group: A
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_r30_max_c"], ["p4a_press_resid_dev_bar"]]
+    base_branch_count: 2
+
+  # Group B: segmented P4A temperature (same zero-point)
+  - name: B_r20_traj
+    group: B
+    scorer: raw_1d
+    branches: [["p4a_r20_traj_dev_max_c"]]
+  - name: B_r30_mean
+    group: B
+    scorer: raw_1d
+    branches: [["p4a_r30_mean_c"]]
+  - name: B_r30_traj
+    group: B
+    scorer: raw_1d
+    branches: [["p4a_r30_traj_dev_max_c"]]
+  - name: B_r30_gated_max
+    group: B
+    scorer: raw_1d
+    branches: [["p4a_r30_gated_max_c"]]
+  - name: B_r30_gated_traj
+    group: B
+    scorer: raw_1d
+    branches: [["p4a_r30_gated_traj_dev_max_c"]]
+  - name: B_split_r20_r30traj
+    group: B
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_r30_traj_dev_max_c"]]
+    base_branch_count: 1
+  - name: B_split_r20_gated_traj
+    group: B
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_r30_gated_traj_dev_max_c"]]
+    base_branch_count: 1
+  - name: B_split_r20_late_traj
+    group: B
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_late_traj_dev_max_c"]]
+    base_branch_count: 1
+  - name: B_r20_late_cov_fallback
+    group: B
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_late_cov_only_traj_c"]]
+    base_branch_count: 1
+  - name: B_local_peak_delayed
+    group: B
+    scorer: raw_1d
+    branches: [["p4a_local_peak_rise_c"]]
+
+  # Group C: adding causal P2 and P3 branches onto Group B
+  - name: C_p2_only
+    group: C
+    scorer: scaled_max
+    branches: [["p2a_rebound_from_min_c"], ["p2b_temp_resid_med_c"], ["p2b_persist_high_s"]]
+  - name: C_p3a_only
+    group: C
+    scorer: raw_1d
+    branches: [["p3a_temp_dev_at_p_c"]]
+  - name: C_p3_online_only
+    group: C
+    scorer: raw_1d
+    branches: [["p3b_online_slope_c"]]
+  - name: C_p3_at_t0_ref_only
+    group: C
+    scorer: raw_1d
+    branches: [["p3b_pre_slope_at_t0_c"]]
+  - name: C_B_plus_p2
+    group: C
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_r30_gated_traj_dev_max_c"], ["p2b_temp_resid_med_c"], ["p2b_persist_high_s"]]
+    base_branch_count: 2
+  - name: C_B_plus_p3_online
+    group: C
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_r30_gated_traj_dev_max_c"], ["p3b_online_slope_c"]]
+    base_branch_count: 2
+  - name: C_B_plus_p2_p3_online
+    group: C
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_r30_gated_traj_dev_max_c"], ["p2b_temp_resid_med_c"], ["p3b_online_slope_c"]]
+    base_branch_count: 2
+
+  # Group D: pressure progress alignment, temp-pressure timing offset, valve compensation
+  - name: D_pprog_20
+    group: D
+    scorer: raw_1d
+    branches: [["p4a_pprog_dev_max_20_c"]]
+  - name: D_pprog_30
+    group: D
+    scorer: raw_1d
+    branches: [["p4a_pprog_dev_max_30_c"]]
+  - name: D_pprog_gated
+    group: D
+    scorer: raw_1d
+    branches: [["p4a_pprog_dev_max_gated_c"]]
+  - name: D_split_r20_pprog_gated
+    group: D
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_pprog_dev_max_gated_c"]]
+    base_branch_count: 1
+  - name: D_plus_tp_weighted
+    group: D
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_press_weighted_rise_30_c"]]
+    base_branch_count: 1
+  - name: D_plus_tp_lead
+    group: D
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_pprog_dev_max_gated_c"], ["p4a_tp_lead_s"]]
+    base_branch_count: 2
+  - name: D_plus_valve_comp
+    group: D
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_valve_comp_resid_30_c"]]
+    base_branch_count: 1
+  - name: D_plus_press_resid
+    group: D
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_pprog_dev_max_gated_c"], ["p4a_press_resid_dev_bar"]]
+    base_branch_count: 2
+
+  # Group E: dimensionality and scorer verification (1D vs 2D vs 3D, scaled_max vs cone_md)
+  - name: E_1d_r20
+    group: E
+    scorer: raw_1d
+    branches: [["p4a_r20_max_c"]]
+  - name: E_1d_pprog_gated
+    group: E
+    scorer: raw_1d
+    branches: [["p4a_pprog_dev_max_gated_c"]]
+  - name: E_2d_scaled_max
+    group: E
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_pprog_dev_max_gated_c"]]
+    base_branch_count: 1
+  - name: E_2d_cone_md
+    group: E
+    scorer: cone_md
+    branches: [["p4a_r20_max_c", "p4a_pprog_dev_max_gated_c"]]
+    fallback_branches: [["p4a_r20_max_c"], ["p4a_pprog_dev_max_gated_c"]]
+    base_branch_count: 1
+  - name: E_2d_cone_md_early_late
+    group: E
+    scorer: cone_md
+    branches: [["p4a_r20_max_c", "p4a_late_traj_dev_max_c"]]
+    fallback_branches: [["p4a_r20_max_c"], ["p4a_late_traj_dev_max_c"]]
+    base_branch_count: 1
+  - name: E_3d_scaled_max
+    group: E
+    scorer: scaled_max
+    branches: [["p4a_r20_max_c"], ["p4a_pprog_dev_max_gated_c"], ["p2b_temp_resid_med_c"]]
+    base_branch_count: 2
+  - name: E_3d_cone_md
+    group: E
+    scorer: cone_md
+    branches: [["p4a_r20_max_c", "p4a_pprog_dev_max_gated_c", "p2b_temp_resid_med_c"]]
+    fallback_branches: [["p4a_r20_max_c", "p4a_pprog_dev_max_gated_c"], ["p4a_r20_max_c"], ["p4a_pprog_dev_max_gated_c"]]
+    base_branch_count: 2
+  - name: E_2d_cone_md_r20_tp
+    group: E
+    scorer: cone_md
+    branches: [["p4a_r20_max_c", "p4a_press_weighted_rise_30_c"]]
+    fallback_branches: [["p4a_r20_max_c"], ["p4a_press_weighted_rise_30_c"]]
+    base_branch_count: 1
+  - name: E_3d_cone_md_p4a_p3
+    group: E
+    scorer: cone_md
+    branches: [["p4a_r20_max_c", "p4a_pprog_dev_max_gated_c", "p3b_online_slope_c"]]
+    fallback_branches: [["p4a_r20_max_c", "p4a_pprog_dev_max_gated_c"], ["p4a_r20_max_c"], ["p4a_pprog_dev_max_gated_c"]]
+    base_branch_count: 2

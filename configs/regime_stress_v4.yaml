@@ -1,0 +1,78 @@
+version: 4
+study: reference_weak_leak_v4
+interface_version: transfer_v4.0
+seed: 42
+
+transfer_config_path: configs/transfer_v4.yaml
+
+guard:
+  long_stop_gap_s: 1800.0
+  warmup_window_cycles: 2
+  known_recall_window_cycles: 2
+  warmup_out_of_bounds_z: 6.0
+  known_regime_deviation_z: 5.0
+  unknown_shift_z: 5.0
+  unknown_shift_min_channels: 2
+  min_channel_baseline_n: 10
+  iqr_to_sigma_divisor: 1.349
+  resolution_min_floor: 0.05
+  warmup_temp_scale_floor_c: 1.0
+  warmup_press_scale_floor_bar: 0.5
+  warmup_dur_scale_floor_s: 5.0
+  allow_count_only_promotion: false
+  require_independent_calibration_for_promotion: true
+  min_confirmed_feedback_for_candidate_shadow: 20
+  sticky_freeze_on_acquisition_anomaly: true
+  auto_rollback_on_contamination: true
+  min_feedback_threshold_update_n: 199
+  feedback_threshold_alpha: 0.005
+  unknown_tokens:
+    - ""
+    - "UNKNOWN"
+    - "NA"
+    - "N/A"
+    - "NONE"
+    - "NULL"
+    - "NAN"
+  steady_channels:
+    - p0_init_temp_c
+    - p1_pressurize_dur_s
+    - p1_plateau_pressure_bar
+    - p3b_hold_pressure_bar
+    - p3b_pre_temp_at_t0_c
+    - p3b_pre_slope_at_t0_c
+    - pressure_setpoint_bar
+  core_steady_channels:
+    - p0_init_temp_c
+    - p1_plateau_pressure_bar
+    - p3b_hold_pressure_bar
+    - p3b_pre_temp_at_t0_c
+
+stress_suite:
+  scenarios:
+    - S1_stop_restart
+    - S2_known_regime_return
+    - S3_unknown_regime_switch
+    - S4_new_machine_cold_start
+    - S5_acquisition_change
+    - S6_switch_with_leak
+  burst_lengths: [1, 5, 6]
+  feedback_delay_days: 7.0
+  effective_next_cycle: true
+  two_channel_strict_isolation: true
+  separate_observed_vs_simulated: true
+  real_shift_calendar_verified: false
+  inject_score_floor: 40.9
+  inject_score_multiplier: 5.0
+  cold_start_count_probe_cycles: 505
+  coverage_drop_tol: 1.0e-9
+  threshold_iqr_multiplier: 5.0
+  threshold_scale_floor: 0.35
+  alpha: 0.005
+  min_cal_rank_n: 199
+  synthetic_precalibration:
+    n_scores: 199
+    seed: 42
+    score_center: 1.0
+    score_scale: 0.25
+  known_regime_threshold_multiplier: 1.5

@@ -1,0 +1,60 @@
+version: 3
+study: transfer_weak_leak_v3
+interface_version: transfer_v3.0
+seed: 42
+
+transfer_config_path: configs/transfer_v3.yaml
+
+w4_sequence:
+  cusum_config_id: W4_cusum_k05
+  prev1_config_id: W4_prev1_ctrl
+  cusum_tolerance_k: 0.5
+  scale_floor: 0.25
+  iqr_to_sigma_divisor: 1.349
+  min_fit_valid_n: 5
+  long_stop_gap_s: 1800.0
+  require_consecutive_cycle_idx: true
+  require_verified_capsule: true
+  require_verified_recipe: true
+  min_verified_rate: 1.0
+  prev1_mode: onesided_lag1_cusum
+  allow_unverified_exploratory_default: false
+  calibration_alpha: 0.005
+  min_cal_rank_n: 199
+  unknown_tokens:
+    - ""
+    - "UNKNOWN"
+    - "NA"
+    - "N/A"
+    - "NONE"
+    - "NULL"
+    - "NAN"
+
+z2_sensitivity:
+  start_days: [13, 20, 27]
+  cold_start_cycle_bins:
+    - [1, 20]
+    - [21, 50]
+    - [51, 100]
+    - [101, 200]
+    - [201, null]
+  clear_target_history: true
+  keep_source_prior_frozen: true
+
+onboarding_audit:
+  stranger_state_key: STRANGER_UNSEEN_PRESS_999
+  restart_split_fraction: 0.5
+  max_allowed_manual_interventions: 0
+  stress_inject_window_cycles: 20
+  stress_inject_position: 5
+  stress_inject_bursts: [1, 5, 6]
+  stress_inject_score_c: 40.9
+  stress_inject_multiplier: 5.0
+  recovery_atol: 1.0e-9
+  power_outage_corrupt_offset: 100.0
+
+capacity_benchmark:
+  state_counts: [100, 500]
+  n_cycles_per_state: 20
+  capacity_only_no_sample_inflation: true
+  site_latency_budget_known: false

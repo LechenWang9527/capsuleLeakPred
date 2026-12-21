@@ -1,0 +1,95 @@
+version: 3
+route: W_COMP
+study: transfer_weak_leak_v3
+seed: 42
+
+model:
+  hold_stages:
+    - P2A
+    - P2B
+    - P3B
+  hold_depressurize_floor_bar: 6.0
+  stage_plateau_confirm_points: 30
+  stage_plateau_min_points: 3
+  pre_slope_window_s: 5.0
+  max_pressure_gap_s: 15.0
+  max_action_prev_gap_s: 15.0
+  action_pos_delta_quantile: 0.90
+  action_merge_window_s: 5.0
+  response_window_start_s: 5.0
+  response_window_end_s: 7.0
+  integral_window_s: 30.0
+  integral_min_valid_s: 20.0
+  integral_max_gap_s: 3.0
+  ridge_alpha: 1.0
+  scale_floor: 0.25
+  w2_pressure_scale_floor_bar: 0.02
+  valve_resolution_min_floor: 0.05
+  valve_active_min_std: 0.1
+  valve_active_min_p99: 1.0
+  min_actions_for_applicable: 10
+  min_fit_cycles: 5
+  min_fit_rows: 10
+  n_prog_bins: 20
+  min_bin_samples: 5
+  n_cv_blocks: 3
+  min_feature_std: 1.0e-8
+  min_target_std: 1.0e-6
+  require_fresh_valve: true
+  w2_require_pressure_fresh: false
+  w3_w1_mode: peak
+  cusum_tolerance_k: 0.5
+  supplement_tail_alpha: 0.005
+  min_cal_rank_n: 199
+  single_point_neighbor_s: 2.0
+  single_point_neighbor_ratio: 0.5
+  transfer_scale_max_ratio: 10.0
+
+configs:
+  - config_id: W1_valve_peak
+    input_group: w1_valve_peak
+    is_default_start: true
+    complexity_dim: 1
+    requires_valve_p4a: false
+    requires_valve_p3b: true
+    uses_early_branch: true
+    uses_late_branch: false
+    params:
+      branch_kind: w1_valve_peak
+    description: "Hold-stage valve compensation Ridge residual peak standardized per stage on fit fold"
+
+  - config_id: W1_valve_cost_30s
+    input_group: w1_valve_cost_30s
+    is_default_start: false
+    complexity_dim: 1
+    requires_valve_p4a: false
+    requires_valve_p3b: true
+    uses_early_branch: true
+    uses_late_branch: false
+    params:
+      branch_kind: w1_valve_cost_30s
+    description: "Hold-stage 30s positive valve residual integral per valid second (<=3s gaps, >=20s valid)"
+
+  - config_id: W2_press_recovery
+    input_group: w2_press_recovery
+    is_default_start: false
+    complexity_dim: 2
+    requires_valve_p4a: false
+    requires_valve_p3b: true
+    uses_early_branch: true
+    uses_late_branch: false
+    params:
+      branch_kind: w2_press_recovery
+    description: "Post-action 5-7s pressure recovery deficit (pred - actual) via Ridge on action covariates"
+
+  - config_id: W3_joint_w1_w2
+    input_group: w3_joint_w1_w2
+    is_default_start: false
+    complexity_dim: 2
+    requires_valve_p4a: false
+    requires_valve_p3b: true
+    uses_early_branch: true
+    uses_late_branch: false
+    params:
+      branch_kind: w3_joint_w1_w2
+    description: "Same-stage same-action joint anomaly min(z_W1_action, z_W2_response) at response arrival"

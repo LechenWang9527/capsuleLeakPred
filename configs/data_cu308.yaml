@@ -1,0 +1,30 @@
+workcenter: CU308
+raw_dir: data/raw/CU308
+cache_dir: data/interim/cu308_channels_cache
+labels_raw_dir: data/raw
+labels_config: configs/data.yaml
+segmentation_config: configs/segmentation.yaml
+output_dir: data/interim/cu308
+recursive: true
+max_workers: 8
+hash_chunk_bytes: 1048576
+cache_schema_version: 2
+plant_timezone: Asia/Singapore
+timestamp_policy: naive_plant_zone_explicit_offsets_preserved_v1
+parquet_engine: pyarrow
+compression: zstd
+cycle_boundary_tag: PressureInBladder_Setpoint
+boundary_max_gap_sec: 400.0
+missing_required_tags:
+  - PressureInBladder_Actual
+target_tags:
+  - PressureInBladder_Setpoint
+  - PercentageControlValveOpenPressureInBladder_Actual
+  - TemperatureLeakyBladder_Actual
+  - Barcode_Actual
+good_quality_tokens:
+  - good
+  - '192'
+  - ok
+  - 'true'
+  - '1'

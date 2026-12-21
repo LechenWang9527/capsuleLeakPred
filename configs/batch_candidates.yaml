@@ -1,0 +1,26 @@
+batch: data/raw/batch_20261215
+label_dir: data/raw/batch_20261210
+interim: data/interim/batch_candidates_v1
+reports: reports/figures/batch_candidates_v1
+expected: {CU109: 8, CU119: 9, CU410: 6, CUG02: 13}
+tags:
+  temp: INF_TemperatureLeakyBladder_Actual
+  pressure: CU_PressureInBladder_Actual
+  valve: CU_PercentageControlValveOpenPressureInBladder_Actual
+  barcode: INF_Barcode_Actual
+origin: '2026-11-01T00:00:00'
+seconds: 3283199
+before: 800
+after: 120
+neighbors: 100
+pressure_threshold_bar: 6
+plateau_bar: 9
+exhaust_drop_bar: 1
+cross_seconds: [450, 900]
+baseline_offsets: [-30, -10]
+onset_search: 10
+max_delay_difference: 20
+font_dir: 'C:/Windows/Fonts'
+font_names: [msyh.ttc, msyhbd.ttc]
+zoom: [-40, 60]
+reference_percentiles: [10, 50, 90]

@@ -1,0 +1,146 @@
+version: 4
+study: reference_weak_leak_v4
+interface_version: transfer_v4.0
+seed: 42
+
+transfer_config_path: configs/transfer_v4.yaml
+
+defaults:
+  alpha: 0.005
+  min_cal_rank_n: 199
+  rolling_window_w: 200
+  min_target_blend_n: 20
+  blend_shrinkage_k: 50.0
+  local_fit_complete_days: 3
+  min_fit_scale_samples: 4
+  iqr_to_sigma_divisor: 1.349
+  resolution_min_floor: 0.05
+  r1_resolution_min_floor: 1.0e-3
+  upper_quantile: 0.95
+  quantile_method: linear
+  quarantine_alarms: true
+  quarantine_unscorable: true
+  quarantine_suspected_switch: true
+  r1_steady_channels:
+    - p0_init_temp_c
+    - p1_pressurize_dur_s
+    - p1_plateau_pressure_bar
+    - p3b_hold_pressure_bar
+    - p3b_pre_temp_at_t0_c
+    - p3b_pre_slope_at_t0_c
+  r1_core_temp_channels:
+    - p0_init_temp_c
+    - p3b_pre_temp_at_t0_c
+    - p3b_pre_slope_at_t0_c
+  r1_core_press_channels:
+    - p1_plateau_pressure_bar
+    - p3b_hold_pressure_bar
+  r1_optional_setpoint_col: pressure_setpoint_bar
+  r1_require_both_sources_and_target_setpoint: true
+  r1_support_quantile: 0.95
+  r1_tie_tol: 1.0e-9
+  r2_block1_n: 199
+  r2_block2_n: 199
+  r2_allow_short_block_merge: false
+  r2_shadow_only: true
+  h_init_history_mode: auto
+  g3_startup_mode: source_prior
+  g3_local_t2_seed_mode: keep_quarantined_queue
+  require_all_sources_valid: false
+  snapshot_on_clean_admit: true
+  bootstrap_window_cap: 200
+
+policies:
+  - policy_id: Z_R1_R2_combo
+    family: R1_R2
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: z_r1_r2_combo_candidate
+    description: R1 pre-exhaust condition-matched single-source startup plus R2 two-block 199+199 shadow guarded T2.
+  - policy_id: Z_G3_T2_orig
+    family: G3
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: z_g3_t2_original_baseline
+    description: Original v3 G3 source-prior startup switching at 199 cal cycles to unprotected local T2.
+  - policy_id: Z_wait_T2_orig
+    family: WAIT_T2
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: z_wait_t2_original_control
+    description: Pure waiting startup with no alarms until local 3-day fit + 199 cal cycles enable unprotected T2.
+  - policy_id: Z_G3_T2_delayed_unprotected
+    family: G3_DELAYED_T2
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: z_g3_t2_delayed_unprotected_control
+    description: G3 startup sharing exact state copy up to R2 switch point, then enabling unprotected T2 without T_floor.
+  - policy_id: Z_R1_T2_orig
+    family: R1_T2
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: z_r1_only_t2_candidate
+    description: R1 pre-exhaust condition-matched single-source startup switching at 199 cal cycles to unprotected T2.
+  - policy_id: Z_G3_R2_guarded
+    family: G3_R2
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: z_r2_only_guarded_candidate
+    description: G3 startup sharing state copy with delayed unprotected T2 up to R2 switch point, plus T_floor=max(T0_1,T0_2).
+  - policy_id: G0_source_frozen
+    family: G0
+    rolling_window_w: 0
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: source_frozen_control
+    description: Frozen source max raw threshold prior with no target updates.
+  - policy_id: G1_local_T0
+    family: G1_T0
+    rolling_window_w: 0
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: local_fixed_control
+    description: Local T0 order-statistic threshold after 3 fit days and >=199 cal cycles.
+  - policy_id: G1_local_T2
+    family: G1_T2
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: local_adaptive_baseline
+    description: Local T2 rolling W=200 threshold with quarantine for alarms, unscorable cycles, and switches.
+
+arms_6way:
+  - Z_G3_T2_orig
+  - Z_wait_T2_orig
+  - Z_G3_T2_delayed_unprotected
+  - Z_R1_T2_orig
+  - Z_G3_R2_guarded
+  - Z_R1_R2_combo
+
+counterfactuals:
+  cf_ids:
+    - CF1_cal_window
+    - CF2_history_window
+    - CF3_switch_handling
+    - CF4_feedback_delay
+    - CF5_cu119_visibility
+  cf3_switch_window_cycles: 20
+  cf4_inject_bursts: [1, 5, 6]
+  cf4_inject_position: 5
+  cf4_inject_score_c: 40.9
+  cf4_inject_multiplier: 5.0
+  cf4_feedback_delay_days: 7.0
+  cf5_p4a_max_tau_s: 20
+  cf5_min_consecutive_fresh: 3
+
+paired_attribution:
+  pair_grouping: same_day_anon
+  default_feedback_status: pending_untracked

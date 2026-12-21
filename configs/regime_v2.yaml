@@ -1,0 +1,117 @@
+version: 2
+route: E4
+study: joint_selection_v2
+seed: 42
+
+regime:
+  short_window_w: 200
+  sensitivity_windows:
+    - 100
+  regime_bounds_q_low: 0.01
+  regime_bounds_q_high: 0.99
+  regime_min_deviating_metrics: 2
+  candidate_window_n: 5
+  candidate_min_deviating_cycles: 3
+  regime_check_features:
+    - p1_pressurize_dur_s
+    - p1_plateau_pressure_bar
+    - p3b_hold_pressure_bar
+  recipe_columns:
+    - recipe_version
+    - recipe_id
+    - formula_version
+  stratify_by_restart: true
+  min_stratum_bound_n: 10
+  min_stratum_ref_n: 10
+
+reference:
+  max_tau_s: 20
+  early_cutoff_s: 20
+  min_fit_cycles: 10
+  min_short_cycles: 10
+  min_tau_samples: 3
+  upper_quantile: 0.95
+  quantile_method: linear
+  scale_floor: 0.25
+  min_feature_std: 1.0e-8
+  use_late_gate_above_20: true
+
+feedback_and_promotion:
+  quarantine_alarms: true
+  quarantine_unscorable: true
+  min_confirmed_shift_normal_n: 15
+  delayed_feedback_days: 7
+  rollback_normal_streak: 5
+  rollback_alarm_window_m: 20
+  rollback_alarm_burst_k: 5
+  rollback_on_missed_feedback_leak: true
+
+contamination_audit:
+  inject_consecutive_leaks:
+    - 1
+    - 5
+    - 6
+    - 10
+  inject_temp_rise_c: 12.0
+
+configs:
+  - config_id: E4_dual_parallel_w200
+    input_group: p4a_temp_regime_dual
+    ref_mode: dual_parallel
+    short_window_w: 200
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    allow_unconfirmed_promote: false
+    stratify_by_restart: true
+    control_only: false
+    is_default_start: true
+    complexity_dim: 2
+    description: Frozen stratified long-term reference for primary alarms paired with audit-only quarantined W=200 short-term observation and regime hints.
+  - config_id: E4_long_term_fixed
+    input_group: p4a_temp_regime_long
+    ref_mode: long_term
+    short_window_w: 0
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    allow_unconfirmed_promote: false
+    stratify_by_restart: true
+    control_only: false
+    is_default_start: false
+    complexity_dim: 1
+    description: Frozen stratified long-term reference control with causal regime deviation tracking.
+  - config_id: E4_short_term_sim_w200
+    input_group: p4a_temp_regime_sim
+    ref_mode: short_term_sim
+    short_window_w: 200
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    allow_unconfirmed_promote: false
+    stratify_by_restart: true
+    control_only: false
+    is_default_start: false
+    complexity_dim: 2
+    description: New-reference activation simulation requiring both verified regime shift and independent normal quality feedback, with automatic rollback.
+  - config_id: E4_dual_parallel_w100
+    input_group: p4a_temp_regime_dual
+    ref_mode: dual_parallel
+    short_window_w: 100
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    allow_unconfirmed_promote: false
+    stratify_by_restart: true
+    control_only: false
+    is_default_start: false
+    complexity_dim: 2
+    description: Audit-only quarantined W=100 short-term observation paired with frozen long-term primary alarms.
+  - config_id: E4_short_term_unquarantined_ctrl
+    input_group: p4a_temp_regime_ctrl
+    ref_mode: short_term_sim
+    short_window_w: 200
+    quarantine_alarms: false
+    quarantine_unscorable: true
+    allow_unconfirmed_promote: true
+    stratify_by_restart: true
+    control_only: true
+    is_default_start: false
+    complexity_dim: 2
+    description: Unquarantined pollution and premature-promotion stress control (non-selectable).

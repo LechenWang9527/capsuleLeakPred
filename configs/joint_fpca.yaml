@@ -1,0 +1,60 @@
+version: 1
+route: D
+study: joint_selection_v1
+seed: 42
+branch_name: fpca_p4a
+
+grid:
+  use_pre_exhaust_prefix: true
+  pre_window_s: 60
+  p4a_max_tau_s: 30
+  early_cutoff_s: 20
+
+fpca:
+  mean_bandwidth_pre_s: 3.0
+  mean_bandwidth_p4a_s: 1.5
+  cov_bandwidth_pre_s: 4.0
+  cov_bandwidth_p4a_s: 2.0
+  temp_scale_floor_c: 0.25
+  pressure_scale_floor: 0.05
+  noise_var_floor: 0.05
+  min_eig_abs: 1.0e-6
+  min_eig_rel: 1.0e-4
+
+applicability:
+  min_fit_cycles: 10
+  min_fit_p4a_obs_per_cycle: 2
+  min_grid_obs_count: 3
+  min_grid_obs_frac: 0.05
+  min_fit_temp_obs_rate: 0.20
+  min_fit_press_obs_rate: 0.20
+
+scoring:
+  min_p4a_temp_obs_for_score: 2
+  min_p4a_press_obs_for_score: 2
+  recent_residual_window_s: 3
+  recent_residual_blend: 0.5
+  score_tau_smooth_bandwidth_s: 2.0
+  score_scale_upper_quantile: 0.95
+  score_scale_floor: 0.25
+  tp_temp_weight: 0.7
+  tp_press_weight: 0.3
+  joint_spe_weight: 0.5
+  joint_t2_weight: 0.5
+  cool_gate_min_z: 1.5
+  cool_gate_max_z: 2.5
+  cool_gate_quantile: 0.01
+  cool_gate_margin_z: 0.25
+
+search_space:
+  input_groups:
+    - temp
+    - temp_pressure
+  n_components_grid:
+    - 1
+    - 2
+    - 3
+  score_modes:
+    - upward_residual
+    - resid_score_joint
+  default_config_id: D_temp_pc1_upward

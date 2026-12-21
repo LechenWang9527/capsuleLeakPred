@@ -1,0 +1,147 @@
+version: 1
+seed: 42
+
+inputs:
+  cu308_data_config: configs/data_cu308.yaml
+  cu308_inventory_audit: data/interim/cu308/cu308_inventory_audit.json
+  cu308_cycle_index: data/interim/cu308/cu308_cycle_index.parquet
+  cu308_fc60_labels: data/interim/cu308/cu308_fc60_labels.parquet
+  cu308_channels_cache: data/interim/cu308_channels_cache
+  cu308_workcenter: CU308
+  cu412_step3_config: configs/evaluation_step3.yaml
+  cu412_features_parquet: data/processed/cu412_wide_features.parquet
+  cu412_channels_cache: data/interim/channels_cache
+  cu412_workcenter: CU412
+
+outputs:
+  experiments_dir: experiments/cu308_benchmark_v1
+  figures_dir: reports/figures
+  figure_prefix: cu308_benchmark_v1
+
+audit_expectations:
+  checksum_verified_files: 15
+  retained_cycles: 2698
+  normal_cycles: 2692
+  positive_cycles: 6
+  fc60_total_rows: 8
+  fc60_matched_rows: 6
+  fc60_unmatched_rows: 2
+  event_gap_sec: 21600.0
+
+split:
+  plant_timezone: Asia/Singapore
+  start_date: "2026-11-01"
+  eval_start_date: "2026-11-09"
+  end_date: "2026-12-01"
+  fit_count: 500
+  cal_count: 253
+  eval_count: 1945
+
+calibration:
+  order_stat_quantile: 0.995
+  fp_budget_max: 9
+  wilson_z: 1.959963984540054
+
+replay:
+  horizon_s: 600
+  max_hold_sec: 60.0
+  setpoint_max_hold_sec: 400.0
+  recording_break_gap_sec: 120.0
+  downtime_gap_sec: 300.0
+
+method_a:
+  quantile: 0.999
+  heat_buffer_c: 2.0
+  valve_buffer_pp: 3.0
+  heat_start_s: 120
+  heat_stop_s: 600
+  valve_start_s: 140
+  valve_stop_s: 250
+  persistence_s: 10
+
+method_b:
+  early_start_s: 0
+  early_stop_s: 119
+  min_span_s: 9
+  min_distinct_samples: 2
+
+method_c:
+  primary_window: 10
+  windows: [5, 10, 20]
+  min_history_cycles: 3
+  mad_scale_factor: 1.4826
+  scale_floor_c: 1.0
+  min_span_s: 9
+  min_distinct_samples: 2
+
+method_d:
+  stage_detection:
+    high_front_fraction: 0.40
+    high_percentile: 95.0
+    min_p_high: 1.0
+    high_on_ratio: 0.96
+    high_on_search_max_s: 120
+    high_off_min_offset_s: 20
+    high_off_drop_ratio: 0.95
+    high_off_ramp_trigger_ratio: 0.985
+    high_off_ramp_lookahead_s: 15
+    high_off_confirm_s: 5
+    high_cool_s: 85
+    mid_ref_start_offset_s: -60
+    mid_ref_end_offset_s: -10
+    mid_ratio_min: 0.20
+    mid_ratio_max: 0.92
+    mid_band_tol: 0.03
+    mid_confirm_s: 10
+    mid_break_fraction: 0.90
+    min_stage_duration_s: 15
+    min_high_total_s: 30
+    min_valid_temp_ticks: 10
+    min_valid_valve_ticks: 10
+    min_real_valve_samples: 5
+  gmm:
+    floor: 0.01
+    tol: 0.000001
+    max_iter: 500
+
+method_e:
+  ridge_alpha: 1.0
+  mad_scale_factor: 1.4826
+  scale_floor_c: 1.0
+  min_stage_fit_samples: 10
+  min_span_s: 9
+  min_distinct_samples: 2
+  causal_stage:
+    high_on_ratio: 0.90
+    high_cool_s: 85
+    ramp_min_offset_s: 20
+    ramp_drop_ratio: 0.95
+    mid_band_margin: 0.04
+    mid_min_ratio: 0.20
+    default_mid_ratio: 0.73
+
+method_f:
+  cusum_drift_k: 0.5
+
+method_t:
+  cu412_quantile: 0.999
+  cu412_heat_buffer_c: 2.0
+  heat_start_s: 120
+  heat_stop_s: 600
+  persistence_s: 10
+
+plot:
+  dpi: 150
+  bg: "#FFFFFF"
+  text: "#1E293B"
+  muted: "#475569"
+  grid: "#E2E8F0"
+  palette:
+    blue: "#0072B2"
+    vermilion: "#D55E00"
+    green: "#009E73"
+    orange: "#E69F00"
+    sky: "#56B4E9"
+    purple: "#CC79A7"
+    slate: "#334155"
+    gray: "#94A3B8"

@@ -1,0 +1,127 @@
+version: 1
+route: C
+study: joint_selection_v1
+seed: 42
+
+input_groups:
+  process:
+    covariates:
+      - p0_restart_flag
+      - p1_pressurize_dur_s
+      - p1_plateau_pressure_bar
+      - p3b_hold_pressure_bar
+      - p3b_hold_valve_pct
+    requires_thermal: false
+  process_thermal:
+    covariates:
+      - p0_restart_flag
+      - p1_pressurize_dur_s
+      - p1_plateau_pressure_bar
+      - p3b_hold_pressure_bar
+      - p3b_hold_valve_pct
+      - p0_init_temp_c
+      - p3b_pre_temp_at_t0_c
+      - p3b_pre_slope_at_t0_c
+    requires_thermal: true
+
+gmm:
+  n_init: 5
+  max_iter: 100
+  tol: 1.0e-6
+  reg_covar: 0.05
+  min_feature_std: 1.0e-8
+  min_fit_cycles_base: 8
+  min_fit_cycles_per_component: 3
+  min_fit_cov_rate: 0.5
+  min_component_weight: 0.001
+  min_component_n: 0.99
+
+gmr:
+  ridge_alpha: 2.0
+  prior_strength: 3.0
+  sigma_floor: 0.25
+  early_summary_end_tau: 20
+  late_summary_start_tau: 21
+  min_tau_fit_samples: 5
+  min_component_tau_samples: 3.0
+
+scoring:
+  score_scale: neg_log10_sf
+  early_end_tau: 20
+  low_density_d2_mult: 2.0
+  low_density_d2_per_dim: 16.0
+  low_density_logp_margin: 12.0
+
+configs:
+  - config_id: C_proc_k1_gmr
+    input_group: process
+    n_components: 1
+    mode: gmr
+    is_default_start: true
+    description: Process covariates only, 1-component conditional GMR (default start).
+  - config_id: C_proc_k1_hard
+    input_group: process
+    n_components: 1
+    mode: hard_group
+    is_default_start: false
+    description: Process covariates only, 1-component global normal trajectory.
+  - config_id: C_proc_k2_gmr
+    input_group: process
+    n_components: 2
+    mode: gmr
+    is_default_start: false
+    description: Process covariates only, 2-component conditional GMR.
+  - config_id: C_proc_k2_hard
+    input_group: process
+    n_components: 2
+    mode: hard_group
+    is_default_start: false
+    description: Process covariates only, 2-component hard X-regime grouping.
+  - config_id: C_proc_k3_gmr
+    input_group: process
+    n_components: 3
+    mode: gmr
+    is_default_start: false
+    description: Process covariates only, 3-component conditional GMR.
+  - config_id: C_proc_k3_hard
+    input_group: process
+    n_components: 3
+    mode: hard_group
+    is_default_start: false
+    description: Process covariates only, 3-component hard X-regime grouping.
+  - config_id: C_proc_therm_k1_gmr
+    input_group: process_thermal
+    n_components: 1
+    mode: gmr
+    is_default_start: false
+    description: Process plus pre-exhaust thermal covariates, 1-component conditional GMR.
+  - config_id: C_proc_therm_k1_hard
+    input_group: process_thermal
+    n_components: 1
+    mode: hard_group
+    is_default_start: false
+    description: Process plus pre-exhaust thermal covariates, 1-component normal trajectory.
+  - config_id: C_proc_therm_k2_gmr
+    input_group: process_thermal
+    n_components: 2
+    mode: gmr
+    is_default_start: false
+    description: Process plus pre-exhaust thermal covariates, 2-component conditional GMR.
+  - config_id: C_proc_therm_k2_hard
+    input_group: process_thermal
+    n_components: 2
+    mode: hard_group
+    is_default_start: false
+    description: Process plus pre-exhaust thermal covariates, 2-component hard X-regime grouping.
+  - config_id: C_proc_therm_k3_gmr
+    input_group: process_thermal
+    n_components: 3
+    mode: gmr
+    is_default_start: false
+    description: Process plus pre-exhaust thermal covariates, 3-component conditional GMR.
+  - config_id: C_proc_therm_k3_hard
+    input_group: process_thermal
+    n_components: 3
+    mode: hard_group
+    is_default_start: false
+    description: Process plus pre-exhaust thermal covariates, 3-component hard X-regime grouping.

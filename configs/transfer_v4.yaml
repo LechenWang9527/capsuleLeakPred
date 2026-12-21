@@ -1,0 +1,240 @@
+version: 4
+study: reference_weak_leak_v4
+interface_version: transfer_v4.0
+seed: 42
+
+core_config_path: configs/joint_core.yaml
+transfer_v3_config_path: configs/transfer_v3.yaml
+
+scope:
+  dev_machines:
+    - CU109
+    - CU119
+    - CU308
+  disabled_machines:
+    - CU412
+    - CUG02
+    - G02
+  holdout_machine: CU410
+  holdout_requires_freeze: true
+  holdout_requires_independent_review: true
+
+f0_contract:
+  frozen_cycle_key:
+    - anon_machine_key
+    - cycle_idx
+    - start_sec
+  v3_cycle_key_alias:
+    - machine
+    - cycle_idx
+    - start_sec
+  arrival_delay_s: 0.0
+  arrival_time_mode: simulated_zero_delay_device_time
+  arrival_time_is_simulated: true
+  has_site_deadline_clock: false
+  disable_machine_id_branching: true
+  hold_stages:
+    - P2A
+    - P2B
+    - P3B
+  p4a_main_max_tau_s: 20
+  prefix_cutoffs_s: [0, 5, 10, 15, 20, 25, 30]
+  resolution_min_floor: 0.05
+
+f1_splits:
+  outer_folds:
+    - fold_id: 1
+      source_machines: [CU109, CU308]
+      target_machine: CU119
+    - fold_id: 2
+      source_machines: [CU119, CU308]
+      target_machine: CU109
+    - fold_id: 3
+      source_machines: [CU109, CU119]
+      target_machine: CU308
+  fit_start_day: 0
+  fit_end_day: 3
+  cal_start_day: 3
+  cal_end_day: 6
+  eval_start_day: 6
+  weekly_windows:
+    - name: W1_Nov07_13
+      start_day: 6
+      end_day: 13
+      cu109_diag_window: false
+    - name: W2_Nov14_20
+      start_day: 13
+      end_day: 20
+      cu109_diag_window: false
+    - name: W3_Nov21_27
+      start_day: 20
+      end_day: 27
+      cu109_diag_window: true
+    - name: W4_Nov28_end
+      start_day: 27
+      end_day: null
+      cu109_diag_window: false
+  z2_start_days: [13, 20, 27]
+  auto_local_fit_complete_days: 3
+  auto_local_min_cal_n: 199
+
+reference_v4:
+  alpha: 0.005
+  min_cal_rank_n: 199
+  rolling_window_w: 200
+  local_fit_complete_days: 3
+  r1_steady_channels:
+    - p0_init_temp_c
+    - p1_pressurize_dur_s
+    - p1_plateau_pressure_bar
+    - p3b_hold_pressure_bar
+    - p3b_pre_temp_at_t0_c
+    - p3b_pre_slope_at_t0_c
+  r1_optional_setpoint_col: pressure_setpoint_bar
+  r1_require_both_sources_and_target_setpoint: true
+  r1_support_quantile: 0.95
+  r1_tie_tol: 1.0e-9
+  r1_iqr_to_sigma_divisor: 1.349
+  r1_fallback_policy: G3_source_max_or_insufficient_info
+  r2_block1_n: 199
+  r2_block2_n: 199
+  r2_allow_short_block_merge: false
+  r2_shadow_only: true
+  arms_6way:
+    - Z_G3_T2_orig
+    - Z_wait_T2_orig
+    - Z_G3_T2_delayed_unprotected
+    - Z_R1_T2_orig
+    - Z_G3_R2_guarded
+    - Z_R1_R2_combo
+  counterfactuals_5way:
+    - CF1_cal_window
+    - CF2_history_window
+    - CF3_switch_handling
+    - CF4_feedback_delay
+    - CF5_cu119_visibility
+
+weak_leak_v4:
+  p4a_max_tau_s: 20
+  tau_bin_width_s: 1
+  pressure_drop_bin_width: 0.1
+  min_ref_cycles_per_bin: 10
+  min_consecutive_fresh_points: 3
+  mad_scale_factor: 1.4826
+  require_fresh_temp_and_press: true
+  joint_recalibration_alpha: 0.005
+  min_cal_rank_n: 199
+  comparisons_5way:
+    - W_ctrl_orig
+    - W_tp_only
+    - W_merged_joint
+    - W_branch_off_same_thr
+    - W_causal_lag_neg_ctrl
+  z_overlays_2way:
+    - Z_R1_R2_plus_TP
+    - Z_G3_FPCA_plus_TP
+  physical_stop_on_inseparable_flat_tp: true
+
+regime_stress_v4:
+  scenarios_6way:
+    - S1_stop_restart
+    - S2_known_regime_return
+    - S3_unknown_regime_switch
+    - S4_new_machine_cold_start
+    - S5_acquisition_change
+    - S6_switch_with_leak
+  stress_inject_bursts: [1, 5, 6]
+  feedback_delay_days: 7.0
+  effective_next_cycle: true
+  two_channel_strict_isolation: true
+  separate_observed_vs_simulated: true
+
+f4_evaluation:
+  run_id: default_v4
+  target_fp_per_1000: 5.0
+  wilson_z: 1.959963984540054
+  day_block_bootstrap_iters: 500
+  event_gap_sec: 21600.0
+  baseline_policy_id: G1_local_T2
+  baseline_config_id: A_rt_r20
+  fpca_config_id: D_temp_pc3_joint
+  cu109_full_max_fp: 14
+  cu109_w3_max_fp: 3
+  z_min_first_hit: 19
+  min_repeat_gain_weeks: 2
+  h_repro_expected:
+    A_rt_r20_pooled_first_hit: 19
+    A_rt_r20_pooled_first_tires: 20
+    A_rt_r20_pooled_fp: 5
+    A_rt_r20_pooled_scorable: 7642
+    per_machine_A_rt_r20:
+      CU109:
+        first_hit: 8
+        first_tires: 8
+        fp: 4
+        scorable: 2914
+      CU119:
+        first_hit: 5
+        first_tires: 6
+        fp: 1
+        scorable: 2787
+      CU308:
+        first_hit: 6
+        first_tires: 6
+        fp: 0
+        scorable: 1941
+    D_temp_pc3_joint_pooled_first_hit: 19
+    D_temp_pc3_joint_pooled_first_tires: 20
+    D_temp_pc3_joint_pooled_fp: 3
+    D_temp_pc3_joint_pooled_scorable: 7642
+  z_fpca_repro_expected:
+    pooled:
+      first_hit: 18
+      first_tires: 20
+      fp: 29
+      scorable: 7642
+    per_machine:
+      CU109:
+        first_hit: 8
+        first_tires: 8
+        fp: 23
+        scorable: 2914
+      CU119:
+        first_hit: 5
+        first_tires: 6
+        fp: 3
+        scorable: 2787
+      CU308:
+        first_hit: 5
+        first_tires: 6
+        fp: 3
+        scorable: 1941
+  four_lines:
+    - H_adaptation
+    - Z_onboarding
+    - regime_switching
+    - weak_leak_p4a_tp
+
+outputs:
+  experiments_dir: experiments/reference_weak_leak_v4
+  checkpoints_subdir: checkpoints
+  predictions_subdir: predictions
+  configs_snapshot_subdir: configs
+  required_formal_files:
+    - paired_attribution.csv
+    - machine_metrics.csv
+    - cu109_diag_w3.csv
+    - counterfactual_windows.csv
+    - reference_2x2.csv
+    - weak_leak_p4a_tp.csv
+    - regime_stress.csv
+    - coverage.csv
+    - failure_cases.csv
+    - freeze_manifest.json
+
+modules_v4:
+  reference_v4: capsule_leak_pred.models.reference_v4
+  weak_leak_features_v4: capsule_leak_pred.features.weak_leak_v4
+  weak_leak_v4: capsule_leak_pred.models.weak_leak_v4
+  regime_guard_v4: capsule_leak_pred.models.regime_guard_v4
+  regime_stress_v4: capsule_leak_pred.evaluation.regime_stress_v4

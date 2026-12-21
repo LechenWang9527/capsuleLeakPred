@@ -1,0 +1,92 @@
+version: 4
+route: P4A_TP_V4
+study: reference_weak_leak_v4
+interface_version: transfer_v4.0
+seed: 42
+
+model:
+  p4a_max_tau_s: 20
+  tau_bin_width_s: 1
+  pressure_drop_bin_width: 0.1
+  min_ref_cycles_per_bin: 10
+  min_consecutive_fresh_points: 3
+  max_fresh_gap_s: 5.0
+  mad_scale_factor: 1.4826
+  resolution_min_floor: 0.05
+  scale_floor: 0.25
+  require_fresh_temp_and_press: true
+  enforce_before_unload: true
+  r1_steady_channels:
+    - p0_init_temp_c
+    - p1_pressurize_dur_s
+    - p1_plateau_pressure_bar
+    - p3b_hold_pressure_bar
+    - p3b_pre_temp_at_t0_c
+    - p3b_pre_slope_at_t0_c
+  r1_optional_setpoint_col: pressure_setpoint_bar
+  r1_require_both_sources_and_target_setpoint: true
+  r1_support_quantile: 0.95
+  r1_tie_tol: 1.0e-9
+  r1_iqr_to_sigma_divisor: 1.349
+  joint_recalibration_alpha: 0.005
+  min_cal_rank_n: 199
+  local_fit_complete_days: 3
+  r2_block1_n: 199
+  r2_block2_n: 199
+  r2_allow_short_block_merge: false
+  rolling_window_w: 200
+  physical_stop_on_inseparable_flat_tp: true
+  flat_temp_max_rise_c: 0.25
+  flat_normal_max_c: 0.5
+  flat_max_z_score: 2.0
+  thermal_lag_min_late_rise_c: 1.0
+  pressure_outage_min_gap_s: 5.0
+
+comparisons_5way:
+  - W_ctrl_orig
+  - W_tp_only
+  - W_merged_joint
+  - W_branch_off_same_thr
+  - W_causal_lag_neg_ctrl
+
+z_overlays_2way:
+  - Z_R1_R2_plus_TP
+  - Z_G3_FPCA_plus_TP
+
+configs:
+  - config_id: P4A_TP_link_3pt
+    input_group: p4a_tp_link
+    is_default_start: true
+    complexity_dim: 1
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: false
+    params:
+      max_tau_s: 20
+      press_bin_width: 0.1
+      min_bin_cycles: 10
+      min_consecutive_fresh: 3
+      max_fresh_gap_s: 5.0
+      resolution_min_floor: 0.05
+      lag_neg_control: false
+    description: "P4A 0-20s TP-link bin median/MAD residual with 3-point persistent min and causal running max"
+
+  - config_id: P4A_TP_link_lag_neg_ctrl
+    input_group: p4a_tp_link_lag_neg_ctrl
+    is_default_start: false
+    complexity_dim: 1
+    requires_valve_p4a: false
+    requires_valve_p3b: false
+    uses_early_branch: true
+    uses_late_branch: false
+    params:
+      max_tau_s: 20
+      press_bin_width: 0.1
+      min_bin_cycles: 10
+      min_consecutive_fresh: 3
+      max_fresh_gap_s: 5.0
+      resolution_min_floor: 0.05
+      lag_neg_control: true
+      control_only: true
+    description: "Causal lag negative control using previous visible pressure-drop bin and 1-sample lag"

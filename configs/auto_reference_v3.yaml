@@ -1,0 +1,78 @@
+version: 3
+study: transfer_weak_leak_v3
+interface_version: transfer_v3.0
+seed: 42
+
+transfer_config_path: configs/transfer_v3.yaml
+
+defaults:
+  alpha: 0.005
+  min_cal_rank_n: 199
+  rolling_window_w: 200
+  min_target_blend_n: 20
+  blend_shrinkage_k: 50.0
+  local_fit_complete_days: 3
+  min_fit_scale_samples: 4
+  iqr_to_sigma_divisor: 1.349
+  resolution_min_floor: 0.05
+  upper_quantile: 0.95
+  quantile_method: linear
+  quarantine_alarms: true
+  quarantine_unscorable: true
+  quarantine_suspected_switch: true
+  h_init_history_mode: auto
+  g3_startup_mode: source_prior
+  g3_local_t2_seed_mode: keep_quarantined_queue
+  require_all_sources_valid: false
+  snapshot_on_clean_admit: true
+  bootstrap_window_cap: 200
+
+policies:
+  - policy_id: G0_source_frozen
+    family: G0
+    rolling_window_w: 0
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: source_frozen_baseline
+    description: Frozen max-threshold prior across equal-weighted source calibration sets with no target update.
+  - policy_id: G1_local_T0
+    family: G1_T0
+    rolling_window_w: 0
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: local_fixed_baseline
+    description: Fully automatic per-machine local T0 order-statistic threshold after 3 fit days and >=199 cal cycles.
+  - policy_id: G1_local_T2
+    family: G1_T2
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: local_adaptive_candidate
+    description: Fully automatic per-machine local T2 rolling W=200 threshold with alarm/unscorable quarantine.
+  - policy_id: G2_shared_blend
+    family: G2
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: shared_to_local_blend_candidate
+    description: Shared standardized threshold prior smoothly blending target median/scale via w=n/(n+50) for n>=20.
+  - policy_id: G3_shared_to_local_T2
+    family: G3
+    quarantine_alarms: true
+    quarantine_unscorable: true
+    quarantine_suspected_switch: true
+    role: shared_to_local_switch_candidate
+    description: Shared source-prior startup with independent local bootstrap queue switching between cycles to local G1-T2.
+
+stress_tests:
+  inject_window_cycles: 20
+  inject_position: 5
+  inject_bursts: [1, 5, 6]
+  inject_score_c: 40.9
+  inject_multiplier: 5.0
+  remove_top_k: [0, 1, 2, 3]
+  leave_one_cal_day_out: true
+  recovery_atol: 1.0e-9
+  max_allowed_update_contamination_rate: 0.0
