@@ -1,0 +1,14 @@
+version: 1
+purpose: PRESS-A first-gate pressure-only exhaust anchor comparison
+
+timing:
+  exhaust_below_bar: 6.0
+  plateau_min_bar: 8.0
+  # The 20 valid 1 Hz samples are [t0 - 30, t0 - 10), all strictly above 8 bar.
+  plateau_offsets_s: [-30, -10]
+  # Arm C confirmation includes t0 and requires all three samples strictly below 6 bar.
+  confirmation_samples: 3
+  tail_margin_s: 35
+  search_start_offset_s: 1
+  next_cycle_boundary: exclusive
+  max_idx_boundary: inclusive

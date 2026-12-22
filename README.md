@@ -2,6 +2,20 @@
 
 胶囊泄露预测算法研究工程。
 
+## 一条命令划分单胎硫化九阶段
+
+在仓库根目录运行。首次使用 Python 3.12 环境时先执行 `python -m pip install numpy pandas PyYAML tzdata`。
+
+```powershell
+python scripts/detect_phases.py cycle.csv -o phases.csv
+```
+
+每份 UTF-8 CSV 只放一胎，从条码出现的那一秒开始，到下一条码前截止。每秒一行，按时间排列。必填列 `pressure`（bar），推荐加 `temperature`（摄氏度），可选 `valve`（0 关、1 开）。缺测留空并保留该秒，脚本按行计时，不读取时间戳、不自动切胎。单胎模式不使用历史参考或条码前数据。
+
+输出依次为 P0 定型、P1 升压、P2A 高压冷却、P2B 高压稳态、P3A 降压、P3B 中压保压、P4A 排气、B 卸胎脉冲、P4B 抽真空。`at` 是候选起点，`confirmed` 是算法能确认的时刻，均为从 0 开始的相对秒数。确认时间为空表示未确认，原因见 `reason`。省略 `-o phases.csv` 可直接在终端查看，指定文件时不会覆盖已有文件。
+
+这是自适应判段候选，卸胎和真空边界仍待现场验证。命令只做判段，不运行 H0 泄漏预警。
+
 ## 目录结构
 
 ```text

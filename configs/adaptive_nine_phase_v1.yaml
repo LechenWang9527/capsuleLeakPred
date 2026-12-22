@@ -1,0 +1,61 @@
+version: 1
+purpose: causal S2-S4 pressure and thermal phase detection defaults
+
+pressure:
+  low_baseline_samples: 10
+  low_stability_range_bar: 0.4
+  minimum_noise_bar: 0.05
+  p0_step_min_bar: 0.5
+  p0_step_max_bar: 3.0
+  p0_search_window_s: 90
+  p0_step_slope_bar_per_s: 0.01
+  rise_window_s: 10
+  rise_min_delta_bar: 0.2
+  rise_noise_multiplier: 2.0
+  rise_non_decreasing_fraction: 0.6
+  rise_min_height_above_low_bar: 3.2
+  rise_after_p0_min_delta_bar: 0.2
+  high_platform_window_s: 15
+  high_platform_range_bar: 0.6
+  high_platform_slope_bar: 0.25
+  high_min_rise_bar: 5.0
+  p2b_pressure_tolerance_bar: 1.0
+  noise_departure_multiplier: 3.0
+  p3a_departure_bar: 0.8
+  p3a_confirm_samples: 3
+  mid_platform_window_s: 15
+  mid_platform_range_bar: 0.5
+  mid_platform_slope_bar: 0.005
+  mid_min_drop_from_high_bar: 2.0
+  mid_min_height_above_low_bar: 2.0
+  p4a_departure_bar: 0.8
+  p4a_confirm_samples: 3
+  p4a_fast_window_s: 5
+  p4a_fast_drop_bar: 0.8
+  p4a_min_falling_fraction: 0.6
+  low_platform_window_s: 5
+  low_platform_range_bar: 0.5
+  low_platform_tolerance_bar: 1.0
+  relative_anchor_fraction: 0.5
+  relative_anchor_confirm_samples: 3
+  relative_anchor_min_span_bar: 3.0
+  relative_anchor_noise_multiplier: 3.0
+
+thermal:
+  settle_window_s: 10
+  settle_range_c: 0.5
+  settle_slope_c_per_s: 0.05
+  minimum_cooling_from_observed_peak_c: 1.0
+
+pulse:
+  minimum_pressure_rise_bar: 2.0
+  maximum_return_s: 12
+  observation_s: 15
+  low_samples_before_search: 2
+  valve_open_threshold: 0.5
+
+vacuum:
+  minimum_below_low_bar: 1.0
+  confirm_samples: 3
+  exit_tolerance_bar: 0.5
+  exit_confirm_samples: 3
