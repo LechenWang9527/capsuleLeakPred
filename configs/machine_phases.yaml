@@ -1,0 +1,8 @@
+batch: data/raw/batch_20261221
+output: data/processed/machine_phases
+prefix_seconds: 90
+tags:
+  pressure: CU_PressureInBladder_Actual
+  temperature: INF_TemperatureLeakyBladder_Actual
+  valve: CU_PercentageControlValveOpenPressureInBladder_Actual
+  barcode: INF_Barcode_Actual

@@ -2,6 +2,18 @@
 
 胶囊泄露预测算法研究工程。
 
+## 整台机自动划分九阶段
+
+在仓库根目录运行，首次使用先执行 `python -m pip install numpy pandas PyYAML pyarrow tzdata`。
+
+```powershell
+python scripts/run_machine_phases.py CU109
+```
+
+把 CU109 换成机台号。脚本读取 `data/raw/batch_20261221/CU109/` 下唯一的原始 CSV。数据不随 Git 分发。文件在别处或有多个批次时，用 `python scripts/run_machine_phases.py CU109 --input "D:\exports\CU109.csv"` 指向实际文件。使用首行为站点、第二行为列名的原始多通道导出，通道按秒连续对齐，必须有实际压力和条码，温度和阀门可选。标签映射见 `configs/machine_phases.yaml`。
+
+结果在 `data/processed/machine_phases/`，文件名含机台和采集起始时间。每个正整数条码首次出现时开始一胎，止于下一条码前，要求同批次条码唯一。最后一胎标记 `ends_at_file_boundary=True`，可能不完整。每行一胎，`start_time` 为条码起始时间（精确到秒），`p4a_at` 和 `p4a_confirmed` 分别为排气起点和确认时刻相对条码的秒数。判段最多回看条码前 90 秒，未确认时查看对应的 `*_reason`。同名结果不会覆盖。
+
 ## 一条命令划分单胎硫化九阶段
 
 在仓库根目录运行。首次使用 Python 3.12 环境时先执行 `python -m pip install numpy pandas PyYAML tzdata`。
