@@ -1,0 +1,48 @@
+{
+  "study": "b03_cases3_h0_baseline",
+  "raw_zip": "data/raw/batch_20261225_b03_recipe_cases/02_Cases3_Curves.zip",
+  "raw_zip_sha256": "9e210170a5043cccdcdec0584210eb976dbf270942b1a8dae86275067b189377",
+  "snapshot_dir": "experiments/b02_cu914_cu920_h0_v1/snapshot",
+  "output_dir": "experiments/b03_cases3_h0_baseline/results",
+  "machines": [
+    {
+      "machine": "CU214",
+      "slices": [
+        "CU214/CU214_20261115-20261128.csv",
+        "CU214/CU214_20261129-20261212.csv",
+        "CU214/CU214_20261213-20261225.csv"
+      ],
+      "full_stream_seconds": 3511221,
+      "trim_start_days": 0,
+      "epoch_iso": "2026-11-15T00:00:00",
+      "fit_end_day": 5,
+      "cal_end_day": 8
+    },
+    {
+      "machine": "CU421",
+      "slices": [
+        "CU421/CU421_20261115-20261128.csv",
+        "CU421/CU421_20261129-20261212.csv",
+        "CU421/CU421_20261213-20261225.csv"
+      ],
+      "full_stream_seconds": 3513198,
+      "trim_start_days": 0,
+      "epoch_iso": "2026-11-15T00:00:00",
+      "fit_end_day": 5,
+      "cal_end_day": 8
+    },
+    {
+      "machine": "CU511",
+      "slices": [
+        "CU511/CU511_20261115-20261128.csv",
+        "CU511/CU511_20261129-20261212.csv",
+        "CU511/CU511_20261213-20261225.csv"
+      ],
+      "full_stream_seconds": 3513198,
+      "trim_start_days": 0,
+      "epoch_iso": "2026-11-15T00:00:00",
+      "fit_end_day": 5,
+      "cal_end_day": 8
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "study": "b02_cu914_cu920_h0_v1",
+  "raw_zip": "data/raw/batch_20261225_cu914_cu920/03_Curves.zip",
+  "raw_zip_sha256": "3ef143614fc59c842df4198e1f3a7b6177c957ce5387600e2fa93312b8867277",
+  "snapshot_config_sha256": {
+    "joint_core.yaml": "d2374f649073577aa45cee12560c377d38da6b90786a3ace9b56ca3be396dbb6",
+    "transfer_v4.yaml": "4bac8f23ebb9dd35a5109c9fb933609fe717175413fd1116d46f6514a214c880",
+    "h_timely_v5.yaml": "94663e828ab508f448928315771817c8513eee12178a4b019a6ac0c940999afe",
+    "batch_candidates.yaml": "9a7a86264151fb27dcd9a2388991793e11e75d34134f8ecedf83abcce5b93dca"
+  },
+  "machines": {
+    "CU914": {
+      "machine": "CU914",
+      "anon_machine_key": "F1_TGT",
+      "status": "ok",
+      "epoch_iso": "2026-11-15T00:00:00",
+      "seconds": 3498694,
+      "config_hash_h0": "c0aca1c477ea97aa25890d887ca8c313deaa2e27dfdf88ace23e82531b9ab147",
+      "prediction_sha256_h0": "3e719406fb856657fa9f2a19c15bfe12ee362e8ae2085d3d30f87f8d2e32e22a",
+      "prediction_sha256_r20": "0d17c867973e044cad7fb0e4983c6d2e9cd1b9b794ae76f6c3f059e050667435",
+      "splits": {
+        "fit_end_day": 5,
+        "cal_end_day_configured": 8,
+        "cal_end_day_effective": 8,
+        "cal_extended_days": 0,
+        "fit_boundary_excluded_reasons": {
+          "cycle_span_crosses_boundary": 1
+        },
+        "cal_boundary_excluded_reasons": {
+          "cycle_span_crosses_boundary": 1
+        }
+      },
+      "segment_counts": {
+        "total_cycles": 3576,
+        "fit_cycles": 311,
+        "fit_scorable_cycles": 309,
+        "fit_boundary_excluded_cycles": 1,
+        "cal_cycles": 325,
+        "cal_scorable_cycles": 321,
+        "cal_boundary_excluded_cycles": 1,
+        "eval_cycles": 2938,
+        "segment_sum_matches_total": 1,
+        "full_stream_total_cycles": 3576,
+        "pre_trim_excluded_cycles": 0,
+        "trim_straddle_tail_masked_secs": 0,
+        "full_stream_conservation_ok": 1
+      },
+      "h0_eval": {
+        "scorable_n": 2927,
+        "unscorable_n": 11,
+        "alarm_n": 18,
+        "alarm_rate_per_1000_scorable": 6.1496,
+        "alarm_branches": {
+          "fpca_p4a": 17,
+          "fallback_A_r20": 1
+        },
+        "unscorable_reasons": {
+          "anchor:no_6bar_crossing|fallback_A_r20:anchor:no_6bar_crossing": 10,
+          "anchor:no_search_window|fallback_A_r20:anchor:no_search_window": 1
+        },
+        "threshold_min": 1.2250352746804634,
+        "threshold_median": 3.4797133997195746,
+        "threshold_max": 5.636684132389254
+      },
+      "r20_eval": {
+        "scorable_n": 2927,
+        "unscorable_n": 11,
+        "alarm_n": 52,
+        "alarm_rate_per_1000_scorable": 17.7656
+      },
+      "runtime_s": 15.635,
+      "input_meta": {
+        "seconds": 3498694,
+        "epoch_iso": "2026-11-15T00:00:00",
+        "timezone": "Asia/Singapore",
+        "temp_clean_finite_ratio": 0.999637,
+        "pressure_finite_ratio": 0.999752,
+        "valve_finite_ratio": 0.999751,
+        "temp_fresh_count": 315772,
+        "barcode_good_pos_int_seconds": 2689521,
+        "barcode_bad_or_nonpos_seconds": 809173,
+        "cycles_built": 3576
+      },
+      "slice_stitch_audit": [
+        {
+          "slice": "03_Curves/CU914/CU914_20261115-20261128.csv",
+          "seconds": 1209600,
+          "start_utc_naive": "2026-11-15T00:00:00",
+          "end_utc_naive": "2026-11-28T23:59:59",
+          "strict_1s_monotonic": 1
+        },
+        {
+          "slice": "03_Curves/CU914/CU914_20261129-20261212.csv",
+          "seconds": 1209600,
+          "start_utc_naive": "2026-11-29T00:00:00",
+          "end_utc_naive": "2026-12-12T23:59:59",
+          "strict_1s_monotonic": 1
+        },
+        {
+          "slice": "03_Curves/CU914/CU914_20261213-20261225.csv",
+          "seconds": 1079494,
+          "start_utc_naive": "2026-12-13T00:00:00",
+          "end_utc_naive": "2026-12-25T11:51:33",
+          "strict_1s_monotonic": 1
+        }
+      ],
+      "trim_start_days": 0
+    },
+    "CU920": {
+      "machine": "CU920",
+      "anon_machine_key": "F2_TGT",
+      "status": "ok",
+      "epoch_iso": "2026-11-25T00:00:00",
+      "seconds": 2634694,
+      "config_hash_h0": "c0aca1c477ea97aa25890d887ca8c313deaa2e27dfdf88ace23e82531b9ab147",
+      "prediction_sha256_h0": "4e76959eb7a1ae0521d97a143515b071dbd9e070368a7f608c94e5702546f52e",
+      "prediction_sha256_r20": "b19c063a0edd5590d28ffa14bf2bf930c1878a2d5c8455dac7a6dbafed767caf",
+      "splits": {
+        "fit_end_day": 3,
+        "cal_end_day_configured": 6,
+        "cal_end_day_effective": 6,
+        "cal_extended_days": 0,
+        "fit_boundary_excluded_reasons": {
+          "cycle_span_crosses_boundary": 1
+        },
+        "cal_boundary_excluded_reasons": {
+          "cycle_span_crosses_boundary": 1
+        }
+      },
+      "segment_counts": {
+        "total_cycles": 2487,
+        "fit_cycles": 303,
+        "fit_scorable_cycles": 303,
+        "fit_boundary_excluded_cycles": 1,
+        "cal_cycles": 287,
+        "cal_scorable_cycles": 287,
+        "cal_boundary_excluded_cycles": 1,
+        "eval_cycles": 1895,
+        "segment_sum_matches_total": 1,
+        "full_stream_total_cycles": 3262,
+        "pre_trim_excluded_cycles": 775,
+        "trim_straddle_tail_masked_secs": 565,
+        "full_stream_conservation_ok": 1
+      },
+      "h0_eval": {
+        "scorable_n": 1883,
+        "unscorable_n": 12,
+        "alarm_n": 0,
+        "alarm_rate_per_1000_scorable": 0.0,
+        "alarm_branches": {},
+        "unscorable_reasons": {
+          "anchor:no_6bar_crossing|fallback_A_r20:anchor:no_6bar_crossing": 10,
+          "anchor:no_search_window|fallback_A_r20:anchor:no_search_window": 2
+        },
+        "threshold_min": 3.011348362934166,
+        "threshold_median": 3.011348362934166,
+        "threshold_max": 3.011348362934166
+      },
+      "r20_eval": {
+        "scorable_n": 1883,
+        "unscorable_n": 12,
+        "alarm_n": 1,
+        "alarm_rate_per_1000_scorable": 0.5311
+      },
+      "runtime_s": 9.003,
+      "input_meta": {
+        "seconds": 2634694,
+        "epoch_iso": "2026-11-25T00:00:00",
+        "timezone": "Asia/Singapore",
+        "temp_clean_finite_ratio": 0.995547,
+        "pressure_finite_ratio": 0.995557,
+        "valve_finite_ratio": 0.995557,
+        "temp_fresh_count": 232021,
+        "barcode_good_pos_int_seconds": 1886040,
+        "barcode_bad_or_nonpos_seconds": 748654,
+        "cycles_built": 2487
+      },
+      "slice_stitch_audit": [
+        {
+          "slice": "03_Curves/CU920/CU920_20261115-20261128.csv",
+          "seconds": 1209600,
+          "start_utc_naive": "2026-11-15T00:00:00",
+          "end_utc_naive": "2026-11-28T23:59:59",
+          "strict_1s_monotonic": 1
+        },
+        {
+          "slice": "03_Curves/CU920/CU920_20261129-20261212.csv",
+          "seconds": 1209600,
+          "start_utc_naive": "2026-11-29T00:00:00",
+          "end_utc_naive": "2026-12-12T23:59:59",
+          "strict_1s_monotonic": 1
+        },
+        {
+          "slice": "03_Curves/CU920/CU920_20261213-20261225.csv",
+          "seconds": 1079494,
+          "start_utc_naive": "2026-12-13T00:00:00",
+          "end_utc_naive": "2026-12-25T11:51:33",
+          "strict_1s_monotonic": 1
+        }
+      ],
+      "trim_start_days": 10
+    }
+  }
+}

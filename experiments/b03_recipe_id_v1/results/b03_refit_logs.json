@@ -1,0 +1,976 @@
+{
+  "CU914": {
+    "R2_PerRecipeFPCA": [
+      {
+        "day": 37,
+        "trigger": "new_recipe_dedicated_fit:158984",
+        "window": "rec=158984[n_fit=214,n_cal=220]",
+        "fit_n": 214,
+        "cal_n": 219,
+        "new_floor": 1.917
+      }
+    ],
+    "R3_Roll5d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[4,9)_cal[9,12)",
+        "fit_n": 556,
+        "cal_n": 316,
+        "new_floor": 2.209
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[11,16)_cal[16,19)",
+        "fit_n": 500,
+        "cal_n": 335,
+        "new_floor": 3.104
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[18,23)_cal[23,26)",
+        "fit_n": 314,
+        "cal_n": 247,
+        "new_floor": 3.37
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[25,30)_cal[30,33)",
+        "fit_n": 297,
+        "cal_n": 273,
+        "new_floor": 1.56
+      }
+    ],
+    "R3_Roll7d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[2,9)_cal[9,12)",
+        "fit_n": 607,
+        "cal_n": 316,
+        "new_floor": 1.917
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[9,16)_cal[16,19)",
+        "fit_n": 713,
+        "cal_n": 335,
+        "new_floor": 3.15
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[16,23)_cal[23,26)",
+        "fit_n": 535,
+        "cal_n": 247,
+        "new_floor": 4.067
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[23,30)_cal[30,33)",
+        "fit_n": 521,
+        "cal_n": 273,
+        "new_floor": 1.705
+      }
+    ],
+    "R3_Roll14d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 753,
+        "cal_n": 316,
+        "new_floor": 1.871
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1321,
+        "cal_n": 335,
+        "new_floor": 2.225
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1249,
+        "cal_n": 247,
+        "new_floor": 4.724
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1057,
+        "cal_n": 273,
+        "new_floor": 1.916
+      }
+    ],
+    "R3_Drift_or_14d_W14d": [
+      {
+        "day": 22,
+        "trigger": "drift",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1321,
+        "cal_n": 335,
+        "new_floor": 2.225
+      },
+      {
+        "day": 26,
+        "trigger": "drift",
+        "window": "fit[4,18)_cal[18,23)",
+        "fit_n": 1491,
+        "cal_n": 314,
+        "new_floor": 3.902
+      },
+      {
+        "day": 40,
+        "trigger": "periodic",
+        "window": "fit[20,34)_cal[34,37)",
+        "fit_n": 1004,
+        "cal_n": 300,
+        "new_floor": 2.012
+      }
+    ],
+    "R3_Roll14d_CoolGuard": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 753,
+        "cal_n": 316,
+        "new_floor": 1.871
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1321,
+        "cal_n": 335,
+        "new_floor": 2.225
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1249,
+        "cal_n": 247,
+        "new_floor": 4.724
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1057,
+        "cal_n": 273,
+        "new_floor": 1.916
+      }
+    ],
+    "R3_Roll14d_RiseFloor2p5C": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 753,
+        "cal_n": 316,
+        "new_floor": 1.871
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1321,
+        "cal_n": 335,
+        "new_floor": 2.225
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1249,
+        "cal_n": 247,
+        "new_floor": 4.724
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1057,
+        "cal_n": 273,
+        "new_floor": 1.916
+      }
+    ]
+  },
+  "CU920": {
+    "R2_PerRecipeFPCA": [],
+    "R3_Roll5d_every7d": [
+      {
+        "day": 13,
+        "trigger": "periodic",
+        "window": "fit[2,7)_cal[7,10)",
+        "fit_n": 491,
+        "cal_n": 257,
+        "new_floor": 2.015
+      },
+      {
+        "day": 21,
+        "trigger": "periodic",
+        "window": "fit[10,15)_cal[15,18)",
+        "fit_n": 182,
+        "cal_n": 321,
+        "new_floor": 1.735
+      },
+      {
+        "day": 28,
+        "trigger": "periodic",
+        "window": "fit[17,22)_cal[22,25)",
+        "fit_n": 481,
+        "cal_n": 270,
+        "new_floor": 2.193
+      }
+    ],
+    "R3_Roll7d_every7d": [
+      {
+        "day": 13,
+        "trigger": "periodic",
+        "window": "fit[0,7)_cal[7,10)",
+        "fit_n": 700,
+        "cal_n": 257,
+        "new_floor": 1.998
+      },
+      {
+        "day": 20,
+        "trigger": "periodic",
+        "window": "fit[7,14)_cal[14,17)",
+        "fit_n": 331,
+        "cal_n": 325,
+        "new_floor": 0.76
+      },
+      {
+        "day": 27,
+        "trigger": "periodic",
+        "window": "fit[14,21)_cal[21,24)",
+        "fit_n": 703,
+        "cal_n": 301,
+        "new_floor": 2.828
+      }
+    ],
+    "R3_Roll14d_every7d": [
+      {
+        "day": 13,
+        "trigger": "periodic",
+        "window": "fit[0,7)_cal[7,10)",
+        "fit_n": 700,
+        "cal_n": 257,
+        "new_floor": 1.998
+      },
+      {
+        "day": 20,
+        "trigger": "periodic",
+        "window": "fit[0,14)_cal[14,17)",
+        "fit_n": 1032,
+        "cal_n": 325,
+        "new_floor": 1.233
+      },
+      {
+        "day": 27,
+        "trigger": "periodic",
+        "window": "fit[7,21)_cal[21,24)",
+        "fit_n": 1035,
+        "cal_n": 301,
+        "new_floor": 3.154
+      }
+    ],
+    "R3_Drift_or_14d_W14d": [
+      {
+        "day": 20,
+        "trigger": "periodic",
+        "window": "fit[0,14)_cal[14,17)",
+        "fit_n": 1032,
+        "cal_n": 325,
+        "new_floor": 1.233
+      }
+    ],
+    "R3_Roll14d_CoolGuard": [
+      {
+        "day": 13,
+        "trigger": "periodic",
+        "window": "fit[0,7)_cal[7,10)",
+        "fit_n": 700,
+        "cal_n": 257,
+        "new_floor": 1.998
+      },
+      {
+        "day": 20,
+        "trigger": "periodic",
+        "window": "fit[0,14)_cal[14,17)",
+        "fit_n": 1032,
+        "cal_n": 325,
+        "new_floor": 1.233
+      },
+      {
+        "day": 27,
+        "trigger": "periodic",
+        "window": "fit[7,21)_cal[21,24)",
+        "fit_n": 1035,
+        "cal_n": 301,
+        "new_floor": 3.154
+      }
+    ],
+    "R3_Roll14d_RiseFloor2p5C": [
+      {
+        "day": 13,
+        "trigger": "periodic",
+        "window": "fit[0,7)_cal[7,10)",
+        "fit_n": 700,
+        "cal_n": 257,
+        "new_floor": 1.998
+      },
+      {
+        "day": 20,
+        "trigger": "periodic",
+        "window": "fit[0,14)_cal[14,17)",
+        "fit_n": 1032,
+        "cal_n": 325,
+        "new_floor": 1.233
+      },
+      {
+        "day": 27,
+        "trigger": "periodic",
+        "window": "fit[7,21)_cal[21,24)",
+        "fit_n": 1035,
+        "cal_n": 301,
+        "new_floor": 3.154
+      }
+    ]
+  },
+  "CU214": {
+    "R2_PerRecipeFPCA": [
+      {
+        "day": 14,
+        "trigger": "new_recipe_dedicated_fit:165778",
+        "window": "rec=165778[n_fit=202,n_cal=220]",
+        "fit_n": 202,
+        "cal_n": 220,
+        "new_floor": 1.745
+      }
+    ],
+    "R3_Roll5d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[4,9)_cal[9,12)",
+        "fit_n": 425,
+        "cal_n": 336,
+        "new_floor": 2.392
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[11,16)_cal[16,19)",
+        "fit_n": 585,
+        "cal_n": 341,
+        "new_floor": 4.668
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[18,23)_cal[23,26)",
+        "fit_n": 394,
+        "cal_n": 340,
+        "new_floor": 3.128
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[25,30)_cal[30,33)",
+        "fit_n": 561,
+        "cal_n": 344,
+        "new_floor": 3.292
+      }
+    ],
+    "R3_Roll7d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[2,9)_cal[9,12)",
+        "fit_n": 493,
+        "cal_n": 336,
+        "new_floor": 2.423
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[9,16)_cal[16,19)",
+        "fit_n": 805,
+        "cal_n": 341,
+        "new_floor": 4.384
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[16,23)_cal[23,26)",
+        "fit_n": 629,
+        "cal_n": 340,
+        "new_floor": 3.609
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[23,30)_cal[30,33)",
+        "fit_n": 786,
+        "cal_n": 344,
+        "new_floor": 2.009
+      }
+    ],
+    "R3_Roll14d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 618,
+        "cal_n": 336,
+        "new_floor": 2.52
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1299,
+        "cal_n": 341,
+        "new_floor": 4.039
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1435,
+        "cal_n": 340,
+        "new_floor": 3.652
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1416,
+        "cal_n": 344,
+        "new_floor": 1.745
+      }
+    ],
+    "R3_Drift_or_14d_W14d": [
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1299,
+        "cal_n": 341,
+        "new_floor": 4.039
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1416,
+        "cal_n": 344,
+        "new_floor": 1.745
+      }
+    ],
+    "R3_Roll14d_CoolGuard": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 618,
+        "cal_n": 336,
+        "new_floor": 2.52
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1299,
+        "cal_n": 341,
+        "new_floor": 4.039
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1435,
+        "cal_n": 340,
+        "new_floor": 3.652
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1416,
+        "cal_n": 344,
+        "new_floor": 1.745
+      }
+    ],
+    "R3_Roll14d_RiseFloor2p5C": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 618,
+        "cal_n": 336,
+        "new_floor": 2.52
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1299,
+        "cal_n": 341,
+        "new_floor": 4.039
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1435,
+        "cal_n": 340,
+        "new_floor": 3.652
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1416,
+        "cal_n": 344,
+        "new_floor": 1.745
+      }
+    ]
+  },
+  "CU421": {
+    "R2_PerRecipeFPCA": [
+      {
+        "day": 17,
+        "trigger": "new_recipe_dedicated_fit:162855",
+        "window": "rec=162855[n_fit=282,n_cal=220]",
+        "fit_n": 282,
+        "cal_n": 220,
+        "new_floor": 24.704
+      },
+      {
+        "day": 33,
+        "trigger": "new_recipe_dedicated_fit:158979",
+        "window": "rec=158979[n_fit=305,n_cal=220]",
+        "fit_n": 305,
+        "cal_n": 220,
+        "new_floor": 1.648
+      }
+    ],
+    "R3_Roll5d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[4,9)_cal[9,12)",
+        "fit_n": 477,
+        "cal_n": 297,
+        "new_floor": 1.413
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[11,16)_cal[16,19)",
+        "fit_n": 496,
+        "cal_n": 312,
+        "new_floor": 2.503
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[18,23)_cal[23,26)",
+        "fit_n": 360,
+        "cal_n": 286,
+        "new_floor": 14.229
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[25,30)_cal[30,33)",
+        "fit_n": 524,
+        "cal_n": 324,
+        "new_floor": 3.245
+      }
+    ],
+    "R3_Roll7d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[2,9)_cal[9,12)",
+        "fit_n": 533,
+        "cal_n": 297,
+        "new_floor": 1.677
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[9,16)_cal[16,19)",
+        "fit_n": 694,
+        "cal_n": 312,
+        "new_floor": 1.519
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[16,23)_cal[23,26)",
+        "fit_n": 568,
+        "cal_n": 286,
+        "new_floor": 25.174
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[23,30)_cal[30,33)",
+        "fit_n": 711,
+        "cal_n": 324,
+        "new_floor": 2.787
+      }
+    ],
+    "R3_Roll14d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 661,
+        "cal_n": 297,
+        "new_floor": 1.714
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1228,
+        "cal_n": 312,
+        "new_floor": 1.199
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1263,
+        "cal_n": 286,
+        "new_floor": 16.282
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1280,
+        "cal_n": 324,
+        "new_floor": 3.655
+      }
+    ],
+    "R3_Drift_or_14d_W14d": [
+      {
+        "day": 15,
+        "trigger": "drift",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 661,
+        "cal_n": 297,
+        "new_floor": 1.714
+      },
+      {
+        "day": 19,
+        "trigger": "drift",
+        "window": "fit[0,13)_cal[13,16)",
+        "fit_n": 1051,
+        "cal_n": 304,
+        "new_floor": 14.657
+      },
+      {
+        "day": 24,
+        "trigger": "drift",
+        "window": "fit[3,17)_cal[17,21)",
+        "fit_n": 1333,
+        "cal_n": 284,
+        "new_floor": 3.921
+      },
+      {
+        "day": 28,
+        "trigger": "drift",
+        "window": "fit[8,22)_cal[22,25)",
+        "fit_n": 1243,
+        "cal_n": 277,
+        "new_floor": 8.542
+      },
+      {
+        "day": 32,
+        "trigger": "drift",
+        "window": "fit[12,26)_cal[26,29)",
+        "fit_n": 1254,
+        "cal_n": 308,
+        "new_floor": 4.364
+      }
+    ],
+    "R3_Roll14d_CoolGuard": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 661,
+        "cal_n": 297,
+        "new_floor": 1.714
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1228,
+        "cal_n": 312,
+        "new_floor": 1.199
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1263,
+        "cal_n": 286,
+        "new_floor": 16.282
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1280,
+        "cal_n": 324,
+        "new_floor": 3.655
+      }
+    ],
+    "R3_Roll14d_RiseFloor2p5C": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 661,
+        "cal_n": 297,
+        "new_floor": 1.714
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1228,
+        "cal_n": 312,
+        "new_floor": 1.199
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1263,
+        "cal_n": 286,
+        "new_floor": 16.282
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1280,
+        "cal_n": 324,
+        "new_floor": 3.655
+      }
+    ]
+  },
+  "CU511": {
+    "R2_PerRecipeFPCA": [],
+    "R3_Roll5d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[4,9)_cal[9,12)",
+        "fit_n": 471,
+        "cal_n": 317,
+        "new_floor": 1.371
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[11,16)_cal[16,19)",
+        "fit_n": 529,
+        "cal_n": 320,
+        "new_floor": 2.274
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[18,23)_cal[23,26)",
+        "fit_n": 376,
+        "cal_n": 304,
+        "new_floor": 1.997
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[25,30)_cal[30,33)",
+        "fit_n": 486,
+        "cal_n": 281,
+        "new_floor": 2.497
+      }
+    ],
+    "R3_Roll7d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[2,9)_cal[9,12)",
+        "fit_n": 551,
+        "cal_n": 317,
+        "new_floor": 1.495
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[9,16)_cal[16,19)",
+        "fit_n": 738,
+        "cal_n": 320,
+        "new_floor": 2.607
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[16,23)_cal[23,26)",
+        "fit_n": 590,
+        "cal_n": 304,
+        "new_floor": 1.82
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[23,30)_cal[30,33)",
+        "fit_n": 695,
+        "cal_n": 281,
+        "new_floor": 2.228
+      }
+    ],
+    "R3_Roll14d_every7d": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 676,
+        "cal_n": 317,
+        "new_floor": 1.513
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1290,
+        "cal_n": 320,
+        "new_floor": 2.314
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1329,
+        "cal_n": 304,
+        "new_floor": 1.991
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1286,
+        "cal_n": 281,
+        "new_floor": 2.304
+      }
+    ],
+    "R3_Drift_or_14d_W14d": [
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1290,
+        "cal_n": 320,
+        "new_floor": 2.314
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1286,
+        "cal_n": 281,
+        "new_floor": 2.304
+      }
+    ],
+    "R3_Roll14d_CoolGuard": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 676,
+        "cal_n": 317,
+        "new_floor": 1.513
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1290,
+        "cal_n": 320,
+        "new_floor": 2.314
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1329,
+        "cal_n": 304,
+        "new_floor": 1.991
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1286,
+        "cal_n": 281,
+        "new_floor": 2.304
+      }
+    ],
+    "R3_Roll14d_RiseFloor2p5C": [
+      {
+        "day": 15,
+        "trigger": "periodic",
+        "window": "fit[0,9)_cal[9,12)",
+        "fit_n": 676,
+        "cal_n": 317,
+        "new_floor": 1.513
+      },
+      {
+        "day": 22,
+        "trigger": "periodic",
+        "window": "fit[2,16)_cal[16,19)",
+        "fit_n": 1290,
+        "cal_n": 320,
+        "new_floor": 2.314
+      },
+      {
+        "day": 29,
+        "trigger": "periodic",
+        "window": "fit[9,23)_cal[23,26)",
+        "fit_n": 1329,
+        "cal_n": 304,
+        "new_floor": 1.991
+      },
+      {
+        "day": 36,
+        "trigger": "periodic",
+        "window": "fit[16,30)_cal[30,33)",
+        "fit_n": 1286,
+        "cal_n": 281,
+        "new_floor": 2.304
+      }
+    ]
+  }
+}

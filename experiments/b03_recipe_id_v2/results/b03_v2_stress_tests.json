@@ -1,0 +1,68 @@
+{
+  "stress1_low_to_high_shock": {
+    "n_164045": 227,
+    "M0_first50_fa": 18,
+    "M0_total_fa": 43,
+    "V2_cold2x_mean_first50_fa": 0,
+    "V2_cold2x_mean_total_fa": 0
+  },
+  "stress2_aba_instant_restore": {
+    "M0_thr_before": 4.17,
+    "M0_thr_return_c1": 4.17,
+    "V2_thr_before": 5.406,
+    "V2_thr_return_c1": 1.225,
+    "V2_return_mode": "recipe_graduated",
+    "V2_return_fa": 1
+  },
+  "stress3_weak_leak_sensitivity": {
+    "CU920_158301": {
+      "S1_thr_med": 3.011,
+      "V2_thr_med": 1.387,
+      "S1_detect_pct": {
+        "score_3.0": 0.0,
+        "score_5.0": 100.0,
+        "score_10.0": 100.0
+      },
+      "V2_detect_pct": {
+        "score_3.0": 97.3,
+        "score_5.0": 100.0,
+        "score_10.0": 100.0
+      }
+    },
+    "CU920_160071": {
+      "S1_thr_med": 3.011,
+      "V2_thr_med": 1.206,
+      "S1_detect_pct": {
+        "score_3.0": 0.0,
+        "score_5.0": 100.0,
+        "score_10.0": 100.0
+      },
+      "V2_detect_pct": {
+        "score_3.0": 91.8,
+        "score_5.0": 100.0,
+        "score_10.0": 100.0
+      }
+    },
+    "CU214_165778": {
+      "S1_thr_med": 60.663,
+      "V2_thr_med": 3.53,
+      "S1_detect_pct": {
+        "score_3.0": 0.0,
+        "score_5.0": 0.0,
+        "score_10.0": 0.0
+      },
+      "V2_detect_pct": {
+        "score_3.0": 0.0,
+        "score_5.0": 91.0,
+        "score_10.0": 100.0
+      }
+    }
+  },
+  "stress4_anti_masking_mean_and_bucket": {
+    "injected_5_hit": 5,
+    "quarantined_n": 5,
+    "max_admitted_score": 0.555,
+    "mean_n_cycles_admitted": 35,
+    "passed": true
+  }
+}

@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1020" viewBox="0 0 1600 1020">
+<rect width="1600" height="1020" fill="#FFFFFF"/>
+<style>
+  text { font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif; fill: #0F172A; }
+  .title { font-size: 20px; font-weight: 700; }
+  .sub { font-size: 12.5px; fill: #475569; }
+  .ptitle { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+  .axlbl { font-size: 11.5px; font-weight: 600; fill: #334155; }
+  .tick { font-size: 10.5px; fill: #475569; }
+  .anno { font-size: 10.5px; fill: #1E293B; }
+  .anno-sm { font-size: 9.8px; fill: #334155; }
+  .legend { font-size: 11px; fill: #0F172A; }
+</style>
+<text x="48" y="34" class="title">CU914 2026-11-25 五连胎确认非沙眼泄漏（上胎肩脱层）：冻结 H0 vs 现场原厂 FAW 逐胎审计</text>
+<text x="48" y="55" class="sub">胶囊日报第 1681 行与历史 FC60 双源确证：5 条 X/ 报废胎（00:28–01:23）；冻结 H0 实现 5/5 命中且前两模正常胎零误报，原厂误报前两模并漏报第 4 胎</text>
+<text x="92" y="98" class="ptitle">A. 连续 9 胎 H0 最高分与报警结果对照（前 2 正常胎 → 5 连胎确认泄漏 → 换囊后 2 正常胎）</text>
+<rect x="92" y="108" width="1460" height="307" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="92" y1="405.1" x2="1552" y2="405.1" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="409.1" text-anchor="end" class="tick">0</text>
+<line x1="92" y1="355.6" x2="1552" y2="355.6" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="359.6" text-anchor="end" class="tick">10</text>
+<line x1="92" y1="306.1" x2="1552" y2="306.1" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="310.1" text-anchor="end" class="tick">20</text>
+<line x1="92" y1="256.5" x2="1552" y2="256.5" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="260.5" text-anchor="end" class="tick">30</text>
+<line x1="92" y1="207.0" x2="1552" y2="207.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="211.0" text-anchor="end" class="tick">40</text>
+<line x1="92" y1="157.5" x2="1552" y2="157.5" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="161.5" text-anchor="end" class="tick">50</text>
+<line x1="92" y1="108.0" x2="1552" y2="108.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="112.0" text-anchor="end" class="tick">60</text>
+<text x="34" y="261.5" text-anchor="middle" class="axlbl" transform="rotate(-90 34 261.5)">H0 最高分 (max_score)</text>
+<rect x="416.4" y="108" width="811.1" height="307" fill="#FEF2F2" opacity="0.7"/>
+<line x1="92" y1="399.0" x2="1552" y2="399.0" stroke="#E69F00" stroke-width="2" stroke-dasharray="6,4"/>
+<line x1="1462" y1="365.0" x2="1487" y2="397.0" stroke="#B45309" stroke-width="1"/>
+<text x="1538" y="361.0" text-anchor="end" class="anno" font-weight="700" style="fill:#B45309">H0 冻结动态门槛 = 1.225</text>
+<rect x="142.1" y="405.1" width="62.0" height="2.0" fill="#475569" opacity="0.7"/>
+<text x="173.1" y="398.1" text-anchor="middle" class="anno" style="fill:#475569">-0.30</text>
+<text x="173.1" y="432" text-anchor="middle" class="anno" font-weight="700" style="fill:#0F172A">正常对照</text>
+<text x="173.1" y="447" text-anchor="middle" class="tick">00:01 | #865</text>
+<text x="173.1" y="463" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#475569">H0: 正常放行</text>
+<text x="173.1" y="478" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#D55E00">FAW: 误报! (Δ=+0.6)</text>
+<rect x="304.3" y="405.1" width="62.0" height="2.0" fill="#475569" opacity="0.7"/>
+<text x="335.3" y="398.1" text-anchor="middle" class="anno" style="fill:#475569">-0.12</text>
+<text x="335.3" y="432" text-anchor="middle" class="anno" font-weight="700" style="fill:#0F172A">正常对照</text>
+<text x="335.3" y="447" text-anchor="middle" class="tick">00:13 | #866</text>
+<text x="335.3" y="463" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#475569">H0: 正常放行</text>
+<text x="335.3" y="478" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#D55E00">FAW: 误报! (Δ=+1.1)</text>
+<rect x="466.6" y="266.2" width="62.0" height="138.9" fill="#B91C1C" opacity="0.88"/>
+<text x="497.6" y="259.2" text-anchor="middle" class="anno" font-weight="700" style="fill:#B91C1C">28.05</text>
+<text x="497.6" y="432" text-anchor="middle" class="anno" font-weight="700" style="fill:#B91C1C">泄漏第1胎</text>
+<text x="497.6" y="447" text-anchor="middle" class="tick">00:28 | #867</text>
+<text x="497.6" y="463" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">H0: 命中 (t0+20s)</text>
+<text x="497.6" y="478" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#0072B2">FAW: 报 (Δ=+17.6)</text>
+<rect x="628.8" y="200.8" width="62.0" height="204.3" fill="#B91C1C" opacity="0.88"/>
+<text x="659.8" y="193.8" text-anchor="middle" class="anno" font-weight="700" style="fill:#B91C1C">41.25</text>
+<text x="659.8" y="432" text-anchor="middle" class="anno" font-weight="700" style="fill:#B91C1C">泄漏第2胎</text>
+<text x="659.8" y="447" text-anchor="middle" class="tick">00:43 | #868</text>
+<text x="659.8" y="463" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">H0: 命中 (t0+16s)</text>
+<text x="659.8" y="478" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#0072B2">FAW: 报 (Δ=+2.9)</text>
+<rect x="791.0" y="253.3" width="62.0" height="151.8" fill="#B91C1C" opacity="0.88"/>
+<text x="822.0" y="246.3" text-anchor="middle" class="anno" font-weight="700" style="fill:#B91C1C">30.66</text>
+<text x="822.0" y="432" text-anchor="middle" class="anno" font-weight="700" style="fill:#B91C1C">泄漏第3胎</text>
+<text x="822.0" y="447" text-anchor="middle" class="tick">00:57 | #869</text>
+<text x="822.0" y="463" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">H0: 命中 (t0+8s)</text>
+<text x="822.0" y="478" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#0072B2">FAW: 报 (Δ=+7.8)</text>
+<rect x="953.2" y="141.9" width="62.0" height="263.2" fill="#B91C1C" opacity="0.88"/>
+<text x="984.2" y="134.9" text-anchor="middle" class="anno" font-weight="700" style="fill:#B91C1C">53.16</text>
+<text x="984.2" y="432" text-anchor="middle" class="anno" font-weight="700" style="fill:#B91C1C">泄漏第4胎</text>
+<text x="984.2" y="447" text-anchor="middle" class="tick">01:10 | #870</text>
+<text x="984.2" y="463" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">H0: 命中 (t0+14s)</text>
+<text x="984.2" y="478" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#B91C1C">FAW: 漏报! (Δ=-4.9)</text>
+<rect x="1115.4" y="312.8" width="62.0" height="92.3" fill="#B91C1C" opacity="0.88"/>
+<text x="1146.4" y="305.8" text-anchor="middle" class="anno" font-weight="700" style="fill:#B91C1C">18.64</text>
+<text x="1146.4" y="432" text-anchor="middle" class="anno" font-weight="700" style="fill:#B91C1C">泄漏第5胎</text>
+<text x="1146.4" y="447" text-anchor="middle" class="tick">01:22 | #871</text>
+<text x="1146.4" y="463" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">H0: 命中 (t0+9s)</text>
+<text x="1146.4" y="478" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#0072B2">FAW: 报 (Δ=+3.6)</text>
+<rect x="1277.7" y="405.1" width="62.0" height="2.0" fill="#475569" opacity="0.7"/>
+<text x="1308.7" y="398.1" text-anchor="middle" class="anno" style="fill:#475569">-0.22</text>
+<text x="1308.7" y="432" text-anchor="middle" class="anno" font-weight="700" style="fill:#0F172A">换囊后正常</text>
+<text x="1308.7" y="447" text-anchor="middle" class="tick">02:35 | #872</text>
+<text x="1308.7" y="463" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#475569">H0: 正常放行</text>
+<text x="1308.7" y="478" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#475569">FAW: 正常</text>
+<rect x="1439.9" y="403.3" width="62.0" height="2.0" fill="#0072B2" opacity="0.88"/>
+<text x="1470.9" y="396.3" text-anchor="middle" class="anno" font-weight="700" style="fill:#0072B2">0.37</text>
+<text x="1470.9" y="432" text-anchor="middle" class="anno" font-weight="700" style="fill:#0F172A">换囊后正常</text>
+<text x="1470.9" y="447" text-anchor="middle" class="tick">02:49 | #873</text>
+<text x="1470.9" y="463" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#475569">H0: 正常放行</text>
+<text x="1470.9" y="478" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#475569">FAW: 正常</text>
+<text x="92" y="525" class="ptitle">B. 排气对齐温度曲线 T(τ)（τ=0 为排气过 6 bar 时刻，阴影为 H0 0~20s 评分窗）</text>
+<rect x="92" y="535" width="763" height="420" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="369.5" y="535" width="277.5" height="420" fill="#EFF6FF" opacity="0.8"/>
+<line x1="369.5" y1="535" x2="369.5" y2="955" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="92" y1="940.0" x2="855" y2="940.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="944.0" text-anchor="end" class="tick">50</text>
+<line x1="92" y1="865.0" x2="855" y2="865.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="869.0" text-anchor="end" class="tick">60</text>
+<line x1="92" y1="790.0" x2="855" y2="790.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="794.0" text-anchor="end" class="tick">70</text>
+<line x1="92" y1="715.0" x2="855" y2="715.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="719.0" text-anchor="end" class="tick">80</text>
+<line x1="92" y1="640.0" x2="855" y2="640.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="644.0" text-anchor="end" class="tick">90</text>
+<line x1="92" y1="565.0" x2="855" y2="565.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="84" y="569.0" text-anchor="end" class="tick">100</text>
+<line x1="92.0" y1="955" x2="92.0" y2="960" stroke="#475569" stroke-width="1"/>
+<text x="92.0" y="973" text-anchor="middle" class="tick">-20s</text>
+<line x1="230.7" y1="955" x2="230.7" y2="960" stroke="#475569" stroke-width="1"/>
+<text x="230.7" y="973" text-anchor="middle" class="tick">-10s</text>
+<line x1="369.5" y1="955" x2="369.5" y2="960" stroke="#475569" stroke-width="1"/>
+<text x="369.5" y="973" text-anchor="middle" class="tick">+0s</text>
+<line x1="508.2" y1="955" x2="508.2" y2="960" stroke="#475569" stroke-width="1"/>
+<text x="508.2" y="973" text-anchor="middle" class="tick">+10s</text>
+<line x1="646.9" y1="955" x2="646.9" y2="960" stroke="#475569" stroke-width="1"/>
+<text x="646.9" y="973" text-anchor="middle" class="tick">+20s</text>
+<line x1="785.6" y1="955" x2="785.6" y2="960" stroke="#475569" stroke-width="1"/>
+<text x="785.6" y="973" text-anchor="middle" class="tick">+30s</text>
+<text x="34" y="745.0" text-anchor="middle" class="axlbl" transform="rotate(-90 34 745.0)">检漏温度 (℃)</text>
+<text x="473.5" y="993" text-anchor="middle" class="axlbl">相对排气起点 τ (s)</text>
+<polyline points="92.0,923.5 105.9,925.8 119.7,925.8 133.6,925.8 147.5,925.8 161.4,925.8 175.2,925.8 189.1,925.8 203.0,925.8 216.9,925.8 230.7,925.8 244.6,928.0 258.5,928.0 272.3,928.0 286.2,928.0 300.1,928.0 314.0,928.0 327.8,928.0 341.7,928.0 355.6,928.0 369.5,928.0 383.3,928.0 397.2,928.0 411.1,928.0 424.9,928.0 438.8,928.0 452.7,928.0 466.6,928.0 480.4,928.0 494.3,928.0 508.2,928.0 522.1,928.0 535.9,928.0 549.8,928.0 563.7,928.0 577.5,928.0 591.4,928.0 605.3,928.0 619.2,928.0 633.0,928.0 646.9,928.0 660.8,924.2 674.7,924.2 688.5,924.2 702.4,924.2 716.3,924.2 730.1,924.2 744.0,924.2 757.9,924.2 771.8,924.2 785.6,924.2 799.5,905.5 813.4,905.5 827.3,905.5 841.1,905.5 855.0,905.5" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5,3"/>
+<polyline points="92.0,921.2 105.9,921.2 119.7,921.2 133.6,919.0 147.5,919.0 161.4,919.0 175.2,919.0 189.1,919.0 203.0,919.0 216.9,919.0 230.7,919.0 244.6,919.0 258.5,919.0 272.3,920.5 286.2,920.5 300.1,920.5 314.0,920.5 327.8,920.5 341.7,920.5 355.6,920.5 369.5,920.5 383.3,920.5 397.2,920.5 411.1,919.0 424.9,919.0 438.8,919.0 452.7,919.0 466.6,919.0 480.4,919.0 494.3,919.0 508.2,919.0 522.1,919.0 535.9,919.0 549.8,919.0 563.7,919.0 577.5,919.0 591.4,919.0 605.3,919.0 619.2,919.0 633.0,919.0 646.9,919.0 660.8,919.0 674.7,919.0 688.5,924.2 702.4,924.2 716.3,924.2 730.1,924.2 744.0,924.2 757.9,924.2 771.8,924.2 785.6,924.2 799.5,924.2 813.4,924.2 827.3,886.8 841.1,886.8 855.0,886.8" fill="none" stroke="#475569" stroke-width="1.6" stroke-dasharray="5,3"/>
+<polyline points="92.0,912.2 105.9,912.2 119.7,912.2 133.6,912.2 147.5,912.2 161.4,912.2 175.2,912.2 189.1,912.2 203.0,912.2 216.9,912.2 230.7,913.0 244.6,913.0 258.5,913.0 272.3,913.0 286.2,913.0 300.1,913.0 314.0,913.0 327.8,913.0 341.7,913.0 355.6,913.0 369.5,913.8 383.3,913.8 397.2,913.8 411.1,913.8 424.9,913.8 438.8,913.8 452.7,913.8 466.6,913.8 480.4,913.8 494.3,913.8 508.2,911.5 522.1,911.5 535.9,911.5 549.8,911.5 563.7,911.5 577.5,911.5 591.4,911.5 605.3,911.5 619.2,911.5 633.0,911.5 646.9,572.5 660.8,572.5 674.7,572.5 688.5,572.5 702.4,572.5 716.3,572.5 730.1,572.5 744.0,572.5 757.9,572.5 771.8,572.5 785.6,712.0 799.5,712.0 813.4,712.0 827.3,712.0 841.1,712.0 855.0,712.0" fill="none" stroke="#0072B2" stroke-width="2.2"/>
+<circle cx="646.9" cy="572.5" r="4.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1.2"/>
+<polyline points="92.0,887.5 105.9,887.5 119.7,887.5 133.6,887.5 147.5,887.5 161.4,887.5 175.2,886.8 189.1,886.8 203.0,886.8 216.9,886.8 230.7,886.8 244.6,886.8 258.5,886.8 272.3,886.8 286.2,886.8 300.1,886.8 314.0,885.2 327.8,885.2 341.7,885.2 355.6,885.2 369.5,885.2 383.3,885.2 397.2,885.2 411.1,885.2 424.9,885.2 438.8,885.2 452.7,881.5 466.6,881.5 480.4,881.5 494.3,881.5 508.2,881.5 522.1,881.5 535.9,881.5 549.8,881.5 563.7,881.5 577.5,881.5 591.4,594.2 605.3,594.2 619.2,594.2 633.0,594.2 646.9,594.2 660.8,594.2 674.7,594.2 688.5,594.2 702.4,594.2 716.3,594.2 730.1,704.5 744.0,704.5 757.9,704.5 771.8,704.5 785.6,704.5 799.5,704.5 813.4,704.5 827.3,704.5 841.1,704.5 855.0,704.5" fill="none" stroke="#E69F00" stroke-width="2.2"/>
+<circle cx="591.4" cy="594.2" r="4.5" fill="#E69F00" stroke="#FFFFFF" stroke-width="1.2"/>
+<polyline points="92.0,880.8 105.9,880.8 119.7,880.8 133.6,880.8 147.5,880.8 161.4,880.8 175.2,880.8 189.1,880.8 203.0,880.8 216.9,880.8 230.7,880.8 244.6,880.8 258.5,880.8 272.3,880.8 286.2,880.8 300.1,880.8 314.0,880.8 327.8,880.8 341.7,881.5 355.6,881.5 369.5,881.5 383.3,881.5 397.2,881.5 411.1,881.5 424.9,881.5 438.8,881.5 452.7,881.5 466.6,881.5 480.4,774.2 494.3,774.2 508.2,774.2 522.1,774.2 535.9,774.2 549.8,774.2 563.7,774.2 577.5,774.2 591.4,774.2 605.3,774.2 619.2,604.8 633.0,604.8 646.9,604.8 660.8,604.8 674.7,604.8 688.5,604.8 702.4,604.8 716.3,604.8 730.1,604.8 744.0,604.8 757.9,766.8 771.8,766.8 785.6,766.8 799.5,766.8 813.4,766.8 827.3,766.8 841.1,766.8 855.0,766.8" fill="none" stroke="#D55E00" stroke-width="2.2"/>
+<circle cx="480.4" cy="774.2" r="4.5" fill="#D55E00" stroke="#FFFFFF" stroke-width="1.2"/>
+<polyline points="92.0,868.8 105.9,868.8 119.7,868.8 133.6,868.8 147.5,874.8 161.4,874.8 175.2,874.8 189.1,874.8 203.0,874.8 216.9,874.8 230.7,874.8 244.6,874.8 258.5,874.8 272.3,874.8 286.2,877.8 300.1,877.8 314.0,877.8 327.8,877.8 341.7,877.8 355.6,877.8 369.5,877.8 383.3,877.8 397.2,877.8 411.1,877.8 424.9,874.0 438.8,874.0 452.7,874.0 466.6,874.0 480.4,874.0 494.3,874.0 508.2,874.0 522.1,874.0 535.9,874.0 549.8,874.0 563.7,604.0 577.5,604.0 591.4,604.0 605.3,604.0 619.2,604.0 633.0,604.0 646.9,604.0 660.8,604.0 674.7,604.0 688.5,604.0 702.4,706.0 716.3,706.0 730.1,706.0 744.0,706.0 757.9,706.0 771.8,706.0 785.6,706.0 799.5,706.0 813.4,706.0 827.3,706.0 841.1,752.5 855.0,752.5" fill="none" stroke="#B91C1C" stroke-width="2.2"/>
+<circle cx="563.7" cy="604.0" r="4.5" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.2"/>
+<polyline points="92.0,838.0 105.9,838.0 119.7,838.0 133.6,838.0 147.5,838.0 161.4,838.0 175.2,838.0 189.1,838.0 203.0,838.0 216.9,835.8 230.7,835.8 244.6,835.8 258.5,835.8 272.3,835.8 286.2,835.8 300.1,835.8 314.0,835.8 327.8,835.8 341.7,835.8 355.6,838.0 369.5,838.0 383.3,838.0 397.2,838.0 411.1,838.0 424.9,838.0 438.8,838.0 452.7,838.0 466.6,838.0 480.4,838.0 494.3,795.2 508.2,795.2 522.1,795.2 535.9,795.2 549.8,795.2 563.7,795.2 577.5,795.2 591.4,795.2 605.3,795.2 619.2,795.2 633.0,589.8 646.9,589.8 660.8,589.8 674.7,589.8 688.5,589.8 702.4,589.8 716.3,589.8 730.1,589.8 744.0,589.8 757.9,589.8 771.8,722.5 785.6,722.5 799.5,722.5 813.4,722.5 827.3,722.5 841.1,722.5 855.0,722.5" fill="none" stroke="#CC79A7" stroke-width="2.2"/>
+<circle cx="494.3" cy="795.2" r="4.5" fill="#CC79A7" stroke="#FFFFFF" stroke-width="1.2"/>
+<polyline points="92.0,911.5 105.9,911.5 119.7,913.8 133.6,913.8 147.5,913.8 161.4,913.8 175.2,913.8 189.1,913.8 203.0,913.8 216.9,913.8 230.7,913.8 244.6,913.8 258.5,915.2 272.3,915.2 286.2,915.2 300.1,915.2 314.0,915.2 327.8,915.2 341.7,915.2 355.6,915.2 369.5,915.2 383.3,915.2 397.2,915.2 411.1,915.2 424.9,915.2 438.8,915.2 452.7,915.2 466.6,915.2 480.4,915.2 494.3,915.2 508.2,915.2 522.1,915.2 535.9,913.8 549.8,913.8 563.7,913.8 577.5,913.8 591.4,913.8 605.3,913.8 619.2,913.8 633.0,913.8 646.9,913.8 660.8,913.8 674.7,921.2 688.5,921.2 702.4,921.2 716.3,921.2 730.1,921.2 744.0,921.2 757.9,921.2 771.8,921.2 785.6,921.2 799.5,921.2 813.4,909.2 827.3,909.2 841.1,909.2 855.0,909.2" fill="none" stroke="#009E73" stroke-width="1.8" stroke-dasharray="2,3"/>
+<rect x="102" y="543" width="268" height="145" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="110" y1="558" x2="132" y2="558" stroke="#475569" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="138" y="562" class="anno-sm">前 2 正常胎 (#865/#866, FAW误报)</text>
+<line x1="110" y1="577" x2="132" y2="577" stroke="#0072B2" stroke-width="2.2"/>
+<text x="138" y="581" class="anno-sm">泄漏第1胎 (#867, H0@20s)</text>
+<line x1="110" y1="596" x2="132" y2="596" stroke="#E69F00" stroke-width="2.2"/>
+<text x="138" y="600" class="anno-sm">泄漏第2胎 (#868, H0@16s)</text>
+<line x1="110" y1="615" x2="132" y2="615" stroke="#D55E00" stroke-width="2.2"/>
+<text x="138" y="619" class="anno-sm">泄漏第3胎 (#869, H0@8s)</text>
+<line x1="110" y1="634" x2="132" y2="634" stroke="#B91C1C" stroke-width="2.2"/>
+<text x="138" y="638" class="anno-sm">泄漏第4胎 (#870, H0@14s) [FAW漏报]</text>
+<line x1="110" y1="653" x2="132" y2="653" stroke="#CC79A7" stroke-width="2.2"/>
+<text x="138" y="657" class="anno-sm">泄漏第5胎 (#871, H0@9s)</text>
+<line x1="110" y1="672" x2="132" y2="672" stroke="#009E73" stroke-width="2.2" stroke-dasharray="2,3"/>
+<text x="138" y="676" class="anno-sm">换囊后正常胎 (#872)</text>
+<text x="930" y="525" class="ptitle">C. 现场原厂特征 DM_Avg / DM_Delta 掩盖机理（与 CU511 同源）</text>
+<rect x="930" y="535" width="622" height="420" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="930" y1="945.0" x2="1552" y2="945.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="922" y="949.0" text-anchor="end" class="tick">-30</text>
+<line x1="930" y1="895.0" x2="1552" y2="895.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="922" y="899.0" text-anchor="end" class="tick">-20</text>
+<line x1="930" y1="845.0" x2="1552" y2="845.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="922" y="849.0" text-anchor="end" class="tick">-10</text>
+<line x1="930" y1="795.0" x2="1552" y2="795.0" stroke="#475569" stroke-width="1.2"/>
+<text x="922" y="799.0" text-anchor="end" class="tick">+0</text>
+<line x1="930" y1="745.0" x2="1552" y2="745.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="922" y="749.0" text-anchor="end" class="tick">+10</text>
+<line x1="930" y1="695.0" x2="1552" y2="695.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="922" y="699.0" text-anchor="end" class="tick">+20</text>
+<line x1="930" y1="645.0" x2="1552" y2="645.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="922" y="649.0" text-anchor="end" class="tick">+30</text>
+<line x1="930" y1="595.0" x2="1552" y2="595.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="922" y="599.0" text-anchor="end" class="tick">+40</text>
+<line x1="930" y1="545.0" x2="1552" y2="545.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="922" y="549.0" text-anchor="end" class="tick">+50</text>
+<text x="886" y="745.0" text-anchor="middle" class="axlbl" transform="rotate(-90 886 745.0)">温度特征值 (℃)</text>
+<rect x="950.6" y="792.0" width="28" height="3.0" fill="#0072B2" opacity="0.8"/>
+<text x="964.6" y="973" text-anchor="middle" class="tick">#865</text>
+<rect x="1019.7" y="789.6" width="28" height="5.4" fill="#0072B2" opacity="0.8"/>
+<text x="1033.7" y="973" text-anchor="middle" class="tick">#866</text>
+<rect x="1088.8" y="706.8" width="28" height="88.2" fill="#0072B2" opacity="0.8"/>
+<text x="1102.8" y="973" text-anchor="middle" class="tick">漏1</text>
+<rect x="1157.9" y="780.5" width="28" height="14.5" fill="#0072B2" opacity="0.8"/>
+<text x="1171.9" y="973" text-anchor="middle" class="tick">漏2</text>
+<rect x="1227.0" y="755.9" width="28" height="39.1" fill="#0072B2" opacity="0.8"/>
+<text x="1241.0" y="973" text-anchor="middle" class="tick">漏3</text>
+<rect x="1296.1" y="795.0" width="28" height="24.5" fill="#D55E00" opacity="0.8"/>
+<text x="1310.1" y="973" text-anchor="middle" class="tick">漏4</text>
+<text x="1310.1" y="835.5" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#B91C1C">Δ=-4.89℃</text>
+<text x="1310.1" y="848.5" text-anchor="middle" class="anno-sm" style="fill:#B91C1C">FAW 漏报!</text>
+<rect x="1365.2" y="777.1" width="28" height="17.9" fill="#0072B2" opacity="0.8"/>
+<text x="1379.2" y="973" text-anchor="middle" class="tick">漏5</text>
+<rect x="1434.3" y="795.0" width="28" height="124.8" fill="#475569" opacity="0.8"/>
+<text x="1448.3" y="973" text-anchor="middle" class="tick">#872</text>
+<rect x="1503.4" y="795.0" width="28" height="13.6" fill="#475569" opacity="0.8"/>
+<text x="1517.4" y="973" text-anchor="middle" class="tick">#873</text>
+<polyline points="964.6,790.5 1033.7,790.5 1102.8,572.5 1171.9,599.0 1241.0,609.5 1310.1,601.0 1379.2,619.0 1448.3,791.0 1517.4,792.0" fill="none" stroke="#B91C1C" stroke-width="2.2"/>
+<circle cx="964.6" cy="790.5" r="4" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="1033.7" cy="790.5" r="4" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="1102.8" cy="572.5" r="4" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+<text x="1102.8" y="563.5" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#B91C1C">MinMax=44.5℃</text>
+<circle cx="1171.9" cy="599.0" r="4" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="1241.0" cy="609.5" r="4" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="1310.1" cy="601.0" r="4" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+<text x="1310.1" y="592.0" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#B91C1C">MinMax=38.8℃</text>
+<circle cx="1379.2" cy="619.0" r="4" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="1448.3" cy="791.0" r="4" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="1517.4" cy="792.0" r="4" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="942" y="893" width="262" height="50" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="0.8"/>
+<rect x="950" y="902" width="14" height="10" fill="#0072B2" opacity="0.8"/>
+<text x="970" y="911" class="anno-sm">DM_Delta = 本模均温 - 上模均温（柱）</text>
+<line x1="950" y1="928" x2="964" y2="928" stroke="#B91C1C" stroke-width="2.2"/>
+<circle cx="957" cy="928" r="3.5" fill="#B91C1C"/>
+<text x="970" y="932" class="anno-sm">DM_MinMax = 模内峰谷温差（折线）</text>
+<text x="1241.0" y="993" text-anchor="middle" class="axlbl">连续周期序号（#865~#873）</text>
+</svg>

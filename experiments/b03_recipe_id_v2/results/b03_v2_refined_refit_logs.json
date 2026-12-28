@@ -1,0 +1,144 @@
+{
+  "CU109": {
+    "R2_S3_DriftShadow_NoRF": [],
+    "R2_S4a_DriftShadow_RF2p0C": [],
+    "R2_S4b_DriftShadow_RF2p5C": []
+  },
+  "CU119": {
+    "R2_S3_DriftShadow_NoRF": [],
+    "R2_S4a_DriftShadow_RF2p0C": [],
+    "R2_S4b_DriftShadow_RF2p5C": []
+  },
+  "CU308": {
+    "R2_S3_DriftShadow_NoRF": [],
+    "R2_S4a_DriftShadow_RF2p0C": [],
+    "R2_S4b_DriftShadow_RF2p5C": []
+  },
+  "CU914": {
+    "R2_S3_DriftShadow_NoRF": [
+      {
+        "day": 25,
+        "trigger": "drift_fa_rate(5/128=39.1pm)",
+        "window": "fit[0,13)_cal[13,20)_sh[20,22)",
+        "fit_n": 1175,
+        "cal_n": 714,
+        "champ_sh_raw_fa": 2,
+        "chal_sh_raw_fa": 0,
+        "champ_sh_med": 0.18,
+        "chal_sh_med": 0.19,
+        "new_floor": 3.253,
+        "decision": "reject:champion_healthy(fa=2)",
+        "promoted": false
+      }
+    ],
+    "R2_S4a_DriftShadow_RF2p0C": [],
+    "R2_S4b_DriftShadow_RF2p5C": []
+  },
+  "CU920": {
+    "R2_S3_DriftShadow_NoRF": [],
+    "R2_S4a_DriftShadow_RF2p0C": [],
+    "R2_S4b_DriftShadow_RF2p5C": []
+  },
+  "CU214": {
+    "R2_S3_DriftShadow_NoRF": [],
+    "R2_S4a_DriftShadow_RF2p0C": [],
+    "R2_S4b_DriftShadow_RF2p5C": []
+  },
+  "CU421": {
+    "R2_S3_DriftShadow_NoRF": [
+      {
+        "day": 17,
+        "trigger": "drift_fa_rate(84/296=283.8pm)",
+        "window": "fit[0,9)_cal[9,14)_sh[11,14)",
+        "fit_n": 661,
+        "cal_n": 493,
+        "champ_sh_raw_fa": 84,
+        "chal_sh_raw_fa": 0,
+        "champ_sh_med": 0.03,
+        "chal_sh_med": 0.0,
+        "new_floor": 11.376,
+        "decision": "promote_fa(champ=84->0,floor=11.38,p95=8.79)",
+        "promoted": true
+      },
+      {
+        "day": 26,
+        "trigger": "drift_fa_rate(7/179=39.1pm)",
+        "window": "fit[0,14)_cal[14,21)_sh[21,23)",
+        "fit_n": 1155,
+        "cal_n": 590,
+        "champ_sh_raw_fa": 7,
+        "chal_sh_raw_fa": 5,
+        "champ_sh_med": 0.0,
+        "chal_sh_med": 0.0,
+        "new_floor": 2.306,
+        "decision": "reject:insufficient_fa_gain(chal=5,champ=7)",
+        "promoted": false
+      }
+    ],
+    "R2_S4a_DriftShadow_RF2p0C": [
+      {
+        "day": 17,
+        "trigger": "drift_fa_rate(12/296=40.5pm)",
+        "window": "fit[0,9)_cal[9,14)_sh[11,14)",
+        "fit_n": 661,
+        "cal_n": 493,
+        "champ_sh_raw_fa": 12,
+        "chal_sh_raw_fa": 0,
+        "champ_sh_med": 0.03,
+        "chal_sh_med": 0.0,
+        "new_floor": 11.376,
+        "decision": "promote_fa(champ=12->0,floor=11.38,p95=8.79)",
+        "promoted": true
+      },
+      {
+        "day": 26,
+        "trigger": "drift_fa_rate(7/179=39.1pm)",
+        "window": "fit[0,14)_cal[14,21)_sh[21,23)",
+        "fit_n": 1155,
+        "cal_n": 590,
+        "champ_sh_raw_fa": 7,
+        "chal_sh_raw_fa": 5,
+        "champ_sh_med": 0.0,
+        "chal_sh_med": 0.0,
+        "new_floor": 2.306,
+        "decision": "reject:insufficient_fa_gain(chal=5,champ=7)",
+        "promoted": false
+      }
+    ],
+    "R2_S4b_DriftShadow_RF2p5C": [
+      {
+        "day": 17,
+        "trigger": "drift_fa_rate(11/296=37.2pm)",
+        "window": "fit[0,9)_cal[9,14)_sh[11,14)",
+        "fit_n": 661,
+        "cal_n": 493,
+        "champ_sh_raw_fa": 11,
+        "chal_sh_raw_fa": 0,
+        "champ_sh_med": 0.03,
+        "chal_sh_med": 0.0,
+        "new_floor": 11.376,
+        "decision": "promote_fa(champ=11->0,floor=11.38,p95=8.79)",
+        "promoted": true
+      },
+      {
+        "day": 26,
+        "trigger": "drift_fa_rate(7/179=39.1pm)",
+        "window": "fit[0,14)_cal[14,21)_sh[21,23)",
+        "fit_n": 1155,
+        "cal_n": 590,
+        "champ_sh_raw_fa": 7,
+        "chal_sh_raw_fa": 5,
+        "champ_sh_med": 0.0,
+        "chal_sh_med": 0.0,
+        "new_floor": 2.306,
+        "decision": "reject:insufficient_fa_gain(chal=5,champ=7)",
+        "promoted": false
+      }
+    ]
+  },
+  "CU511": {
+    "R2_S3_DriftShadow_NoRF": [],
+    "R2_S4a_DriftShadow_RF2p0C": [],
+    "R2_S4b_DriftShadow_RF2p5C": []
+  }
+}

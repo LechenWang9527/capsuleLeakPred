@@ -1,0 +1,13 @@
+{
+  "CU214": {
+    "anchor:no_6bar_crossing|fallback_A_r20:anchor:no_6bar_crossing": 1,
+    "anchor:no_search_window|fallback_A_r20:anchor:no_search_window": 1
+  },
+  "CU421": {
+    "anchor:no_6bar_crossing|fallback_A_r20:anchor:no_6bar_crossing": 11,
+    "anchor:no_search_window|fallback_A_r20:anchor:no_search_window": 2
+  },
+  "CU511": {
+    "anchor:no_6bar_crossing|fallback_A_r20:anchor:no_6bar_crossing": 581
+  }
+}

@@ -1,0 +1,16 @@
+﻿ M src/capsule_leak_pred/evaluation/__init__.py
+?? configs/evaluation_step2.yaml
+?? docs/plans/2026-12-12-step2-false-alarm-and-p4b-analysis-v1-audit.md
+?? docs/plans/2026-12-12-step2-false-alarm-and-p4b-analysis-v1-report.md
+?? docs/plans/2026-12-12-step2-false-alarm-and-p4b-analysis-v1.md
+?? docs/plans/2026-12-12-step3-shadow-alarm-and-early-detection-v1-gitstatus-before.txt
+?? docs/plans/2026-12-12-step3-shadow-alarm-and-early-detection-v1.md
+?? experiments/cu412_step2_v1/step2_summary.json
+?? link.txt
+?? reports/figures/cu412_step2_v1_fig1_shift_and_causal_comparison.png
+?? reports/figures/cu412_step2_v1_fig2_normal_outlier_phenotypes.png
+?? reports/figures/cu412_step2_v1_fig3_p4b_vacuum_and_delta_separation.png
+?? scripts/run_step2_analysis.py
+?? src/capsule_leak_pred/evaluation/step2_diagnostics.py
+?? src/capsule_leak_pred/evaluation/step2_figures.py
+?? tests/test_step2_evaluation.py

@@ -1,0 +1,36 @@
+{
+  "study": "b02_cu914_cu920_h0_v1",
+  "plan": "docs/plans/T01-non-pinhole-leak/active/B02-cu914-cu920-h0-replay/PLAN.md",
+  "raw_zip": "data/raw/batch_20261225_cu914_cu920/03_Curves.zip",
+  "raw_zip_sha256": "3ef143614fc59c842df4198e1f3a7b6177c957ce5387600e2fa93312b8867277",
+  "snapshot_dir": "experiments/b02_cu914_cu920_h0_v1/snapshot",
+  "output_dir": "experiments/b02_cu914_cu920_h0_v1/results",
+  "full_stream_epoch_iso": "2026-11-15T00:00:00",
+  "full_stream_seconds": 3498694,
+  "machines": [
+    {
+      "machine": "CU914",
+      "slices": [
+        "03_Curves/CU914/CU914_20261115-20261128.csv",
+        "03_Curves/CU914/CU914_20261129-20261212.csv",
+        "03_Curves/CU914/CU914_20261213-20261225.csv"
+      ],
+      "trim_start_days": 0,
+      "epoch_iso": "2026-11-15T00:00:00",
+      "fit_end_day": 5,
+      "cal_end_day": 8
+    },
+    {
+      "machine": "CU920",
+      "slices": [
+        "03_Curves/CU920/CU920_20261115-20261128.csv",
+        "03_Curves/CU920/CU920_20261129-20261212.csv",
+        "03_Curves/CU920/CU920_20261213-20261225.csv"
+      ],
+      "trim_start_days": 10,
+      "epoch_iso": "2026-11-25T00:00:00",
+      "fit_end_day": 3,
+      "cal_end_day": 6
+    }
+  ]
+}

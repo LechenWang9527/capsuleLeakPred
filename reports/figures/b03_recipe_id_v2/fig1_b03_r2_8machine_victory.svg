@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060">
+<rect width="1600" height="1060" fill="#FFFFFF"/>
+<style>
+  text { font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif; fill: #0F172A; }
+  .title { font-size: 20px; font-weight: 700; }
+  .sub { font-size: 12.5px; fill: #475569; }
+  .ptitle { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+  .axlbl { font-size: 11.5px; font-weight: 600; fill: #334155; }
+  .tick { font-size: 10.5px; fill: #475569; }
+  .anno { font-size: 10.5px; fill: #1E293B; }
+  .anno-sm { font-size: 9.6px; fill: #334155; }
+  .legend { font-size: 11px; fill: #0F172A; }
+</style>
+<text x="48" y="34" class="title">B03-R2 改进前后八台机全量对照：老三机零退化（1/1/0）+ 新五机全压进 &lt;= 1.06‰</text>
+<text x="48" y="55" class="sub">修复 B03 首轮无漂移 14d 盲目重训与头胎入训缺陷后：7 台稳定机 0 次无谓重训，CU421 精准影子晋级 1 次，8 机最高误报仅 1.06‰ 且 27 起真漏 0 延迟零丢首胎</text>
+<text x="88" y="112" class="ptitle">A. 八台机正常参考误报率三代演进对比（‰；老三机彻底零退化，新五机全部压进 &lt;= 1.06‰）</text>
+<rect x="88" y="122" width="1464" height="370" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="88" y="74" width="12" height="10" fill="#94A3B8"/>
+<text x="105" y="83" class="legend">M0 老基线（12/19 冻结 H0）</text>
+<rect x="370" y="74" width="12" height="10" fill="#E69F00"/>
+<text x="387" y="83" class="legend">B03 首轮（含 14d 定期兜底）</text>
+<rect x="680" y="74" width="12" height="10" fill="#0072B2"/>
+<text x="697" y="83" class="legend">B03-R2 保守版（RF2.0℃+纯漂移影子）</text>
+<rect x="1055" y="74" width="12" height="10" fill="#009E73"/>
+<text x="1072" y="83" class="legend">B03-R2 推荐版（RF2.5℃+纯漂移影子）</text>
+<rect x="88" y="122" width="549.0" height="370" fill="#F8FAFC"/>
+<line x1="637.0" y1="122" x2="637.0" y2="492" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,3"/>
+<text x="362.5" y="140" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#475569">老三机防退化（B03-R2 达 1/1/0 完胜老版 2/1/0，0 次重训）</text>
+<text x="947.0" y="140" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#0072B2">新五多配方机（总误报 273→10 降 96.3%，切换前 50 胎全 0 误报）</text>
+<line x1="88" y1="492.0" x2="1552" y2="492.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="496.0" text-anchor="end" class="tick">0</text>
+<line x1="88" y1="430.3" x2="1552" y2="430.3" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="434.3" text-anchor="end" class="tick">1</text>
+<line x1="88" y1="368.7" x2="1552" y2="368.7" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="372.7" text-anchor="end" class="tick">2</text>
+<line x1="88" y1="307.0" x2="1552" y2="307.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="311.0" text-anchor="end" class="tick">3</text>
+<line x1="88" y1="245.3" x2="1552" y2="245.3" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="249.3" text-anchor="end" class="tick">4</text>
+<line x1="88" y1="183.7" x2="1552" y2="183.7" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="187.7" text-anchor="end" class="tick">5</text>
+<line x1="88" y1="122.0" x2="1552" y2="122.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="126.0" text-anchor="end" class="tick">6</text>
+<line x1="88" y1="183.7" x2="1552" y2="183.7" stroke="#B91C1C" stroke-width="1.4" stroke-dasharray="5,3"/>
+<text x="1544" y="177.7" text-anchor="end" class="anno-sm" font-weight="700" style="fill:#B91C1C">单机红线 &lt;= 5.0‰</text>
+<text x="32" y="307.0" text-anchor="middle" class="axlbl" transform="rotate(-90 32 307.0)">正常参考误报率 (‰)</text>
+<rect x="120.8" y="449.7" width="23.0" height="42.3" fill="#94A3B8"/>
+<text x="132.2" y="444.7" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">0.69</text>
+<rect x="152.2" y="449.7" width="23.0" height="42.3" fill="#E69F00"/>
+<text x="163.8" y="444.7" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#E69F00">0.69</text>
+<rect x="183.8" y="470.8" width="23.0" height="21.2" fill="#0072B2"/>
+<text x="195.2" y="465.8" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">0.34</text>
+<rect x="215.2" y="470.8" width="23.0" height="21.2" fill="#009E73"/>
+<text x="226.8" y="465.8" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#009E73">0.34</text>
+<text x="179.5" y="510" text-anchor="middle" class="anno" font-weight="700">CU109（1次）</text>
+<text x="179.5" y="525" text-anchor="middle" class="anno-sm" style="fill:#475569">覆盖 100.0%</text>
+<rect x="303.8" y="469.9" width="23.0" height="22.1" fill="#94A3B8"/>
+<text x="315.2" y="464.9" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">0.36</text>
+<rect x="335.2" y="425.7" width="23.0" height="66.3" fill="#E69F00"/>
+<text x="346.8" y="420.7" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#E69F00">1.08</text>
+<rect x="366.8" y="469.9" width="23.0" height="22.1" fill="#0072B2"/>
+<text x="378.2" y="464.9" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">0.36</text>
+<rect x="398.2" y="469.9" width="23.0" height="22.1" fill="#009E73"/>
+<text x="409.8" y="464.9" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#009E73">0.36</text>
+<text x="362.5" y="510" text-anchor="middle" class="anno" font-weight="700">CU119（1次）</text>
+<text x="362.5" y="525" text-anchor="middle" class="anno-sm" style="fill:#475569">覆盖 99.9%</text>
+<text x="498.2" y="487.0" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">0.00</text>
+<rect x="518.2" y="460.2" width="23.0" height="31.8" fill="#E69F00"/>
+<text x="529.8" y="455.2" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#E69F00">0.52</text>
+<text x="561.2" y="487.0" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">0.00</text>
+<text x="592.8" y="487.0" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#009E73">0.00</text>
+<text x="545.5" y="510" text-anchor="middle" class="anno" font-weight="700">CU308（0次）</text>
+<text x="545.5" y="525" text-anchor="middle" class="anno-sm" style="fill:#475569">覆盖 91.3%</text>
+<rect x="669.8" y="217.6" width="23.0" height="274.4" fill="#94A3B8"/>
+<text x="681.2" y="212.6" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">4.45</text>
+<rect x="701.2" y="407.8" width="23.0" height="84.2" fill="#E69F00"/>
+<text x="712.8" y="402.8" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#E69F00">1.37</text>
+<rect x="732.8" y="365.7" width="23.0" height="126.3" fill="#0072B2"/>
+<text x="744.2" y="360.7" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">2.05</text>
+<rect x="764.2" y="428.9" width="23.0" height="63.1" fill="#009E73"/>
+<text x="775.8" y="423.9" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#009E73">1.02</text>
+<text x="728.5" y="510" text-anchor="middle" class="anno" font-weight="700">CU914（3次）</text>
+<text x="728.5" y="525" text-anchor="middle" class="anno-sm" style="fill:#475569">覆盖 99.9%</text>
+<text x="864.2" y="487.0" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">0.00</text>
+<rect x="884.2" y="329.0" width="23.0" height="163.0" fill="#E69F00"/>
+<text x="895.8" y="324.0" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#E69F00">2.64</text>
+<rect x="915.8" y="426.8" width="23.0" height="65.2" fill="#0072B2"/>
+<text x="927.2" y="421.8" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">1.06</text>
+<rect x="947.2" y="426.8" width="23.0" height="65.2" fill="#009E73"/>
+<text x="958.8" y="421.8" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#009E73">1.06</text>
+<text x="911.5" y="510" text-anchor="middle" class="anno" font-weight="700">CU920（2次）</text>
+<text x="911.5" y="525" text-anchor="middle" class="anno-sm" style="fill:#475569">覆盖 99.4%→99.8%</text>
+<text x="1047.2" y="487.0" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">0.00</text>
+<rect x="1067.2" y="387.2" width="23.0" height="104.8" fill="#E69F00"/>
+<text x="1078.8" y="382.2" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#E69F00">1.70</text>
+<rect x="1098.8" y="422.1" width="23.0" height="69.9" fill="#0072B2"/>
+<text x="1110.2" y="417.1" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">1.13</text>
+<rect x="1130.2" y="439.6" width="23.0" height="52.4" fill="#009E73"/>
+<text x="1141.8" y="434.6" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#009E73">0.85</text>
+<text x="1094.5" y="510" text-anchor="middle" class="anno" font-weight="700">CU214（3次）</text>
+<text x="1094.5" y="525" text-anchor="middle" class="anno-sm" style="fill:#475569">覆盖 100.0%</text>
+<rect x="1218.8" y="122.0" width="23.0" height="370.0" fill="#94A3B8"/>
+<rect x="1204.2" y="125" width="52" height="16" fill="#FFFFFF" fill-opacity="0.93"/>
+<text x="1230.2" y="137" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#B91C1C">80.6‰↑</text>
+<rect x="1250.2" y="433.5" width="23.0" height="58.5" fill="#E69F00"/>
+<text x="1261.8" y="428.5" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#E69F00">0.95</text>
+<rect x="1281.8" y="355.4" width="23.0" height="136.6" fill="#0072B2"/>
+<text x="1293.2" y="350.4" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">2.22</text>
+<rect x="1313.2" y="453.0" width="23.0" height="39.0" fill="#009E73"/>
+<text x="1324.8" y="448.0" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#009E73">0.63</text>
+<text x="1277.5" y="510" text-anchor="middle" class="anno" font-weight="700">CU421（2次）</text>
+<text x="1277.5" y="525" text-anchor="middle" class="anno-sm" style="fill:#475569">覆盖 99.8%</text>
+<rect x="1401.8" y="328.9" width="23.0" height="163.1" fill="#94A3B8"/>
+<text x="1413.2" y="323.9" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">2.65</text>
+<text x="1444.8" y="487.0" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#E69F00">0.00</text>
+<rect x="1464.8" y="470.4" width="23.0" height="21.6" fill="#0072B2"/>
+<text x="1476.2" y="465.4" text-anchor="middle" font-size="8.8px" font-weight="400" style="fill:#475569">0.35</text>
+<text x="1507.8" y="487.0" text-anchor="middle" font-size="8.8px" font-weight="700" style="fill:#009E73">0.00</text>
+<text x="1460.5" y="510" text-anchor="middle" class="anno" font-weight="700">CU511（0次）</text>
+<text x="1460.5" y="525" text-anchor="middle" class="anno-sm" style="fill:#009E73">覆盖 79.6%→100.0%</text>
+<text x="88" y="575" class="ptitle">B. 门槛虚高比（中位门槛 ÷ 正常 P95，对数尺度；全部回归 1.4×~4.7× 健康区）</text>
+<rect x="88" y="585" width="690" height="415" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="88" y="820.2" width="690" height="131.1" fill="#ECFDF5"/>
+<text x="768" y="834.2" text-anchor="end" class="anno-sm" font-weight="600" style="fill:#009E73">健康紧致带（1.3× ~ 4.8×）</text>
+<line x1="88" y1="977.6" x2="778" y2="977.6" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="981.6" text-anchor="end" class="tick">1×</text>
+<line x1="88" y1="908.0" x2="778" y2="908.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="912.0" text-anchor="end" class="tick">2×</text>
+<line x1="88" y1="816.1" x2="778" y2="816.1" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="820.1" text-anchor="end" class="tick">5×</text>
+<line x1="88" y1="746.5" x2="778" y2="746.5" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="750.5" text-anchor="end" class="tick">10×</text>
+<line x1="88" y1="677.0" x2="778" y2="677.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="681.0" text-anchor="end" class="tick">20×</text>
+<line x1="88" y1="607.4" x2="778" y2="607.4" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="80" y="611.4" text-anchor="end" class="tick">40×</text>
+<text x="32" y="792.5" text-anchor="middle" class="axlbl" transform="rotate(-90 32 792.5)">门槛虚高比 (中位门槛 / P95)</text>
+<rect x="120.0" y="931.7" width="34.0" height="68.3" fill="#94A3B8"/>
+<text x="137.0" y="926.7" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#94A3B8">1.58×</text>
+<rect x="160.0" y="933.0" width="34.0" height="67.0" fill="#009E73"/>
+<text x="177.0" y="928.0" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">1.56×</text>
+<text x="157.0" y="1018" text-anchor="middle" class="anno" font-weight="700">CU914</text>
+<rect x="258.0" y="774.7" width="34.0" height="225.3" fill="#94A3B8"/>
+<text x="275.0" y="769.7" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#94A3B8">7.55×</text>
+<rect x="298.0" y="854.5" width="34.0" height="145.5" fill="#009E73"/>
+<text x="315.0" y="849.5" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">3.41×</text>
+<text x="295.0" y="1018" text-anchor="middle" class="anno" font-weight="700">CU920</text>
+<rect x="396.0" y="619.0" width="34.0" height="381.0" fill="#94A3B8"/>
+<text x="413.0" y="614.0" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#94A3B8">35.63×</text>
+<rect x="436.0" y="920.3" width="34.0" height="79.7" fill="#009E73"/>
+<text x="453.0" y="915.3" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">1.77×</text>
+<text x="433.0" y="1018" text-anchor="middle" class="anno" font-weight="700">CU214</text>
+<rect x="534.0" y="946.0" width="34.0" height="54.0" fill="#94A3B8"/>
+<text x="551.0" y="941.0" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#94A3B8">1.37×</text>
+<rect x="574.0" y="941.7" width="34.0" height="58.3" fill="#009E73"/>
+<text x="591.0" y="936.7" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">1.43×</text>
+<text x="571.0" y="1018" text-anchor="middle" class="anno" font-weight="700">CU421</text>
+<rect x="672.0" y="870.4" width="34.0" height="129.6" fill="#94A3B8"/>
+<text x="689.0" y="865.4" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#94A3B8">2.91×</text>
+<rect x="712.0" y="857.8" width="34.0" height="142.2" fill="#009E73"/>
+<text x="729.0" y="852.8" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">3.30×</text>
+<text x="709.0" y="1018" text-anchor="middle" class="anno" font-weight="700">CU511</text>
+<rect x="100" y="595" width="210" height="46" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="0.8"/>
+<rect x="110" y="604" width="12" height="10" fill="#94A3B8"/>
+<text x="128" y="613" class="anno-sm">M0 老基线虚高比</text>
+<rect x="110" y="623" width="12" height="10" fill="#009E73"/>
+<text x="128" y="632" class="anno-sm">B03-R2 推荐版虚高比</text>
+<text x="842" y="575" class="ptitle">C. 四项防坑指标与 B03 首轮对比（零退化、连报清零、精准重训、时效零延迟）</text>
+<rect x="842" y="585" width="710" height="415" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="858" y="601" width="678" height="86" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<rect x="858" y="601" width="5" height="86" fill="#009E73"/>
+<text x="872" y="624" class="anno" font-weight="700" style="fill:#0F172A">1. 老三机零退化硬锁（CU109 / CU119 / CU308）</text>
+<text x="872" y="648" class="anno-sm" style="fill:#475569">M0 老基线：2 / 1 / 0 次（合计 3 次）  |  B03 首轮：2 / 3 / 1 次（合计 6 次，退化）</text>
+<text x="872" y="671" class="anno-sm" font-weight="700" style="fill:#009E73">B03-R2 推荐版：1 / 1 / 0 次（合计 2 次，反超老基线，首胎 19/20 零退化）</text>
+<rect x="858" y="699" width="678" height="86" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<rect x="858" y="699" width="5" height="86" fill="#0072B2"/>
+<text x="872" y="722" class="anno" font-weight="700" style="fill:#0F172A">2. 重训账本：从“无脑 14d 抽签”升级为“外科手术式精准影子换血”</text>
+<text x="872" y="746" class="anno-sm" style="fill:#475569">B03 首轮：14 天定期强行重训在稳机上砸塌门槛（CU308 6.73→1.29，CU119 11.15→3.15）</text>
+<text x="872" y="769" class="anno-sm" font-weight="700" style="fill:#0072B2">B03-R2：7 台稳机 0 次重训；仅 CU421 第 17 天精准晋级 1 次（11→0）并拦截 1 次</text>
+<rect x="858" y="797" width="678" height="86" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<rect x="858" y="797" width="5" height="86" fill="#009E73"/>
+<text x="872" y="820" class="anno" font-weight="700" style="fill:#0F172A">3. 切换期稳定性与最长连续误报（杜绝现场刷屏）</text>
+<text x="872" y="844" class="anno-sm" style="fill:#475569">M0 老基线：CU421 连续误报高达 54 条（单机 254 次）  |  原厂 FAW：CU914 误报 329 次</text>
+<text x="872" y="867" class="anno-sm" font-weight="700" style="fill:#009E73">B03-R2 推荐版：10 次配方切换前 50 胎全部 0 误报；全 8 机最长连报 &lt;= 1 次（54→1）</text>
+<rect x="858" y="895" width="678" height="86" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<rect x="858" y="895" width="5" height="86" fill="#0072B2"/>
+<text x="872" y="918" class="anno" font-weight="700" style="fill:#0F172A">4. 报警时效与 4 项压力测试（不降灵敏度、不拖慢报警）</text>
+<text x="872" y="942" class="anno-sm" style="fill:#475569">全部 24 起可检首胎配对时差 = 0.0 秒（零延迟）；CU511 覆盖 79.6%→100.0%（4/4 胜原厂 1/4）</text>
+<text x="872" y="965" class="anno-sm" font-weight="700" style="fill:#0072B2">4/4 压力测试全过：低切高 43→0、切回首胎 1.23 秒恢复、弱漏 0%→91%–100%、5 连漏零污染</text>
+</svg>

@@ -1,0 +1,88 @@
+{
+  "stress1_low_to_high_shock_CU914_138574_to_164045": {
+    "n_164045_scorable": 227,
+    "M0_first50_fa": 23,
+    "M0_total_fa": 58,
+    "M0_end_thr": 3.703,
+    "R1_first50_fa": 23,
+    "R1_total_fa": 42,
+    "R1_end_thr": 4.03,
+    "R1_coldguard2x_first50_fa": 0,
+    "R1_coldguard2x_total_fa": 0,
+    "R1_coldguard2x_end_thr": 5.025
+  },
+  "stress2_ABA_return_CU914": {
+    "M0_thr_before_return": 3.703,
+    "M0_thr_at_return_cycle1": 3.703,
+    "M0_return_fa": 0,
+    "R1_thr_before_return": 5.025,
+    "R1_thr_at_return_cycle1": 1.356,
+    "R1_return_mode": "recipe_graduated",
+    "R1_return_fa": 1
+  },
+  "stress3_quiet_recipe_weak_leak_sensitivity": {
+    "CU920_158301": {
+      "M0_thr_med": 3.011,
+      "R1_thr_med": 1.387,
+      "thr_reduction_pct": 53.9,
+      "M0_detect_pct": {
+        "score_1.5": 0.0,
+        "score_3.0": 0.0,
+        "score_5.0": 100.0,
+        "score_10.0": 100.0,
+        "score_25.0": 100.0
+      },
+      "R1_detect_pct": {
+        "score_1.5": 72.8,
+        "score_3.0": 97.3,
+        "score_5.0": 100.0,
+        "score_10.0": 100.0,
+        "score_25.0": 100.0
+      }
+    },
+    "CU920_160071": {
+      "M0_thr_med": 3.011,
+      "R1_thr_med": 1.206,
+      "thr_reduction_pct": 59.9,
+      "M0_detect_pct": {
+        "score_1.5": 0.0,
+        "score_3.0": 0.0,
+        "score_5.0": 100.0,
+        "score_10.0": 100.0,
+        "score_25.0": 100.0
+      },
+      "R1_detect_pct": {
+        "score_1.5": 70.2,
+        "score_3.0": 91.8,
+        "score_5.0": 100.0,
+        "score_10.0": 100.0,
+        "score_25.0": 100.0
+      }
+    },
+    "CU214_165778": {
+      "M0_thr_med": 60.663,
+      "R1_thr_med": 3.381,
+      "thr_reduction_pct": 94.4,
+      "M0_detect_pct": {
+        "score_1.5": 0.0,
+        "score_3.0": 0.0,
+        "score_5.0": 0.0,
+        "score_10.0": 0.0,
+        "score_25.0": 0.0
+      },
+      "R1_detect_pct": {
+        "score_1.5": 0.0,
+        "score_3.0": 0.0,
+        "score_5.0": 90.9,
+        "score_10.0": 100.0,
+        "score_25.0": 100.0
+      }
+    }
+  },
+  "stress4_anti_masking_CU920_new_recipe_163525": {
+    "injected_5_tires_hit": 5,
+    "quarantined_in_bucket": 5,
+    "max_admitted_score_in_bucket": 0.555,
+    "passed": true
+  }
+}

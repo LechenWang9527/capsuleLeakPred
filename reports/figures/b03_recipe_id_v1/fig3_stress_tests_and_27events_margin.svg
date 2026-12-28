@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+<rect width="1600" height="960" fill="#FFFFFF"/>
+<style>
+  text { font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif; fill: #0F172A; }
+  .title { font-size: 20px; font-weight: 700; }
+  .sub { font-size: 12.5px; fill: #475569; }
+  .ptitle { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+  .axlbl { font-size: 11.5px; font-weight: 600; fill: #334155; }
+  .tick { font-size: 10.5px; fill: #475569; }
+  .anno { font-size: 10.5px; fill: #1E293B; }
+  .anno-sm { font-size: 9.8px; fill: #334155; }
+  .legend { font-size: 11px; fill: #0F172A; }
+</style>
+<text x="48" y="34" class="title">B03 物理温升守卫安全余量验证（27 起真漏首胎）与四项反事实压力测试汇总</text>
+<text x="48" y="55" class="sub">左侧展示全部 8 台机 27 起确认泄漏事件首胎在排气 0~20s 内的真实温升；右侧汇总四项反事实压力测试结果（低→高冲击、老配方切回、弱漏灵敏度、抗污染）</text>
+<text x="136" y="100" class="ptitle">A. 八台机全部 27 起确认事件首胎 0~20s 物理温升分布（℃）</text>
+<rect x="136" y="110" width="692" height="770" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="180.8" y="110" width="45.6" height="770" fill="#ECFDF5"/>
+<line x1="180.8" y1="110" x2="180.8" y2="880" stroke="#009E73" stroke-width="1.8" stroke-dasharray="5,3"/>
+<line x1="226.4" y1="110" x2="226.4" y2="880" stroke="#0072B2" stroke-width="1.4" stroke-dasharray="3,3"/>
+<rect x="245.9" y="118" width="435" height="40" fill="#FFFFFF" fill-opacity="0.94" stroke="#009E73" stroke-width="0.8"/>
+<line x1="203.6" y1="134" x2="245.9" y2="134" stroke="#009E73" stroke-width="1.1"/>
+<text x="254.0" y="133" class="anno-sm" font-weight="700" style="fill:#009E73">3.2× 安全隔离带：守卫线 2.5℃ vs 最低命中首胎 8.1℃</text>
+<text x="254.0" y="150" class="anno-sm" style="fill:#475569">24 起可检首胎 0 误杀；3 起漏检首胎前 20s 温升均为 0.0℃</text>
+<line x1="160.4" y1="110" x2="160.4" y2="880" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="160.4" y="898" text-anchor="middle" class="tick">0℃</text>
+<line x1="241.8" y1="110" x2="241.8" y2="880" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="241.8" y="898" text-anchor="middle" class="tick">10℃</text>
+<line x1="323.2" y1="110" x2="323.2" y2="880" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="323.2" y="898" text-anchor="middle" class="tick">20℃</text>
+<line x1="404.7" y1="110" x2="404.7" y2="880" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="404.7" y="898" text-anchor="middle" class="tick">30℃</text>
+<line x1="486.1" y1="110" x2="486.1" y2="880" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="486.1" y="898" text-anchor="middle" class="tick">40℃</text>
+<line x1="567.5" y1="110" x2="567.5" y2="880" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="567.5" y="898" text-anchor="middle" class="tick">50℃</text>
+<line x1="648.9" y1="110" x2="648.9" y2="880" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="648.9" y="898" text-anchor="middle" class="tick">60℃</text>
+<line x1="730.3" y1="110" x2="730.3" y2="880" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="730.3" y="898" text-anchor="middle" class="tick">70℃</text>
+<line x1="811.7" y1="110" x2="811.7" y2="880" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="811.7" y="898" text-anchor="middle" class="tick">80℃</text>
+<text x="482.0" y="918" text-anchor="middle" class="axlbl">首胎排气 0~20s 物理最大温升 ΔT_20s (℃)</text>
+<text x="130" y="184.6" text-anchor="end" class="anno-sm">CU214_E4_1215</text>
+<line x1="160.4" y1="181.1" x2="159.6" y2="181.1" stroke="#B91C1C" stroke-width="3.0" opacity="0.75"/>
+<circle cx="159.6" cy="181.1" r="4.2" fill="#B91C1C"/>
+<text x="166.6" y="184.6" class="anno-sm" style="fill:#B91C1C"> -0.1℃（前20s无起温）</text>
+<text x="130" y="210.7" text-anchor="end" class="anno-sm">CU119_E2</text>
+<line x1="160.4" y1="207.2" x2="160.4" y2="207.2" stroke="#B91C1C" stroke-width="3.0" opacity="0.75"/>
+<circle cx="160.4" cy="207.2" r="4.2" fill="#B91C1C"/>
+<text x="167.4" y="210.7" class="anno-sm" style="fill:#B91C1C"> +0.0℃（前20s无起温）</text>
+<text x="130" y="236.8" text-anchor="end" class="anno-sm">CU421_E1_1216</text>
+<line x1="160.4" y1="233.3" x2="160.4" y2="233.3" stroke="#B91C1C" stroke-width="3.0" opacity="0.75"/>
+<circle cx="160.4" cy="233.3" r="4.2" fill="#B91C1C"/>
+<text x="167.4" y="236.8" class="anno-sm" style="fill:#B91C1C"> +0.0℃（前20s无起温）</text>
+<text x="130" y="262.9" text-anchor="end" class="anno-sm">CU119_E6</text>
+<line x1="160.4" y1="259.4" x2="226.4" y2="259.4" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="226.4" cy="259.4" r="4.2" fill="#0072B2"/>
+<text x="233.4" y="262.9" class="anno-sm" style="fill:#0072B2"> +8.1℃</text>
+<text x="130" y="289.0" text-anchor="end" class="anno-sm">CU119_E3</text>
+<line x1="160.4" y1="285.5" x2="241.8" y2="285.5" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="241.8" cy="285.5" r="4.2" fill="#0072B2"/>
+<text x="248.8" y="289.0" class="anno-sm" style="fill:#0072B2"> +10.0℃</text>
+<text x="130" y="315.1" text-anchor="end" class="anno-sm">CU119_E1</text>
+<line x1="160.4" y1="311.6" x2="243.5" y2="311.6" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="243.5" cy="311.6" r="4.2" fill="#0072B2"/>
+<text x="250.5" y="315.1" class="anno-sm" style="fill:#0072B2"> +10.2℃</text>
+<text x="130" y="341.2" text-anchor="end" class="anno-sm">CU119_E5</text>
+<line x1="160.4" y1="337.7" x2="250.8" y2="337.7" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="250.8" cy="337.7" r="4.2" fill="#0072B2"/>
+<text x="257.8" y="341.2" class="anno-sm" style="fill:#0072B2"> +11.1℃</text>
+<text x="130" y="367.3" text-anchor="end" class="anno-sm">CU511_E1_1214</text>
+<line x1="160.4" y1="363.8" x2="290.7" y2="363.8" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="290.7" cy="363.8" r="4.2" fill="#0072B2"/>
+<text x="297.7" y="367.3" class="anno-sm" style="fill:#0072B2"> +16.0℃</text>
+<text x="130" y="393.4" text-anchor="end" class="anno-sm">CU119_E4</text>
+<line x1="160.4" y1="389.9" x2="293.1" y2="389.9" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="293.1" cy="389.9" r="4.2" fill="#0072B2"/>
+<text x="300.1" y="393.4" class="anno-sm" style="fill:#0072B2"> +16.3℃</text>
+<text x="130" y="419.6" text-anchor="end" class="anno-sm">CU308_E3</text>
+<line x1="160.4" y1="416.1" x2="302.9" y2="416.1" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="302.9" cy="416.1" r="4.2" fill="#0072B2"/>
+<text x="309.9" y="419.6" class="anno-sm" style="fill:#0072B2"> +17.5℃</text>
+<text x="130" y="445.7" text-anchor="end" class="anno-sm">CU109_E8</text>
+<line x1="160.4" y1="442.2" x2="399.8" y2="442.2" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="399.8" cy="442.2" r="4.2" fill="#0072B2"/>
+<text x="406.8" y="445.7" class="anno-sm" style="fill:#0072B2"> +29.4℃</text>
+<text x="130" y="471.8" text-anchor="end" class="anno-sm">CU308_E4</text>
+<line x1="160.4" y1="468.3" x2="419.3" y2="468.3" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="419.3" cy="468.3" r="4.2" fill="#0072B2"/>
+<text x="426.3" y="471.8" class="anno-sm" style="fill:#0072B2"> +31.8℃</text>
+<text x="130" y="497.9" text-anchor="end" class="anno-sm">CU308_E6</text>
+<line x1="160.4" y1="494.4" x2="447.0" y2="494.4" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="447.0" cy="494.4" r="4.2" fill="#0072B2"/>
+<text x="454.0" y="497.9" class="anno-sm" style="fill:#0072B2"> +35.2℃</text>
+<text x="130" y="524.0" text-anchor="end" class="anno-sm">CU308_E5</text>
+<line x1="160.4" y1="520.5" x2="468.2" y2="520.5" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="468.2" cy="520.5" r="4.2" fill="#0072B2"/>
+<text x="475.2" y="524.0" class="anno-sm" style="fill:#0072B2"> +37.8℃</text>
+<text x="130" y="550.1" text-anchor="end" class="anno-sm">CU308_E2</text>
+<line x1="160.4" y1="546.6" x2="513.8" y2="546.6" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="513.8" cy="546.6" r="4.2" fill="#0072B2"/>
+<text x="520.8" y="550.1" class="anno-sm" style="fill:#0072B2"> +43.4℃</text>
+<text x="130" y="576.2" text-anchor="end" class="anno-sm">CU914_E1_1125</text>
+<line x1="160.4" y1="572.7" x2="530.0" y2="572.7" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="530.0" cy="572.7" r="4.2" fill="#0072B2"/>
+<text x="537.0" y="576.2" class="anno-sm" style="fill:#0072B2"> +45.4℃</text>
+<text x="130" y="602.3" text-anchor="end" class="anno-sm">CU214_E2_1208</text>
+<line x1="160.4" y1="598.8" x2="530.0" y2="598.8" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="530.0" cy="598.8" r="4.2" fill="#0072B2"/>
+<text x="537.0" y="602.3" class="anno-sm" style="fill:#0072B2"> +45.4℃</text>
+<text x="130" y="628.4" text-anchor="end" class="anno-sm">CU109_E4</text>
+<line x1="160.4" y1="624.9" x2="540.6" y2="624.9" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="540.6" cy="624.9" r="4.2" fill="#0072B2"/>
+<text x="547.6" y="628.4" class="anno-sm" style="fill:#0072B2"> +46.7℃</text>
+<text x="130" y="654.6" text-anchor="end" class="anno-sm">CU109_E5</text>
+<line x1="160.4" y1="651.1" x2="626.9" y2="651.1" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="626.9" cy="651.1" r="4.2" fill="#0072B2"/>
+<text x="633.9" y="654.6" class="anno-sm" style="fill:#0072B2"> +57.3℃</text>
+<text x="130" y="680.7" text-anchor="end" class="anno-sm">CU214_E1_1203</text>
+<line x1="160.4" y1="677.2" x2="634.2" y2="677.2" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="634.2" cy="677.2" r="4.2" fill="#0072B2"/>
+<text x="641.2" y="680.7" class="anno-sm" style="fill:#0072B2"> +58.2℃</text>
+<text x="130" y="706.8" text-anchor="end" class="anno-sm">CU109_E1</text>
+<line x1="160.4" y1="703.3" x2="645.6" y2="703.3" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="645.6" cy="703.3" r="4.2" fill="#0072B2"/>
+<text x="652.6" y="706.8" class="anno-sm" style="fill:#0072B2"> +59.6℃</text>
+<text x="130" y="732.9" text-anchor="end" class="anno-sm">CU109_E2</text>
+<line x1="160.4" y1="729.4" x2="651.3" y2="729.4" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="651.3" cy="729.4" r="4.2" fill="#0072B2"/>
+<text x="658.3" y="732.9" class="anno-sm" style="fill:#0072B2"> +60.3℃</text>
+<text x="130" y="759.0" text-anchor="end" class="anno-sm">CU109_E7</text>
+<line x1="160.4" y1="755.5" x2="653.0" y2="755.5" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="653.0" cy="755.5" r="4.2" fill="#0072B2"/>
+<text x="660.0" y="759.0" class="anno-sm" style="fill:#0072B2"> +60.5℃</text>
+<text x="130" y="785.1" text-anchor="end" class="anno-sm">CU109_E3</text>
+<line x1="160.4" y1="781.6" x2="692.0" y2="781.6" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="692.0" cy="781.6" r="4.2" fill="#0072B2"/>
+<text x="699.0" y="785.1" class="anno-sm" style="fill:#0072B2"> +65.3℃</text>
+<text x="130" y="811.2" text-anchor="end" class="anno-sm">CU214_E3_1212</text>
+<line x1="160.4" y1="807.7" x2="709.1" y2="807.7" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="709.1" cy="807.7" r="4.2" fill="#0072B2"/>
+<text x="716.1" y="811.2" class="anno-sm" style="fill:#0072B2"> +67.4℃</text>
+<text x="130" y="837.3" text-anchor="end" class="anno-sm">CU109_E6</text>
+<line x1="160.4" y1="833.8" x2="769.4" y2="833.8" stroke="#0072B2" stroke-width="3.0" opacity="0.75"/>
+<circle cx="769.4" cy="833.8" r="4.2" fill="#0072B2"/>
+<text x="776.4" y="837.3" class="anno-sm" style="fill:#0072B2"> +74.8℃</text>
+<text x="130" y="863.4" text-anchor="end" class="anno-sm">CU308_E1</text>
+<text x="192.8" y="863.4" class="anno-sm" font-weight="600" style="fill:#CC79A7">稀疏采样无 20s 读数（守卫自动放行，保持命中）</text>
+<text x="890" y="100" class="ptitle">B. 压力测试 1 &amp; 2：低→高配方冷冲击（左）与老配方切回秒恢复（右）</text>
+<rect x="890" y="110" width="662" height="350" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="1234.2" y1="122" x2="1234.2" y2="448" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="1062.1" y="134" text-anchor="middle" class="anno" font-weight="700">压力 1：低门槛 1.23 直切高噪 164045</text>
+<rect x="922.0" y="197.5" width="52" height="217.5" fill="#94A3B8"/>
+<text x="948.0" y="190.5" text-anchor="middle" class="anno" font-weight="700" style="fill:#94A3B8">58 次误报</text>
+<text x="948.0" y="435" text-anchor="middle" class="anno-sm">M0 老基线</text>
+<rect x="1034.0" y="257.5" width="52" height="157.5" fill="#E69F00"/>
+<text x="1060.0" y="250.5" text-anchor="middle" class="anno" font-weight="700" style="fill:#E69F00">42 次误报</text>
+<text x="1060.0" y="435" text-anchor="middle" class="anno-sm">R1 无冷保护</text>
+<text x="1172.0" y="408.0" text-anchor="middle" class="anno" font-weight="700" style="fill:#009E73">0 次误报</text>
+<text x="1172.0" y="435" text-anchor="middle" class="anno-sm">R1+2x冷保护</text>
+<text x="1393.1" y="134" text-anchor="middle" class="anno" font-weight="700">压力 2：切回老配方 138574 首胎门槛</text>
+<rect x="1264.2" y="201.4" width="48" height="213.6" fill="#475569"/>
+<text x="1288.2" y="194.4" text-anchor="middle" class="anno" font-weight="700" style="fill:#475569">5.03</text>
+<text x="1288.2" y="435" text-anchor="middle" class="anno-sm">切回前 164045</text>
+<rect x="1369.2" y="257.6" width="48" height="157.4" fill="#94A3B8"/>
+<text x="1393.2" y="250.6" text-anchor="middle" class="anno" font-weight="700" style="fill:#94A3B8">3.70</text>
+<text x="1393.2" y="435" text-anchor="middle" class="anno-sm">M0 切回首胎</text>
+<rect x="1474.2" y="357.4" width="48" height="57.6" fill="#009E73"/>
+<text x="1498.2" y="350.4" text-anchor="middle" class="anno" font-weight="700" style="fill:#009E73">1.36</text>
+<text x="1498.2" y="435" text-anchor="middle" class="anno-sm">R1 切回首胎</text>
+<text x="890" y="510" class="ptitle">C. 压力测试 3（安静配方弱异常检出率提升）与压力测试 4（抗污染通过）</text>
+<rect x="890" y="520" width="662" height="360" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="932" y1="795.0" x2="1536" y2="795.0" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="926" y="799.0" text-anchor="end" class="tick">0%</text>
+<line x1="932" y1="743.9" x2="1536" y2="743.9" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="926" y="747.9" text-anchor="end" class="tick">25%</text>
+<line x1="932" y1="692.8" x2="1536" y2="692.8" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="926" y="696.8" text-anchor="end" class="tick">50%</text>
+<line x1="932" y1="641.7" x2="1536" y2="641.7" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="926" y="645.7" text-anchor="end" class="tick">75%</text>
+<line x1="932" y1="590.7" x2="1536" y2="590.7" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="926" y="594.7" text-anchor="end" class="tick">100%</text>
+<text x="994.8" y="790.0" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#94A3B8">0%</text>
+<rect x="1015.8" y="596.2" width="30" height="198.8" fill="#009E73"/>
+<text x="1030.8" y="591.2" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">97%</text>
+<text x="1012.8" y="814" text-anchor="middle" class="anno-sm" font-weight="600">CU920 158301</text>
+<text x="1012.8" y="828" text-anchor="middle" class="tick">(注入分=3.0)</text>
+<text x="1144.2" y="790.0" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#94A3B8">0%</text>
+<rect x="1165.2" y="607.4" width="30" height="187.6" fill="#009E73"/>
+<text x="1180.2" y="602.4" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">92%</text>
+<text x="1162.2" y="814" text-anchor="middle" class="anno-sm" font-weight="600">CU920 160071</text>
+<text x="1162.2" y="828" text-anchor="middle" class="tick">(注入分=3.0)</text>
+<text x="1293.8" y="790.0" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#94A3B8">0%</text>
+<rect x="1314.8" y="609.2" width="30" height="185.8" fill="#009E73"/>
+<text x="1329.8" y="604.2" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">91%</text>
+<text x="1311.8" y="814" text-anchor="middle" class="anno-sm" font-weight="600">CU214 165778</text>
+<text x="1311.8" y="828" text-anchor="middle" class="tick">(注入分=5.0)</text>
+<text x="1443.2" y="790.0" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#94A3B8">0%</text>
+<rect x="1464.2" y="590.7" width="30" height="204.3" fill="#009E73"/>
+<text x="1479.2" y="585.7" text-anchor="middle" class="anno-sm" font-weight="700" style="fill:#009E73">100%</text>
+<text x="1461.2" y="814" text-anchor="middle" class="anno-sm" font-weight="600">CU214 165778</text>
+<text x="1461.2" y="828" text-anchor="middle" class="tick">(注入分=10.0)</text>
+<rect x="942" y="530" width="12" height="10" fill="#94A3B8"/>
+<text x="958" y="539" class="anno-sm">M0 老基线检出率</text>
+<rect x="1086" y="530" width="12" height="10" fill="#009E73"/>
+<text x="1102" y="539" class="anno-sm">R1 配方分桶检出率</text>
+<rect x="904" y="842" width="634" height="28" fill="#ECFDF5" stroke="#009E73" stroke-width="1"/>
+<text x="1221.0" y="860" text-anchor="middle" font-size="9.4px" font-weight="700" style="fill:#009E73">压力 4 抗污染通过：新配方 163525 注入 5 连漏 → 5/5 命中、5/5 隔离、桶内最高接纳 0.555（零污染）</text>
+</svg>

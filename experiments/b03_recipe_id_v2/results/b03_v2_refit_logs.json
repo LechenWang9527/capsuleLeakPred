@@ -1,0 +1,299 @@
+{
+  "CU109": {
+    "S3a_DriftShadow_NoMean": [],
+    "S3b_DriftShadow_WithMean": [],
+    "S4a_Full_RF2p0C": [],
+    "S4b_Full_RF2p5C": [],
+    "S4c_NoMean_RF2p5C": []
+  },
+  "CU119": {
+    "S3a_DriftShadow_NoMean": [],
+    "S3b_DriftShadow_WithMean": [],
+    "S4a_Full_RF2p0C": [],
+    "S4b_Full_RF2p5C": [],
+    "S4c_NoMean_RF2p5C": []
+  },
+  "CU308": {
+    "S3a_DriftShadow_NoMean": [],
+    "S3b_DriftShadow_WithMean": [],
+    "S4a_Full_RF2p0C": [],
+    "S4b_Full_RF2p5C": [],
+    "S4c_NoMean_RF2p5C": []
+  },
+  "CU914": {
+    "S3a_DriftShadow_NoMean": [
+      {
+        "day": 18,
+        "trigger": "drift_fa_rate(4/286=14.0pm)",
+        "window": "fit[0,6)_cal[6,13)_sh[13,15)",
+        "fit_n": 412,
+        "cal_n": 761,
+        "champ_sh_fa": 4,
+        "chal_sh_fa": 4,
+        "new_floor": 1.706,
+        "decision": "reject:insufficient_fa_gain(chal=4,champ=4)",
+        "promoted": false
+      },
+      {
+        "day": 24,
+        "trigger": "drift_fa_rate(3/203=14.8pm)",
+        "window": "fit[0,12)_cal[12,19)_sh[19,21)",
+        "fit_n": 1069,
+        "cal_n": 732,
+        "champ_sh_fa": 2,
+        "chal_sh_fa": 2,
+        "new_floor": 2.371,
+        "decision": "reject:champion_healthy(fa=2)",
+        "promoted": false
+      }
+    ],
+    "S3b_DriftShadow_WithMean": [
+      {
+        "day": 18,
+        "trigger": "drift_fa_rate(4/286=14.0pm)",
+        "window": "fit[0,6)_cal[6,13)_sh[13,15)",
+        "fit_n": 412,
+        "cal_n": 761,
+        "champ_sh_fa": 4,
+        "chal_sh_fa": 4,
+        "new_floor": 1.706,
+        "decision": "reject:insufficient_fa_gain(chal=4,champ=4)",
+        "promoted": false
+      },
+      {
+        "day": 24,
+        "trigger": "drift_fa_rate(3/203=14.8pm)",
+        "window": "fit[0,12)_cal[12,19)_sh[19,21)",
+        "fit_n": 1069,
+        "cal_n": 732,
+        "champ_sh_fa": 2,
+        "chal_sh_fa": 2,
+        "new_floor": 2.371,
+        "decision": "reject:champion_healthy(fa=2)",
+        "promoted": false
+      }
+    ],
+    "S4a_Full_RF2p0C": [],
+    "S4b_Full_RF2p5C": [],
+    "S4c_NoMean_RF2p5C": []
+  },
+  "CU920": {
+    "S3a_DriftShadow_NoMean": [
+      {
+        "day": 30,
+        "trigger": "drift_fa_rate(3/188=16.0pm)",
+        "window": "fit[4,18)_cal[18,25)_sh[25,27)",
+        "fit_n": 1055,
+        "cal_n": 645,
+        "champ_sh_fa": 3,
+        "chal_sh_fa": 3,
+        "new_floor": 1.444,
+        "decision": "reject:insufficient_fa_gain(chal=3,champ=3)",
+        "promoted": false
+      }
+    ],
+    "S3b_DriftShadow_WithMean": [
+      {
+        "day": 30,
+        "trigger": "drift_fa_rate(4/188=21.3pm)",
+        "window": "fit[4,18)_cal[18,25)_sh[25,27)",
+        "fit_n": 1055,
+        "cal_n": 645,
+        "champ_sh_fa": 4,
+        "chal_sh_fa": 3,
+        "new_floor": 1.444,
+        "decision": "reject:insufficient_fa_gain(chal=3,champ=4)",
+        "promoted": false
+      }
+    ],
+    "S4a_Full_RF2p0C": [
+      {
+        "day": 30,
+        "trigger": "drift_fa_rate(3/188=16.0pm)",
+        "window": "fit[4,18)_cal[18,25)_sh[25,27)",
+        "fit_n": 1055,
+        "cal_n": 645,
+        "champ_sh_fa": 3,
+        "chal_sh_fa": 3,
+        "new_floor": 1.444,
+        "decision": "reject:insufficient_fa_gain(chal=3,champ=3)",
+        "promoted": false
+      }
+    ],
+    "S4b_Full_RF2p5C": [
+      {
+        "day": 30,
+        "trigger": "drift_fa_rate(3/188=16.0pm)",
+        "window": "fit[4,18)_cal[18,25)_sh[25,27)",
+        "fit_n": 1055,
+        "cal_n": 645,
+        "champ_sh_fa": 3,
+        "chal_sh_fa": 3,
+        "new_floor": 1.444,
+        "decision": "reject:insufficient_fa_gain(chal=3,champ=3)",
+        "promoted": false
+      }
+    ],
+    "S4c_NoMean_RF2p5C": []
+  },
+  "CU214": {
+    "S3a_DriftShadow_NoMean": [
+      {
+        "day": 13,
+        "trigger": "drift_fa_rate(4/224=17.9pm)",
+        "window": "fit[0,5)_cal[5,10)_sh[7,10)",
+        "fit_n": 280,
+        "cal_n": 445,
+        "champ_sh_fa": 4,
+        "chal_sh_fa": 1,
+        "new_floor": 4.798,
+        "decision": "promote_fa(champ=4->1,floor=4.80,p95=2.02)",
+        "promoted": true
+      }
+    ],
+    "S3b_DriftShadow_WithMean": [
+      {
+        "day": 13,
+        "trigger": "drift_fa_rate(4/224=17.9pm)",
+        "window": "fit[0,5)_cal[5,10)_sh[7,10)",
+        "fit_n": 280,
+        "cal_n": 445,
+        "champ_sh_fa": 4,
+        "chal_sh_fa": 1,
+        "new_floor": 4.798,
+        "decision": "promote_fa(champ=4->1,floor=4.80,p95=2.02)",
+        "promoted": true
+      }
+    ],
+    "S4a_Full_RF2p0C": [],
+    "S4b_Full_RF2p5C": [],
+    "S4c_NoMean_RF2p5C": []
+  },
+  "CU421": {
+    "S3a_DriftShadow_NoMean": [
+      {
+        "day": 17,
+        "trigger": "drift_fa_rate(84/296=283.8pm)",
+        "window": "fit[0,9)_cal[9,14)_sh[11,14)",
+        "fit_n": 661,
+        "cal_n": 493,
+        "champ_sh_fa": 84,
+        "chal_sh_fa": 0,
+        "new_floor": 11.376,
+        "decision": "promote_fa(champ=84->0,floor=11.38,p95=8.79)",
+        "promoted": true
+      },
+      {
+        "day": 26,
+        "trigger": "drift_fa_rate(7/179=39.1pm)",
+        "window": "fit[0,14)_cal[14,21)_sh[21,23)",
+        "fit_n": 1155,
+        "cal_n": 590,
+        "champ_sh_fa": 7,
+        "chal_sh_fa": 5,
+        "new_floor": 2.306,
+        "decision": "reject:insufficient_fa_gain(chal=5,champ=7)",
+        "promoted": false
+      }
+    ],
+    "S3b_DriftShadow_WithMean": [
+      {
+        "day": 17,
+        "trigger": "drift_fa_rate(84/296=283.8pm)",
+        "window": "fit[0,9)_cal[9,14)_sh[11,14)",
+        "fit_n": 661,
+        "cal_n": 493,
+        "champ_sh_fa": 84,
+        "chal_sh_fa": 0,
+        "new_floor": 11.376,
+        "decision": "promote_fa(champ=84->0,floor=11.38,p95=8.79)",
+        "promoted": true
+      },
+      {
+        "day": 26,
+        "trigger": "drift_fa_rate(7/179=39.1pm)",
+        "window": "fit[0,14)_cal[14,21)_sh[21,23)",
+        "fit_n": 1155,
+        "cal_n": 590,
+        "champ_sh_fa": 7,
+        "chal_sh_fa": 5,
+        "new_floor": 2.306,
+        "decision": "reject:insufficient_fa_gain(chal=5,champ=7)",
+        "promoted": false
+      }
+    ],
+    "S4a_Full_RF2p0C": [
+      {
+        "day": 26,
+        "trigger": "drift_fa_rate(9/179=50.3pm)",
+        "window": "fit[0,14)_cal[14,21)_sh[21,23)",
+        "fit_n": 1155,
+        "cal_n": 590,
+        "champ_sh_fa": 9,
+        "chal_sh_fa": 1,
+        "new_floor": 2.306,
+        "decision": "promote_fa(champ=9->1,floor=2.31,p95=0.56)",
+        "promoted": true
+      },
+      {
+        "day": 30,
+        "trigger": "drift_fa_rate(12/287=41.8pm)",
+        "window": "fit[4,18)_cal[18,25)_sh[25,27)",
+        "fit_n": 1380,
+        "cal_n": 547,
+        "champ_sh_fa": 12,
+        "chal_sh_fa": 0,
+        "new_floor": 7.449,
+        "decision": "promote_fa(champ=12->0,floor=7.45,p95=3.16)",
+        "promoted": true
+      },
+      {
+        "day": 40,
+        "trigger": "drift_fa_rate(4/328=12.2pm)",
+        "window": "fit[14,28)_cal[28,35)_sh[35,37)",
+        "fit_n": 1260,
+        "cal_n": 729,
+        "champ_sh_fa": 4,
+        "chal_sh_fa": 12,
+        "new_floor": 3.664,
+        "decision": "reject:insufficient_fa_gain(chal=12,champ=4)",
+        "promoted": false
+      }
+    ],
+    "S4b_Full_RF2p5C": [
+      {
+        "day": 39,
+        "trigger": "drift_fa_rate(5/293=17.1pm)",
+        "window": "fit[13,27)_cal[27,34)_sh[34,36)",
+        "fit_n": 1268,
+        "cal_n": 717,
+        "champ_sh_fa": 4,
+        "chal_sh_fa": 4,
+        "new_floor": 3.303,
+        "decision": "reject:insufficient_fa_gain(chal=4,champ=4)",
+        "promoted": false
+      }
+    ],
+    "S4c_NoMean_RF2p5C": [
+      {
+        "day": 39,
+        "trigger": "drift_fa_rate(5/293=17.1pm)",
+        "window": "fit[13,27)_cal[27,34)_sh[34,36)",
+        "fit_n": 1268,
+        "cal_n": 717,
+        "champ_sh_fa": 4,
+        "chal_sh_fa": 3,
+        "new_floor": 3.303,
+        "decision": "reject:insufficient_fa_gain(chal=3,champ=4)",
+        "promoted": false
+      }
+    ]
+  },
+  "CU511": {
+    "S3a_DriftShadow_NoMean": [],
+    "S3b_DriftShadow_WithMean": [],
+    "S4a_Full_RF2p0C": [],
+    "S4b_Full_RF2p5C": [],
+    "S4c_NoMean_RF2p5C": []
+  }
+}

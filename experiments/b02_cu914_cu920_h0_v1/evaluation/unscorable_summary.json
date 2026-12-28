@@ -1,0 +1,10 @@
+{
+  "CU914": {
+    "anchor:no_6bar_crossing|fallback_A_r20:anchor:no_6bar_crossing": 10,
+    "anchor:no_search_window|fallback_A_r20:anchor:no_search_window": 1
+  },
+  "CU920": {
+    "anchor:no_6bar_crossing|fallback_A_r20:anchor:no_6bar_crossing": 10,
+    "anchor:no_search_window|fallback_A_r20:anchor:no_search_window": 2
+  }
+}

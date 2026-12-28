@@ -72,6 +72,8 @@ data/processed/*
 .worktrees/
 *.log
 *.tmp
+experiments/b02_cu914_cu920_h0_v1/snapshot/
+experiments/swap_20261222/
 
 # Environment & secrets
 .env
