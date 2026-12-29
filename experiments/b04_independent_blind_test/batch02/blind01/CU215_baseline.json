@@ -1,0 +1,56 @@
+{
+  "machine": "CU215",
+  "anon_machine_key": "F1_TGT",
+  "status": "ok",
+  "epoch_iso": "2026-08-13T00:00:00",
+  "seconds": 3974400,
+  "config_hash_h0": "c0aca1c477ea97aa25890d887ca8c313deaa2e27dfdf88ace23e82531b9ab147",
+  "prediction_sha256_h0": "1f8233455fa4e8e71e8a010e7d696da020c3a07d49f1fff2889338c2d51bb482",
+  "prediction_sha256_r20": "2c68fe190f659f104d6130e37c50ada7bc665c1e8f7c900c66194f12ed112fa8",
+  "splits": {
+    "fit_end_day": 5,
+    "cal_end_day_configured": 8,
+    "cal_end_day_effective": 8,
+    "cal_extended_days": 0,
+    "fit_boundary_excluded_reasons": {
+      "cycle_span_crosses_boundary": 1
+    },
+    "cal_boundary_excluded_reasons": {
+      "cycle_span_crosses_boundary": 1
+    }
+  },
+  "segment_counts": {
+    "total_cycles": 4539,
+    "fit_cycles": 508,
+    "fit_scorable_cycles": 507,
+    "fit_boundary_excluded_cycles": 1,
+    "cal_cycles": 310,
+    "cal_scorable_cycles": 310,
+    "cal_boundary_excluded_cycles": 1,
+    "eval_cycles": 3719,
+    "segment_sum_matches_total": 1
+  },
+  "h0_eval": {
+    "scorable_n": 3713,
+    "unscorable_n": 6,
+    "alarm_n": 39,
+    "alarm_rate_per_1000_scorable": 10.5036,
+    "alarm_branches": {
+      "fpca_p4a": 39
+    },
+    "unscorable_reasons": {
+      "anchor:no_6bar_crossing|fallback_A_r20:anchor:no_6bar_crossing": 5,
+      "anchor:no_search_window|fallback_A_r20:anchor:no_search_window": 1
+    },
+    "threshold_min": 3.582326512919346,
+    "threshold_median": 3.582326512919346,
+    "threshold_max": 3.956907763756214
+  },
+  "r20_eval": {
+    "scorable_n": 3713,
+    "unscorable_n": 6,
+    "alarm_n": 17,
+    "alarm_rate_per_1000_scorable": 4.5785
+  },
+  "runtime_s": 12.287
+}

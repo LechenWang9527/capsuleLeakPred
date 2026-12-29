@@ -1,0 +1,46 @@
+{
+  "head_excluded": [
+    0
+  ],
+  "calibration": [
+    {
+      "cal_end_day_exclusive": 8,
+      "cal_cycles_total": 96,
+      "cal_cycles_scorable": 96,
+      "cal_boundary_excluded_n": 1
+    },
+    {
+      "cal_end_day_exclusive": 9,
+      "cal_cycles_total": 136,
+      "cal_cycles_scorable": 136,
+      "cal_boundary_excluded_n": 1
+    },
+    {
+      "cal_end_day_exclusive": 10,
+      "cal_cycles_total": 239,
+      "cal_cycles_scorable": 239,
+      "cal_boundary_excluded_n": 1
+    }
+  ],
+  "fit_n": 202,
+  "missing850": 80,
+  "overlap": 2,
+  "arms": {
+    "S4b": {
+      "stats": {
+        "triggered": 0,
+        "promoted": 0,
+        "rejected": 0
+      },
+      "logs": []
+    },
+    "S4a": {
+      "stats": {
+        "triggered": 0,
+        "promoted": 0,
+        "rejected": 0
+      },
+      "logs": []
+    }
+  }
+}

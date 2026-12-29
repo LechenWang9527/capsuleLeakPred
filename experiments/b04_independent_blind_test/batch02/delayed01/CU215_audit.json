@@ -1,0 +1,176 @@
+{
+  "head_excluded": [
+    0
+  ],
+  "calibration": [
+    {
+      "cal_end_day_exclusive": 8,
+      "cal_cycles_total": 310,
+      "cal_cycles_scorable": 310,
+      "cal_boundary_excluded_n": 1
+    }
+  ],
+  "fit_n": 507,
+  "missing850": 0,
+  "overlap": 0,
+  "arms": {
+    "S4b": {
+      "stats": {
+        "triggered": 5,
+        "promoted": 1,
+        "rejected": 4
+      },
+      "logs": [
+        {
+          "day": 20,
+          "trigger": "drift_fa_rate(5/305=16.4pm)",
+          "window": "fit[0,8)_cal[8,15)_sh[15,17)",
+          "fit_n": 818,
+          "cal_n": 710,
+          "champ_sh_raw_fa": 3,
+          "chal_sh_raw_fa": 3,
+          "champ_sh_med": 0.28,
+          "chal_sh_med": 0.3,
+          "new_floor": 3.626,
+          "decision": "reject:champion_healthy(fa=3)",
+          "promoted": 0
+        },
+        {
+          "day": 32,
+          "trigger": "drift_fa_rate(8/271=29.5pm)",
+          "window": "fit[6,20)_cal[20,27)_sh[27,29)",
+          "fit_n": 1411,
+          "cal_n": 623,
+          "champ_sh_raw_fa": 8,
+          "chal_sh_raw_fa": 7,
+          "champ_sh_med": -0.19,
+          "chal_sh_med": 0.3,
+          "new_floor": 3.948,
+          "decision": "reject:insufficient_fa_gain(chal=7,champ=8)",
+          "promoted": 0
+        },
+        {
+          "day": 36,
+          "trigger": "drift_fa_rate(5/307=16.3pm)",
+          "window": "fit[10,24)_cal[24,31)_sh[31,33)",
+          "fit_n": 1354,
+          "cal_n": 638,
+          "champ_sh_raw_fa": 5,
+          "chal_sh_raw_fa": 3,
+          "champ_sh_med": -0.28,
+          "chal_sh_med": 0.16,
+          "new_floor": 1.367,
+          "decision": "reject:insufficient_fa_gain(chal=3,champ=5)",
+          "promoted": 0
+        },
+        {
+          "day": 40,
+          "trigger": "drift_fa_rate(6/326=18.4pm)",
+          "window": "fit[14,28)_cal[28,35)_sh[35,37)",
+          "fit_n": 1309,
+          "cal_n": 703,
+          "champ_sh_raw_fa": 5,
+          "chal_sh_raw_fa": 1,
+          "champ_sh_med": -0.21,
+          "chal_sh_med": -0.2,
+          "new_floor": 2.913,
+          "decision": "promote_fa(champ=5->1,floor=2.91,p95=1.12)",
+          "promoted": 1
+        },
+        {
+          "day": 44,
+          "trigger": "drift_fa_rate(8/322=24.8pm)",
+          "window": "fit[18,32)_cal[32,39)_sh[39,41)",
+          "fit_n": 1328,
+          "cal_n": 743,
+          "champ_sh_raw_fa": 0,
+          "chal_sh_raw_fa": 0,
+          "champ_sh_med": -0.22,
+          "chal_sh_med": -0.46,
+          "new_floor": 3.833,
+          "decision": "reject:champion_healthy(fa=0)",
+          "promoted": 0
+        }
+      ]
+    },
+    "S4a": {
+      "stats": {
+        "triggered": 5,
+        "promoted": 1,
+        "rejected": 4
+      },
+      "logs": [
+        {
+          "day": 20,
+          "trigger": "drift_fa_rate(5/305=16.4pm)",
+          "window": "fit[0,8)_cal[8,15)_sh[15,17)",
+          "fit_n": 818,
+          "cal_n": 710,
+          "champ_sh_raw_fa": 3,
+          "chal_sh_raw_fa": 3,
+          "champ_sh_med": 0.28,
+          "chal_sh_med": 0.3,
+          "new_floor": 3.626,
+          "decision": "reject:champion_healthy(fa=3)",
+          "promoted": 0
+        },
+        {
+          "day": 32,
+          "trigger": "drift_fa_rate(8/271=29.5pm)",
+          "window": "fit[6,20)_cal[20,27)_sh[27,29)",
+          "fit_n": 1411,
+          "cal_n": 623,
+          "champ_sh_raw_fa": 8,
+          "chal_sh_raw_fa": 7,
+          "champ_sh_med": -0.19,
+          "chal_sh_med": 0.3,
+          "new_floor": 3.948,
+          "decision": "reject:insufficient_fa_gain(chal=7,champ=8)",
+          "promoted": 0
+        },
+        {
+          "day": 36,
+          "trigger": "drift_fa_rate(5/307=16.3pm)",
+          "window": "fit[10,24)_cal[24,31)_sh[31,33)",
+          "fit_n": 1354,
+          "cal_n": 638,
+          "champ_sh_raw_fa": 5,
+          "chal_sh_raw_fa": 3,
+          "champ_sh_med": -0.28,
+          "chal_sh_med": 0.16,
+          "new_floor": 1.367,
+          "decision": "reject:insufficient_fa_gain(chal=3,champ=5)",
+          "promoted": 0
+        },
+        {
+          "day": 40,
+          "trigger": "drift_fa_rate(6/326=18.4pm)",
+          "window": "fit[14,28)_cal[28,35)_sh[35,37)",
+          "fit_n": 1309,
+          "cal_n": 703,
+          "champ_sh_raw_fa": 5,
+          "chal_sh_raw_fa": 1,
+          "champ_sh_med": -0.21,
+          "chal_sh_med": -0.2,
+          "new_floor": 2.913,
+          "decision": "promote_fa(champ=5->1,floor=2.91,p95=1.12)",
+          "promoted": 1
+        },
+        {
+          "day": 44,
+          "trigger": "drift_fa_rate(8/322=24.8pm)",
+          "window": "fit[18,32)_cal[32,39)_sh[39,41)",
+          "fit_n": 1328,
+          "cal_n": 743,
+          "champ_sh_raw_fa": 0,
+          "chal_sh_raw_fa": 0,
+          "champ_sh_med": -0.22,
+          "chal_sh_med": -0.46,
+          "new_floor": 3.833,
+          "decision": "reject:champion_healthy(fa=0)",
+          "promoted": 0
+        }
+      ]
+    }
+  }
+}

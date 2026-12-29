@@ -2,8 +2,8 @@
 
 - **所属阶段**：第四阶段（模型与特征联合筛选优化），承接 [项目总规划](../../PROJECT_ROADMAP.md#非沙眼泄漏工作安排)
 - **核心配套文档**：[方法论 METHODOLOGY.md](METHODOLOGY.md) · [总报告 REPORT.md](REPORT.md)
-- **当前状态**：进行中（`B01` 取数对齐、`B02` CU914/CU920 归因与 `B03 / B03-R2` 八机消融与复盘改进均已完成；终版离线候选 `R2_S4b_DriftShadow_RF2p5C` 实现老三机 `1/1/0` 零退化反超 + 新五机全压进 `<= 1.06‰` + 27 起真漏零延迟零丢首胎；待启动 `B04` 未调参独立留机/新时段盲测；现场生产验证暂缓）
-- **协调与写权**：Antigravity 直聊窗口（哈基米）
+- **当前状态**：进行中（`B01` 取数对齐、`B02` CU914/CU920 归因与 `B03 / B03-R2` 八机消融均已完成；`B04` 首批证据不足、第二批 CU215/CU107 复验未通过并已停止晋级；`B05` 首轮面向 10s 低频刷新与跨机热型差异升级完成 Gate 1 八机消融[老三机 `0/1/0`、新五机总误报 `5`、最差 `0.70‰`]与 Gate 2 冻结反例诊断[`CU512/CU809 0.00‰`、`CU107 0.46‰` 达 `7/8` 胎与 `4/4` 事件]，因早回温机台 `CU215` 误报反弹至 `9.45‰` 触发停止条件并完成归因收口；保持冻结 H0，待决定 `B05-R2` 重构；现场生产验证暂缓）
+- **协调与写权**：Antigravity 直聊（哈基米，2026-12-29 交接序号 01 已接收）；`B03` 与 `B04` 历史产物保持只读
 
 ## 1. 目的与受益者
 
@@ -27,5 +27,6 @@
 |---|---|---|---|---|
 | `B01` | 现场标签收件验收（NCM354 + FC60 补导）与连续曲线/生产台账取数对齐 | 无 | **阶段收口**（12 月全分类 FC60 与 CU914/CU920 40 天曲线已验收；待后续按需补导三起案例 30 天曲线） | [PLAN](active/B01-field-data-intake/PLAN.md) · [REPORT](active/B01-field-data-intake/REPORT.md) |
 | `B02` | 冻结 H0 在 CU914 与 CU920 上的同口径复现与 L1–L5 五层漏斗逐机归因（含 11/25 真泄漏与 5 次真实配方切换检验） | `B01` 两机 40 天曲线与全分类 FC60 到齐（已满足） | **已完成**（CU914 `4.45‰` 且 11/25 真泄漏 `5/5` 命中；CU920 `0.00‰`；5 次换配方均 0 误报） | [PLAN](active/B02-cu914-cu920-h0-replay/PLAN.md) · [REPORT](active/B02-cu914-cu920-h0-replay/REPORT.md) |
-| `B03` | 基于 `INF_IDRecipe_Actual` 的多配方动态门槛、全周期长短自适应与影子门禁换血八机单因子消融（含首轮与 `B03-R2` 缺陷修补） | `B02` 归因与 `B03-RECIPE-CASES-20261225-01` 三案例 40 天曲线到齐（已满足） | **已完成（`B03-R2` 全面达标）**：终版 `R2_S4b_DriftShadow_RF2p5C` 老三机 `1/1/0` 零退化反超老版 `2/1/0`、新 5 机误报 `273 -> 10`（降 96.3%，全员 `<= 1.06‰`）、7 台稳机 0 无谓重训、切换前 50 胎全 0 误报、最长连报 `<= 1`、27 起事件零延迟零丢首胎 | [PLAN](active/B03-recipe-id-utilization/PLAN.md) · [REPORT](active/B03-recipe-id-utilization/REPORT.md) · [PLAN_V2](active/B03-recipe-id-utilization/PLAN_V2.md) · [REPORT_V2](active/B03-recipe-id-utilization/REPORT_V2.md) |
-| `B04` | 冻结 H0 与 B03 胜出候选在未调参独立新机台、全新日历时段上的离线盲测复验（含按需与沙眼通道分级融合验证） | `B03` 候选锁定（已满足），待新机/新时段曲线到位 | 待启动 | 待建 |
+| `B03` | 基于 `INF_IDRecipe_Actual` 的多配方动态门槛、全周期长短自适应与影子门禁换血八机单因子消融（含首轮与 `B03-R2` 缺陷修补） | `B02` 归因与 `B03-RECIPE-CASES-20261225-01` 三案例 40 天曲线到齐（已满足） | **已完成（`B03-R2` 全面达标）**：终版 `R2_S4b_DriftShadow_RF2p5C` 老三机 `1/1/0` 零退化反超老版 `2/1/0`、新 5 机误报 `273 -> 10`（降 96.3%，全员 `<= 1.06‰`）、7 台稳机 0 无谓重训、切换前 50 胎全 0 误报、最长连报 `<= 1`、事件级检出 `27/27`、首胎级检出 `24/27` | [PLAN](active/B03-recipe-id-utilization/PLAN.md) · [REPORT](active/B03-recipe-id-utilization/REPORT.md) · [PLAN_V2](active/B03-recipe-id-utilization/PLAN_V2.md) · [REPORT_V2](active/B03-recipe-id-utilization/REPORT_V2.md) |
+| `B04` | 在未参与开发的机台验证首胎检出、误报与逐段覆盖 | 首批证据不足。第二批 CU107 新增首胎漏报，两机末段覆盖低于 99.5% | **复验完成，未通过** | [计划](active/B04-independent-blind-test/PLAN.md) / [第二批报告](active/B04-independent-blind-test/REPORT.md#第二批双机复验结果) |
+| `B05` | 面向 10 秒低频刷新与跨机台热型差异的自适应安静窗、触发对齐超额护栏、一维局域偏差分与采样步长自适应相位容差升级（含影子窗重叠修复与 M5 筛选） | `B04` 失败归因与现场 10s 刷新实锤（已满足） | **首轮部分有效，触发停止条件收口**：Gate 1 八机全面达标（老三机 `0/1/0`、新五机总误报 `5` 最差 `0.70‰`、9/9 单测 + 4/4 压测全过、M5 淘汰）；Gate 2 `CU107` 跃升至 `7/8` 胎 `4/4` 事件（`0.46‰`）、`CU512/CU809 0.00‰`，`CU215` 消除 4 连报但总误报升至 `9.45‰`（已查明系早回温悬崖 `[21,29s]` 未绑定安静地平线） | [计划](active/B05-cadence-aware-adaptive-window/PLAN.md) · [报告](active/B05-cadence-aware-adaptive-window/REPORT.md) |

@@ -1,0 +1,30 @@
+[
+  {
+    "stress_test": "S1_10s_PhaseShift_4sLeft",
+    "no_phase_tol_norm_fa": 200,
+    "full_b05_norm_fa": 0,
+    "full_b05_leak_hits": "10/10",
+    "pass": true
+  },
+  {
+    "stress_test": "S2_CrossRecipe_VarianceBlinding_29s",
+    "a0_s4b_leak_hits": "0/6",
+    "full_b05_warm_fa": 0,
+    "full_b05_leak_hits": "6/6",
+    "pass": true
+  },
+  {
+    "stress_test": "S3_Quiet_LateOnset_25_35_45s",
+    "a0_s4b_leak_hits": "0/6",
+    "full_b05_norm_fa": 0,
+    "full_b05_leak_hits": "6/6",
+    "full_b05_t_eff": 60,
+    "pass": true
+  },
+  {
+    "stress_test": "S4_PostSwitch_5ConsecLeaks_AntiMasking",
+    "full_b05_leak_hits": "5/5",
+    "full_b05_post_norm_fa": 0,
+    "pass": true
+  }
+]

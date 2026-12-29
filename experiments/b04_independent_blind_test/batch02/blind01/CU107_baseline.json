@@ -1,0 +1,56 @@
+{
+  "machine": "CU107",
+  "anon_machine_key": "F2_TGT",
+  "status": "ok",
+  "epoch_iso": "2026-10-20T00:00:00",
+  "seconds": 4752000,
+  "config_hash_h0": "c0aca1c477ea97aa25890d887ca8c313deaa2e27dfdf88ace23e82531b9ab147",
+  "prediction_sha256_h0": "79f10b8bcb251ca9bc739ca5a30ee266eddcb4c5ebbfe790fc14d5bcbd8cfcad",
+  "prediction_sha256_r20": "8e71941bac22cae2977bfdc0449009730906931839a91f0efbfbe958646b4263",
+  "splits": {
+    "fit_end_day": 5,
+    "cal_end_day_configured": 8,
+    "cal_end_day_effective": 8,
+    "cal_extended_days": 0,
+    "fit_boundary_excluded_reasons": {
+      "cycle_span_crosses_boundary": 1
+    },
+    "cal_boundary_excluded_reasons": {
+      "cycle_span_crosses_boundary": 1
+    }
+  },
+  "segment_counts": {
+    "total_cycles": 5181,
+    "fit_cycles": 496,
+    "fit_scorable_cycles": 494,
+    "fit_boundary_excluded_cycles": 1,
+    "cal_cycles": 283,
+    "cal_scorable_cycles": 282,
+    "cal_boundary_excluded_cycles": 1,
+    "eval_cycles": 4400,
+    "segment_sum_matches_total": 1
+  },
+  "h0_eval": {
+    "scorable_n": 4383,
+    "unscorable_n": 17,
+    "alarm_n": 20,
+    "alarm_rate_per_1000_scorable": 4.5631,
+    "alarm_branches": {
+      "fpca_p4a": 19,
+      "fallback_A_r20": 1
+    },
+    "unscorable_reasons": {
+      "anchor:no_6bar_crossing|fallback_A_r20:anchor:no_6bar_crossing": 17
+    },
+    "threshold_min": 3.413434749895838,
+    "threshold_median": 3.413434749895838,
+    "threshold_max": 5.49699476157368
+  },
+  "r20_eval": {
+    "scorable_n": 4383,
+    "unscorable_n": 17,
+    "alarm_n": 25,
+    "alarm_rate_per_1000_scorable": 5.7039
+  },
+  "runtime_s": 14.49
+}

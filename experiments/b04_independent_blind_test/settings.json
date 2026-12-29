@@ -1,0 +1,17 @@
+{
+  "machines": ["CU512", "CU809"],
+  "epoch_iso": "2026-11-15T00:00:00",
+  "days": 40,
+  "fit_end_day": 5,
+  "cal_end_day": 8,
+  "temp_check_c": 850,
+  "frozen_arms": {"S4b": 2.5, "S4a": 2.0},
+  "qc_lag_days": 3,
+  "zip": "data/interim/b04_intake_20261228/01_Curves3.zip",
+  "zip_sha256": "960fad7f431a1435facb9291622078d61d6ec7f1ee7d9910960d45cd95cdba49",
+  "cache": "data/interim/b04_intake_20261228",
+  "parts": ["20261115-20261128","20261129-20261212","20261213-20261224"],
+  "event_gap_h": 6,
+  "switch_window": 50,
+  "guard_seconds": 20
+}

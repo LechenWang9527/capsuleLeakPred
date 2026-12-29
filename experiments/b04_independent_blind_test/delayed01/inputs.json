@@ -1,0 +1,73 @@
+{
+  "head": "9303ce59ab3cafaf55e13eb52fd823c03e1b57a3",
+  "python": "3.12.10",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "pyarrow": "26.0.1",
+  "yaml": "6.0.4",
+  "snapshot_verified": 157,
+  "settings": {
+    "machines": [
+      "CU512",
+      "CU809"
+    ],
+    "epoch_iso": "2026-11-15T00:00:00",
+    "days": 40,
+    "fit_end_day": 5,
+    "cal_end_day": 8,
+    "temp_check_c": 850,
+    "frozen_arms": {
+      "S4b": 2.5,
+      "S4a": 2.0
+    },
+    "qc_lag_days": 3,
+    "zip": "data/interim/b04_intake_20261228/01_Curves3.zip",
+    "zip_sha256": "960fad7f431a1435facb9291622078d61d6ec7f1ee7d9910960d45cd95cdba49",
+    "cache": "data/interim/b04_intake_20261228",
+    "parts": [
+      "20261115-20261128",
+      "20261129-20261212",
+      "20261213-20261224"
+    ],
+    "event_gap_h": 6,
+    "switch_window": 50,
+    "guard_seconds": 20
+  },
+  "inputs": {
+    "experiments\\h0_snapshot_20261219\\manifest.json": "b4deee333b16a8b8509773f5d236d5e1f54ed5e34ef2b28af878d897ec6715ba",
+    "experiments\\b04_independent_blind_test\\settings.json": "2a2ec5b1e99b372c6a0f05fb23041cd91394378e4ca76484aab4b75fb79cd710",
+    "experiments\\b04_independent_blind_test\\prepare.py": "6db934f1029dbf321084d1864779affafcc3caa12ba65ff00f3467d1c4fff955",
+    "experiments\\b04_independent_blind_test\\replay.py": "ed315e31c8413bbf43252b778a9da269631034d87a0b752f20147e8e1cb1fb43",
+    "src\\capsule_leak_pred\\features\\pressure_exhaust_v1.py": "553af643670b8a82f79bcb7388c140c6d055e96cc298060243121d2596ab294f",
+    "configs\\pressure_exhaust_v1.yaml": "d427aba67fd702b3265437fe765c083f7979b84d97f8b63550ffdf1f0c103da0",
+    "data\\interim\\b04_intake_20261228\\01_Curves3.zip": "960fad7f431a1435facb9291622078d61d6ec7f1ee7d9910960d45cd95cdba49",
+    "data\\interim\\b04_intake_20261228\\CU512.npz": "6b152bf9eed34bb6c2719161ef39170422c15cdd40c12bac62211192df0c78ec",
+    "data\\interim\\b04_intake_20261228\\CU809.npz": "7c940974f59d69fdf2a406a670d4bc518ec363b741b79d401d276e0d3bb46f4c",
+    "experiments\\b03_recipe_id_v2\\plot_v2_figure.py": "2541d3219d0bfca8741f4715f9326f13e1bdad77dc92e6af02c8e696a086c958",
+    "experiments\\b03_recipe_id_v2\\policy_v2.py": "616b06a74cb22163790477b914fa3762d65685e6da7666b6cd476816d37d5bdf",
+    "experiments\\b03_recipe_id_v2\\run_v2_ablation.py": "c93052d96f57df6287e6d6c1b159f448ccdbf660f084ee01383421f6a9aea62b",
+    "experiments\\b03_recipe_id_v2\\run_v2_refined.py": "6de083975e1b3002dd48a1603d457550d4b68754f16433d31ffad4e66fec024f",
+    "experiments\\b03_recipe_id_v2\\test_b03_v2.py": "f58790f2e77d747c333d25d416beddcb18c77c8cb3c433518e77163e1abbc3a2",
+    "experiments\\b03_recipe_id_v1\\plot_figures.py": "6225a5755c59fb64bae9aea6903f0439ef6eecbebfce317f0a0cdf11477aae9b",
+    "experiments\\b03_recipe_id_v1\\recipe_policy.py": "6e59e870a950d996754dd067a14b8150e6393f895afb3dfb9c63e2212107dbd1",
+    "experiments\\b03_recipe_id_v1\\run_benchmark.py": "b873f5e0947c1b0948314a78e7f6750e50ab710b951e8c421cfad060876bb64e",
+    "experiments\\b03_recipe_id_v1\\run_regression_and_ablation.py": "135b2f60af809283cb286e12b6c83ac30c8c46103e50eb789f611c72b1013c6d",
+    "experiments\\b03_recipe_id_v1\\test_b03.py": "0360a5c815d8af9ddea81b8d8c84dd04f66ed73861261aba8d2a8dce1d145424",
+    "experiments\\b02_cu914_cu920_h0_v1\\evaluate.py": "7e23982652302dcb1115f0ad114253996fbc4d2cfaa4aa64b09a5e9ca0f8ad82",
+    "experiments\\b02_cu914_cu920_h0_v1\\plot_figures.py": "25ba9c4d197a9403da6ae5c3c05b3acb54dcbd772c3de3ed658e4710db1649b6",
+    "experiments\\b02_cu914_cu920_h0_v1\\run.py": "7944deaf8983221600328427ffac8293f53dd0dc8d2bfccd3cbd9a1839c028d8",
+    "experiments\\b02_cu914_cu920_h0_v1\\test_run.py": "e51fa4f7d032e16e73b7ee08a58183f6fa79232b66d887dbcd977a838ab8ea2f"
+  },
+  "label_hashes": [
+    "5d23c1ffda64eff9eb439b858a8f713d7e5fdc066b423d305597be692fd21674",
+    "cb0dd6cf4c03cedf7bcad5260283f4c4590d6baa16f7096cc4815e84e27e218a",
+    "dfa842356f2663a891650a95ada8d16ee286cd2d948fd161f11d06c0958a554a",
+    "a3de40ed76a668ef09ab7c5d9ac43299abda30634335f365c406daf77c932bb6",
+    "32d2b8033ca1691dbaf743747a8b2a4aca1afef44012085e5a2aae6735afcb79",
+    "963a97750e58ec54b6ee6ae90787e2491c3d63a8aef9a28af54e07a549b4ce34",
+    "1d7ac8ea85394a98b3f6be3d71b3d0d80260837a475677bb8408d26272694b39",
+    "0f211a94d1be64808d7233d6966e97b98f16d7a8ebbb1a79fda26d2d3908da94",
+    "0db2f267d6ad39f06dfca9ff839adf541daacd5f75a9f274166c15a44735a5bb",
+    "721f19db07091f57b11c65f59b343c1e8e00d84614fd2e5509e79aa16a326b18"
+  ]
+}

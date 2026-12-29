@@ -1,0 +1,64 @@
+{
+  "head_excluded": [
+    0
+  ],
+  "calibration": [
+    {
+      "cal_end_day_exclusive": 8,
+      "cal_cycles_total": 283,
+      "cal_cycles_scorable": 283,
+      "cal_boundary_excluded_n": 1
+    }
+  ],
+  "fit_n": 495,
+  "missing850": 0,
+  "overlap": 0,
+  "arms": {
+    "S4b": {
+      "stats": {
+        "triggered": 1,
+        "promoted": 1,
+        "rejected": 0
+      },
+      "logs": [
+        {
+          "day": 13,
+          "trigger": "drift_fa_rate(5/170=29.4pm)",
+          "window": "fit[0,5)_cal[5,10)_sh[7,10)",
+          "fit_n": 495,
+          "cal_n": 453,
+          "champ_sh_raw_fa": 5,
+          "chal_sh_raw_fa": 1,
+          "champ_sh_med": 0.6,
+          "chal_sh_med": 0.26,
+          "new_floor": 6.034,
+          "decision": "promote_fa(champ=5->1,floor=6.03,p95=2.14)",
+          "promoted": 1
+        }
+      ]
+    },
+    "S4a": {
+      "stats": {
+        "triggered": 1,
+        "promoted": 1,
+        "rejected": 0
+      },
+      "logs": [
+        {
+          "day": 13,
+          "trigger": "drift_fa_rate(5/170=29.4pm)",
+          "window": "fit[0,5)_cal[5,10)_sh[7,10)",
+          "fit_n": 495,
+          "cal_n": 453,
+          "champ_sh_raw_fa": 5,
+          "chal_sh_raw_fa": 1,
+          "champ_sh_med": 0.6,
+          "chal_sh_med": 0.26,
+          "new_floor": 6.034,
+          "decision": "promote_fa(champ=5->1,floor=6.03,p95=2.14)",
+          "promoted": 1
+        }
+      ]
+    }
+  }
+}

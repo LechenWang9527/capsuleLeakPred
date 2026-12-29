@@ -1,0 +1,34 @@
+{
+  "head_excluded": [
+    0
+  ],
+  "calibration": [
+    {
+      "cal_end_day_exclusive": 8,
+      "cal_cycles_total": 283,
+      "cal_cycles_scorable": 283,
+      "cal_boundary_excluded_n": 1
+    }
+  ],
+  "fit_n": 495,
+  "missing850": 0,
+  "overlap": 0,
+  "arms": {
+    "S4b": {
+      "stats": {
+        "triggered": 0,
+        "promoted": 0,
+        "rejected": 0
+      },
+      "logs": []
+    },
+    "S4a": {
+      "stats": {
+        "triggered": 0,
+        "promoted": 0,
+        "rejected": 0
+      },
+      "logs": []
+    }
+  }
+}
