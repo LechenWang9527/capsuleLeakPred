@@ -1,0 +1,12 @@
+{
+  "stage": "T02-B02-R05",
+  "reference": "results/b02_r3_repair/20261229_194336",
+  "arm": "C1_NestedTop15_from71",
+  "check_machine": "CU215",
+  "case_machines": [
+    "CUG07",
+    "CUF02",
+    "CU321",
+    "CUC02"
+  ]
+}

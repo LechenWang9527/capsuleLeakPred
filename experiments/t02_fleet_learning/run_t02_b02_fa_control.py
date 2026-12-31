@@ -33,6 +33,7 @@ for p in (str(EXP_DIR), str(B03_V2_DIR)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
+from cliff_negatives import sample_cliff_rows  # noqa: E402
 from policy_v2 import (  # noqa: E402
     RecipeBucketPolicyV2,
     compute_max_consecutive_fa,
@@ -99,12 +100,6 @@ def build_fast_training_dataset(
     i_zloc = feature_names.index("z_loc_max")
     i_fpz = feature_names.index("fpca_z_long")
     i_rmax = feature_names.index("rise_max_upto_tau")
-    i_rat = feature_names.index("rise_at_tau")
-    i_bg95 = feature_names.index("bg_q95_at_tau")
-    i_lk10 = feature_names.index("bg_q95_look10")
-    i_tq = feature_names.index("t_quiet_s")
-    i_cp = feature_names.index("tau_cp")
-
     X_parts: list[np.ndarray] = []
     y_parts: list[np.ndarray] = []
     w_parts: list[np.ndarray] = []
@@ -136,26 +131,10 @@ def build_fast_training_dataset(
             w_parts.append(np.full(n_neg, 5000.0 / float(n_neg), dtype=np.float64))
 
             if enable_cliff_aug:
-                # Near-boundary phase-jitter hard negatives inside eligible regime (15-20s boundary or cliff edge)
-                if cliff_free_only:
-                    cand = np.flatnonzero((Xn[:, i_cp] >= 15.0) & np.isfinite(Xn[:, i_lk10]) & (Xn[:, i_lk10] >= 2.0))
-                else:
-                    cand = np.flatnonzero(
-                        (Xn[:, i_cp] > Xn[:, i_tq])
-                        & np.isfinite(Xn[:, i_lk10])
-                        & (Xn[:, i_lk10] >= 5.0)
-                        & (Xn[:, i_bg95] >= 1.5)
-                    )
-                if cand.size > 0:
-                    n_aug = min(1500, cand.size)
-                    pick = rng.choice(cand, size=n_aug, replace=False)
-                    Xa = Xn[pick].copy()
-                    jit = rng.uniform(1.0, 3.0 if cliff_free_only else 4.5, size=n_aug).astype(np.float32)
-                    Xa[:, i_rmax] = np.maximum(Xa[:, i_rmax], np.maximum(0.0, Xa[:, i_bg95]) + jit)
-                    Xa[:, i_rat] = np.maximum(Xa[:, i_rat], np.maximum(0.0, Xa[:, i_bg95]) + jit)
-                    Xa[:, i_exc] = np.maximum(Xa[:, i_exc], jit * 0.7 if cliff_free_only else jit)
-                    Xa[:, i_zloc] = np.maximum(Xa[:, i_zloc], jit * 1.2)
-                    X_parts.append(Xa[:, col_indices])
+                pick = sample_cliff_rows(Xn, feature_names, rng, cliff_free_only=cliff_free_only)
+                n_aug = len(pick)
+                if n_aug:
+                    X_parts.append(Xn[pick][:, col_indices])
                     y_parts.append(np.zeros(n_aug, dtype=np.int32))
                     w_parts.append(np.full(n_aug, 800.0 / float(n_aug), dtype=np.float64))
 
@@ -275,6 +254,7 @@ def evaluate_gated_scores(
     fleet_score_floor: float = -math.inf,
     cal_cids_override: np.ndarray | None = None,
     eval_cids_override: np.ndarray | None = None,
+    cycle_trace: dict[str, np.ndarray] | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Layer 3 per-machine Mondrian conformal replay with optional universal cliff-free
     eligibility, thermodynamic plausibility floor, and conservative dual-bound floor."""
@@ -329,12 +309,16 @@ def evaluate_gated_scores(
     scorable = np.zeros(n_ev, dtype=bool)
     alarms = np.zeros(n_ev, dtype=bool)
     first_tau = np.full(n_ev, np.nan, dtype=np.float64)
+    if cycle_trace is not None:
+        cycle_trace["threshold"] = np.full(n_ev, np.nan)
 
     for pos, c in enumerate(eval_cids):
         cid = int(c)
         rec = str(recipes[cid])
         thr_cal, _, _ = pol.get_threshold(rec)
         thr_eff = max(thr_cal, fleet_score_floor) if math.isfinite(thr_cal) else fleet_score_floor
+        if cycle_trace is not None:
+            cycle_trace["threshold"][pos] = thr_eff
 
         idxs = by_cid.get(cid)
         if not idxs:
@@ -358,6 +342,11 @@ def evaluate_gated_scores(
             first_tau[pos] = float(cpv[hits[0]])
         alarms[pos] = al
         pol.update_after_cycle(recipe_id=rec, cycle_score=ms, scorable=True, alarm=al)
+
+    # Export the decisions before any comparison with labels.
+    if cycle_trace is not None:
+        cycle_trace.update(cycle_idx=eval_cids, scorable=scorable, alarm=alarms,
+                           first_tau_s=first_tau)
 
     # 3. Metrics
     ev_ref = is_ref[eval_cids]

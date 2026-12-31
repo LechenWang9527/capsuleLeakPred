@@ -1,0 +1,10 @@
+{
+  "directory": "data/interim/t02_dataset/case_replay_20261230",
+  "archive": "intake/01_Curves4.zip",
+  "sha256": "06d4d787598c46a997809a6392566da3c661d581efe89de2bf8af239deb0283d",
+  "epoch_local": "2026-11-28T00:00:00",
+  "last_local": "2026-12-30T09:05:53",
+  "model_dir": "results/case_replay/20261230_094743",
+  "fit_end_day": 5,
+  "cal_end_day": 8
+}

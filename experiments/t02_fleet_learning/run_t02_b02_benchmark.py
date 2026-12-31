@@ -32,6 +32,7 @@ for p in (str(EXP_DIR), str(B03_V2_DIR)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
+from cliff_negatives import sample_cliff_rows  # noqa: E402
 from policy_v2 import (  # noqa: E402
     RecipeBucketPolicyV2,
     compute_max_consecutive_fa,
@@ -327,13 +328,6 @@ def build_training_fold_dataset(
     i_exc = feature_names.index("excess_max_q95env")
     i_zloc = feature_names.index("z_loc_max")
     i_fpz = feature_names.index("fpca_z_long")
-    i_rmax = feature_names.index("rise_max_upto_tau")
-    i_rat = feature_names.index("rise_at_tau")
-    i_bg95 = feature_names.index("bg_q95_at_tau")
-    i_lk10 = feature_names.index("bg_q95_look10")
-    i_tq = feature_names.index("t_quiet_s")
-    i_cp = feature_names.index("tau_cp")
-
     X_parts: list[np.ndarray] = []
     W_parts: list[np.ndarray] = []
     y_parts: list[np.ndarray] = []
@@ -370,27 +364,12 @@ def build_training_fold_dataset(
             y_parts.append(np.zeros(n_neg, dtype=np.int32))
             w_parts.append(wn)
 
-            # 10s unloading-cliff phase-jitter hard-negative augmentation
             if enable_cliff_aug:
-                cliff_cand = np.flatnonzero(
-                    (Xn[:, i_cp] > Xn[:, i_tq])
-                    & np.isfinite(Xn[:, i_lk10])
-                    & (Xn[:, i_lk10] >= 5.0)
-                    & (Xn[:, i_bg95] >= 1.5)
-                )
-                if cliff_cand.size > 0:
-                    n_aug = min(1500, cliff_cand.size)
-                    pick = rng.choice(cliff_cand, size=n_aug, replace=False)
-                    Xa = Xn[pick].copy()
-                    Wa = Wn[pick].copy()
-                    # Simulate 4-8s early unloading phase jitter on cliff rows
-                    jitter = rng.uniform(1.5, 4.5, size=n_aug).astype(np.float32)
-                    Xa[:, i_rmax] = np.maximum(Xa[:, i_rmax], Xa[:, i_bg95] + jitter)
-                    Xa[:, i_rat] = np.maximum(Xa[:, i_rat], Xa[:, i_bg95] + jitter)
-                    Xa[:, i_exc] = np.maximum(Xa[:, i_exc], jitter)
-                    Xa[:, i_zloc] = np.maximum(Xa[:, i_zloc], jitter * 1.5)
-                    X_parts.append(Xa[:, col_indices])
-                    W_parts.append(Wa)
+                pick = sample_cliff_rows(Xn, feature_names, rng, cliff_free_only=False, min_excess=1.5)
+                n_aug = len(pick)
+                if n_aug:
+                    X_parts.append(Xn[pick][:, col_indices])
+                    W_parts.append(Wn[pick])
                     y_parts.append(np.zeros(n_aug, dtype=np.int32))
                     w_parts.append(np.full(n_aug, 1000.0 / float(n_aug), dtype=np.float64))
 

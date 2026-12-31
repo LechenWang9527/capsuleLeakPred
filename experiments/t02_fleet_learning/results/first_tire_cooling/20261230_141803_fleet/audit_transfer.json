@@ -1,0 +1,59 @@
+{
+  "status": "complete",
+  "fixed_r03_config_matches_prior": true,
+  "new_c1_fold_input": "c1_lomo_recheck_20261230",
+  "n_unique_eval_cycles": 35780,
+  "history_and_decisions_byte_identical_to_previous_r04": 24,
+  "paired_csv_content_identical": true,
+  "results": {
+    "A": {
+      "first_hits": 30,
+      "event_hits": 33,
+      "leak_tire_hits": 41,
+      "false_alarms": 15,
+      "ref_scorable": 35529,
+      "fa_per_1000": 0.4221903233977877,
+      "ref_coverage_pct": 99.48199585596684,
+      "within_limit": 12,
+      "exceed_limit": {}
+    },
+    "B": {
+      "first_hits": 30,
+      "event_hits": 33,
+      "leak_tire_hits": 41,
+      "false_alarms": 25,
+      "ref_scorable": 35529,
+      "fa_per_1000": 0.7036505389963129,
+      "ref_coverage_pct": 99.48199585596684,
+      "within_limit": 12,
+      "exceed_limit": {}
+    },
+    "F": {
+      "first_hits": 30,
+      "event_hits": 34,
+      "leak_tire_hits": 42,
+      "false_alarms": 87,
+      "ref_scorable": 35539,
+      "fa_per_1000": 2.4480148569177524,
+      "ref_coverage_pct": 99.50999607996864,
+      "within_limit": 10,
+      "exceed_limit": {
+        "CU914": 8.18833162743091,
+        "CU512": 5.865102639296188
+      }
+    }
+  },
+  "common_ref": 35529,
+  "common_ref_baseline_false_alarms": 15,
+  "common_ref_new_false_alarms": 87,
+  "new_first_hits": 0,
+  "lost_first_hits": 0,
+  "first_hits_same_time": 28,
+  "first_hits_earlier_s": [
+    586,
+    591
+  ],
+  "first_hits_later_count": 0,
+  "new_ref_false_alarms": 72,
+  "early_ref_false_alarms_added_over_B": 62
+}

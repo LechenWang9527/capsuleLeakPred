@@ -1,0 +1,30 @@
+{
+  "stage": "T02-B06-R03",
+  "winner_mode": "U2c",
+  "alpha_c1": 0.005,
+  "alpha_e1": 0.004,
+  "fit_end_day": 5,
+  "cal_end_day": 8,
+  "labels_read_before_lock": 0,
+  "frozen_c1_sha256": "6cc73b7a105ee29a8650f78973904e95d816883d4f9fc2d018af0bef8a012f29",
+  "admitted_machines": [
+    "CUF06",
+    "CUG04",
+    "CUD20",
+    "CUG15",
+    "CUB06",
+    "CUH12"
+  ],
+  "excluded_by_gate": {
+    "CUE24": "EXCLUDED_INCOMPLETE_WARMUP",
+    "CUE26": "EXCLUDED_NO_TEMP_SENSOR"
+  },
+  "files_sha256": {
+    "CUF06_decisions.csv": "f40aa75eeb5fcaef99a5c119122737169cbe3c414991f403092e1677ac15b73b",
+    "CUG04_decisions.csv": "79b576d70b4acfea175f7f4417ab841aa37b18148d71b51d5c4ee5805153ad24",
+    "CUD20_decisions.csv": "1aa32cc4c57264d4836f23fc7a2dda50ed943553e18f67d0caf807a636de22ea",
+    "CUG15_decisions.csv": "4e3d98fc097a1861cbb7bf7bd4136861ca651ce99626aac152f0767abf872346",
+    "CUB06_decisions.csv": "2a8246c2a4ad1da8a5d161ebcceb42d6925381bc50a0bee8316276d8c7f9bf18",
+    "CUH12_decisions.csv": "39fe8c5bac9cd6b26a200760d50169b46939f7892ae73d1ea5d3c4251560c31e"
+  }
+}

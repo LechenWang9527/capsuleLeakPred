@@ -1,0 +1,85 @@
+{
+  "stage": "T02-B04-R01",
+  "seed": 20261230,
+  "lake_dir": "data/interim/t02_dataset",
+  "c1_folds_dir": "experiments/t02_fleet_learning/results/first_tire_cooling/c1_lomo_recheck_20261230",
+  "baseline_csv": "experiments/t02_fleet_learning/results/b02_r3_repair/20261229_194336/t02_b02_r3_feature_study_summary.csv",
+  "baseline_arm": "C1_NestedTop15_from71",
+  "raw_legacy": "data/raw/batch_20261215",
+  "cu308_cache": "data/interim/cu308_channels_cache",
+  "cu308_core": "experiments/b02_cu914_cu920_h0_v1/snapshot/configs/joint_core.yaml",
+  "pt100_dir": "data/interim/t02_dataset/case_replay_20261230",
+  "pt100_baseline_dir": "experiments/t02_fleet_learning/results/first_tire_cooling/20261230_105131_pt100_baseline",
+  "pt100_review_csv": "experiments/t02_fleet_learning/results/first_tire_cooling/20261230_111408_screening/alarm_comparison_zh.csv",
+  "temperature": "TemperatureLeakyBladder_Actual",
+  "pressure": "PressureInBladder_Actual",
+  "switch_n": 50,
+  "alpha_base": 0.005,
+  "alpha_target": 0.010,
+  "min_cal": 100,
+  "min_fit": 20,
+  "iqr_factor": 1.349,
+  "mad_factor": 0.6745,
+  "c1_relax_gate": {
+    "min_rise_c": 1.5,
+    "min_excess_c": 1.0
+  },
+  "engine1_early_cooling": {
+    "window": 30,
+    "crossing_bar": 16.0,
+    "last_crossing_s": 109,
+    "min_valid": 27,
+    "history": 300,
+    "min_history": 20,
+    "floor_c": 0.5,
+    "min_recipe_drop_c": 2.0,
+    "max_cold_start_z": 3.0,
+    "min_later_hot_z": 1.0
+  },
+  "engine3_phase_exhaust": {
+    "max_tau_s": 45,
+    "pre_win_lo": 60,
+    "pre_win_hi": 5,
+    "phase_half_width_s": 2,
+    "history_per_bin": 200,
+    "min_pool_samples": 25,
+    "scale_floor_c": 1.0,
+    "min_rise_c": 2.0,
+    "min_excess_c": 1.5,
+    "fresh_eps": 1e-6,
+    "dense_step_s": 2
+  },
+  "engine2_mid_balance": {
+    "win_lo_s": 300,
+    "win_hi_s": 30,
+    "min_valid": 200,
+    "min_pressure_bar": 8.0,
+    "history": 200,
+    "min_history": 20,
+    "floor_ratio": 0.05
+  },
+  "np_splits": {
+    "M2_HotCool_Plus_C1": {"c1": 0.55, "early": 0.45},
+    "M3_PhaseWide_Plus_C1": {"c1": 0.55, "phase": 0.45},
+    "M4_MidBalance_Plus_C1": {"c1": 0.65, "mid": 0.35},
+    "M5_TriEngine_NP10pm": {"c1": 0.45, "early": 0.25, "phase": 0.30}
+  },
+  "consec_2of2": {
+    "single_alpha": 0.030,
+    "pair_alpha": 0.002
+  },
+  "machines": {
+    "CU109": ["2026-11-01", "data/interim/batch_candidates_v1"],
+    "CU119": ["2026-11-01", "data/interim/batch_candidates_v1"],
+    "CU308": ["2026-11-01", "fresh"],
+    "CU914": ["2026-11-15", "data/interim/b03_cache"],
+    "CU920": ["2026-11-25", "data/interim/b03_cache"],
+    "CU214": ["2026-11-15", "data/interim/b03_cache"],
+    "CU421": ["2026-11-15", "data/interim/b03_cache"],
+    "CU511": ["2026-11-15", "data/interim/b03_cache"],
+    "CU512": ["2026-11-15", "data/interim/b04_intake_20261228"],
+    "CU809": ["2026-11-15", "data/interim/b04_intake_20261228"],
+    "CU215": ["2026-08-13", "experiments/b04_independent_blind_test/batch02/inputs"],
+    "CU107": ["2026-10-20", "experiments/b04_independent_blind_test/batch02/inputs"]
+  }
+}

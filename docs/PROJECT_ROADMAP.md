@@ -1,23 +1,41 @@
 # 胶囊泄漏监测项目总规划
 
-版本 1.39，更新于 2026-12-29。换窗先读[项目当前状态](../PROJECT_STATE.md)。本文维护全局六阶段总流程与长期规划。当前活跃大任务包括一期 12 机严格 LOMO-CV 全面通关的 [T02 总计划](plans/T02-fleet-cross-machine-leak-pred/PLAN.md) / [T02 方法论（v1.0）](plans/T02-fleet-cross-machine-leak-pred/METHODOLOGY.md) / [T02 总报告](plans/T02-fleet-cross-machine-leak-pred/REPORT.md) 与既有单机无监督对照 [T01 总计划](plans/T01-non-pinhole-leak/PLAN.md) / [T01 方法论（v2.0）](plans/T01-non-pinhole-leak/METHODOLOGY.md) / [T01 总报告](plans/T01-non-pinhole-leak/REPORT.md)；已结项历史文档（含原阶段四/五方法底座 [phase4_methodology.md](archive/stage4_h0_history/phase4_methodology.md)）统一归档于[归档索引](archive/INDEX.md)。
+版本 1.45，2026-12-30。[项目台账](../PROJECT_STATE.md) · [单机对照](plans/T01-non-pinhole-leak/REPORT.md) · [跨机预测](plans/T02-fleet-cross-machine-leak-pred/PLAN.md) · [历史归档](archive/INDEX.md)
 
 ## 先看这里
 
-**2026-12-24 任务范围调整。** 本组只负责非沙眼胶囊泄漏，沙眼专项由其他同事接手。当前先收集数据，现场生产验证暂缓。见[取数清单与完整流程](#非沙眼泄漏工作安排)。原沙眼结果保留作历史记录，旧文中的专项补数和优化任务已移交。
+**当前在第四阶段，筛选模型与特征。** Codex 已核对非沙眼四台新机 9 胎曲线，CU321 候选首胎命中，另三台 PT100 单列。沙眼专项由另一端独立推进，见[交接分工](../PROJECT_STATE.md#交接记录)。扩充机台待批准，最终封存盲测与生产验收均未完成。
 
-**当前唯一研究主线为 H0，有历史数据的逐机自动建模方案。** 2026-12-21 确认沿用 12 月 19 日冻结版本。新数据先按 H0 原规则回放，改进方案单独命名、单独保存结果。详见[主线冻结范围](#h0-baseline)和[方法与验证报告](../reports/胶囊泄漏预警方法与验证报告.md)。尚未通过现场生产验收。
+[各轮进展](plans/T02-fleet-cross-machine-leak-pred/REPORT.md#rounds) · [首胎与误报对照](plans/T02-fleet-cross-machine-leak-pred/REPORT.md#comparison) · [当前交接点](#非沙眼泄漏工作安排)
 
-**当前仍处于第四阶段。** [第三轮结果](archive/stage4_h0_history/2026-12-17-transfer-weak-leak-v3-results.md)是第四轮前置历史记录（全仓测试 236/236 通过，F3 未过，V3 独审无正式签字）。[第四轮接线修正后复验](archive/stage4_h0_history/2026-12-18-reference-weak-leak-v4-results.md)完成三机开发回放、冻结检查及一次独立复核。全仓 270 项通过，四条线均无可替换候选，独立复核未签字。CU410 继续封存，CU412 与 CUG02 隔离。第三轮的[方案研究](archive/stage4_h0_history/2026-12-17-transfer-weak-leak-methods.md)与[实验计划](archive/stage4_h0_history/2026-12-17-transfer-weak-leak-v3.md)保留历史口径，[第四轮实验计划](archive/stage4_h0_history/2026-12-17-reference-weak-leak-v4.md)仍是研究范围与预注册门槛入口；[第二轮结果](archive/stage4_h0_history/2026-12-17-joint-selection-v2-results.md)仍按当轮四机口径保留。
+<a id="stages"></a>
+
+### 六个研发阶段
 
 | 阶段 | 核心工作 | 当前进度 | 完成标志 |
 |---|---|---|---|
-| 第一阶段 | 数据清洗与标准化 | 六台机已有数据，部分通道缺失或质量异常 | 周期、标签、通道质量及缺失数量可逐一核对 |
+| 第一阶段 | 数据清洗与标准化 | 本地 12 台机已整理 43,118 个周期，新增机台另做核对 | 周期、标签、通道质量及缺失数量可逐一核对 |
 | 第二阶段 | 硫化阶段划分 | [九阶段候选已回放八机](../experiments/adaptive_nine_phase_v1/results.md)，卸胎与真空边界仍待验证 | 各机台在线可识别的边界、确认延迟及失败情况有验证记录 |
-| 第三阶段 | 构建候选特征库，保留原始曲线 | 已有宽表、曲线缓存和分阶段特征，跨机台覆盖不完整 | 各路线能从相同周期取到可追溯、当时可用的输入 |
-| **第四阶段** | **模型与特征联合筛选优化** | 当前阶段。已完成 `T01` 下 B02/B03-R2/B04/B05 首轮验证；2026-12-29 新立大任务 `T02`（全厂跨机台池化）并**一次性通过一期 12 机严格 LOMO-CV 门禁**（[B01-B02 报告](plans/T02-fleet-cross-machine-leak-pred/active/B01-B02-12m-lomo-foundation/REPORT.md)：`F1_T02_XGBOD_Fleet_LOMO` 达 12/12 `<= 5‰`、首胎 `30/36`、事件 `34/36`、逐胎 `42/59`、老三机 `1/1/0`，6 机 OOT 证实全厂池化完胜纯单机长历史，Route B `MiniROCKET` 证伪淘汰）；H0 保持冻结、`CU410` 继续封存，待批启动 `T02 / B03` 全厂 `25–40` 机扩池与 `6–8` 台终极盲测机封存 | 分清现场与 H0 的问题，改进后逐台核对首胎、时点、误报和覆盖率 |
+| 第三阶段 | 构建候选特征库，保留原始曲线 | 12 台机的 59 列基础特征已建成，新增排气特征在第四阶段比较 | 各路线能从相同周期取到可追溯、当时可用的输入 |
+| **第四阶段** | **模型与特征联合筛选优化** | **当前**。[跨机预测 · 第 5 轮四台新机案例测试](plans/T02-fleet-cross-machine-leak-pred/active/B01-B02-12m-lomo-foundation/REPORT.md#case-replay)。扩充机台待批准 | 逐台核对首胎、误报、时点和覆盖率 |
 | 第五阶段 | 新工况识别、冷启动与自适应更新 | 已按[方法论 v1.3](archive/stage4_h0_history/phase4_methodology.md)同步双路分离、冷启动与反馈更新口径，尚无完整更新验证 | 切换、观察、独立反馈确认启用和回退流程按四项主指标通过回放验证 |
-| 第六阶段 | 跨机台验证与生产验证 | 未完成 | 冻结方案通过留机、新时间段及现场静默验证，形成上线决策 |
+| 第六阶段 | 跨机台验证与生产验证 | 新机盲测和现场验证未启动。已做的 12 机留一回放属于开发验证 | 冻结方案通过留机、新时间段及现场静默验证，形成上线决策 |
+
+<a id="naming"></a>
+
+### 本项目的名称与编号
+
+计划、报告、台账和进度汇报都先写中文名。需要追溯时在名称后附完整编号，同一表格只在表头交代一次共同的研究任务和轮次。
+
+| 要区分的内容 | 当前例子 | 旧记录怎么读 |
+|---|---|---|
+| 项目阶段 | 第四阶段 · 模型与特征联合筛选 | 只按上表六阶段计数。工艺九阶段描述一胎内部的生产过程 |
+| 研究任务 | 跨机预测（T02） | 单机预测（T01）是对照，T02 沿用已有数据做跨机研究。两项工作都在第四阶段 |
+| 子任务 | 12 机验证（T02-B02） | 各研究任务独立编号。T01-B02 是双机基准复现，跨任务时写全所属任务 |
+| 轮次 | 第 3 轮 · 特征复验（T02-B02-R03） | 历史 `T02 / B02-R3` 指同一轮。初次运行和纠错复验分别标明，运行目录保留原时间戳 |
+| 方案 | 15 特征精简版（C1）、64 特征温度形态版（B2） | 两者同属第 3 轮。B2 是方案，B02 是子任务。原代码名在[方案表](plans/T02-fleet-cross-machine-leak-pred/active/B01-B02-12m-lomo-foundation/REPORT.md#r3-repair)中查找 |
+
+跨机预测旧文的“一期、二期、三期”依次指本地验证、扩池验证、新机盲测。新记录直接写工作名称。方案按“特征数 + 关键做法”命名，基准写明单机或跨机，方案对照先列首胎检出、误报次数与可评分分母，再列其他指标。保留已使用的编号、目录、结果键及原始报告记录，历史代号只作检索。
 
 ## 一、研究目标和共同评价标准
 
@@ -113,6 +131,14 @@
 
 ### 非沙眼泄漏工作安排
 
+**当前工作（2026-12-30）** 第四阶段 · 跨机预测 · [第 5 轮四台新机案例测试](plans/T02-fleet-cross-machine-leak-pred/active/B01-B02-12m-lomo-foundation/REPORT.md#case-replay)（T02-B02-R05）。原 12 机留机验证首胎 30/36，误报 15/35,529。第 4 轮补检未提高检出，保留第 3 轮方案。测试模型仅用原 12 台训练。四机 9 条候选条码均唯一匹配。CU321 候选首胎比现场 FAW 早报 1 秒，[三台 PT100 独立回放](plans/T02-fleet-cross-machine-leak-pred/active/B01-B02-12m-lomo-foundation/REPORT.md#pt100-replay)与原厂均命中 1/3 候选首胎，模型没有提前发现。按已知案例选取，不能代表全厂。
+
+**下一步** 核对 CUG07 报警与处置记录、三台 PT100 的 5 次未确认报警、CU321 两次报警的病因和评价期正常分母。[扩充机台与封存](plans/T02-fleet-cross-machine-leak-pred/PLAN.md)待批准。冻结单机基准 H0 仍按[原规则](#h0-baseline)保留。CU410 封存，CU412 隔离。沙眼单独评价，现场生产验证暂缓。
+
+### 以往工作记录（按时间倒序）
+
+以下内容记录当时的结论和计划。跨机预测的早期结果使用修复前训练逻辑，当前比较以[本轮对照表](plans/T02-fleet-cross-machine-leak-pred/REPORT.md#comparison)为准。
+
 **2026-12-29 `T02 / B01–B02` 一期 12 机严格 LOMO-CV 全面通关（待启二期 `B03` 全厂扩池）。** 详见 [T02 B01-B02 结项报告](plans/T02-fleet-cross-machine-leak-pred/active/B01-B02-12m-lomo-foundation/REPORT.md)。建成隔离 `.venv` 与本地 12 机严格因果双尺度残差数据湖（`43,118` 周期、`341,357` 切片、`36` 起 `59` 胎，9/9 单测全过），测明 59 胎物理上限（`44` 热学可观测、`3` 边缘弱、`12` 全通道物理盲区）；经初赛对比（淘汰 10s 平台失效的 `MiniROCKET`）与通用防误报重构后，冻结单模型 `F1_T02_XGBOD_Fleet_LOMO` 在 12 折严格留一机盲测（零目标机台漏气入训、零单机调参）下达成 **12/12 全员 `<= 5‰`**（总误报 29，老三机 `1/1/0` 反超 H0，`CU215 4.59‰` 连报 1，`CU107 0.46‰ 4/4` 事件，换方前 50 胎 `0` 误报）、**首胎 `30/36`、事件 `34/36`、逐胎 `42/59`**；6 机同窗 OOT 对照证实纯单机长历史严重过拟合或漏检（首胎 `11/17`），而“全厂池化+本机历史”达 `6/6 <= 4.37‰`、`16/17` 事件。保持冻结 `H0`、`src/`、`configs/` 与 `CU410` 封存不变，待批启动 `T02 / B03` 全厂 `25–40` 机扩池与 `6–8` 台终极盲测机封存。
 
 **2026-12-29 正式立项新大任务 `T02`（全厂跨机台池化非沙眼胶囊泄漏预警体系）。** 详见 [T02 总计划](plans/T02-fleet-cross-machine-leak-pred/PLAN.md) 与 [T02 方法论（v1.0）](plans/T02-fleet-cross-machine-leak-pred/METHODOLOGY.md)。
@@ -162,6 +188,8 @@
 **第五步，现场生产验证暂缓。** 目前只收集和离线核对数据，现场条件具备后再安排静默验证。离线结果不能替代生产验收。
 
 ### 历史交接记录
+
+**2026-12-17 至 18 日的早期模型筛选。** [第三轮结果](archive/stage4_h0_history/2026-12-17-transfer-weak-leak-v3-results.md)是第四轮前置历史记录（全仓测试 236/236 通过，F3 未过，V3 独审无正式签字）。[第四轮接线修正后复验](archive/stage4_h0_history/2026-12-18-reference-weak-leak-v4-results.md)完成三机开发回放、冻结检查及一次独立复核。全仓 270 项通过，四条线均无可替换候选，独立复核未签字。CU410 继续封存，CU412 与 CUG02 隔离。第三轮的[方案研究](archive/stage4_h0_history/2026-12-17-transfer-weak-leak-methods.md)与[实验计划](archive/stage4_h0_history/2026-12-17-transfer-weak-leak-v3.md)保留历史口径，[第四轮实验计划](archive/stage4_h0_history/2026-12-17-reference-weak-leak-v4.md)记录了当时的研究范围与预注册门槛；[第二轮结果](archive/stage4_h0_history/2026-12-17-joint-selection-v2-results.md)仍按当轮四机口径保留。
 
 **2026-12-23 新增现场问题，待数据到齐后核实。** 保留六阶段路线与冻结 H0。先核对四台新机的报警记录、泄漏证据、配方切换和可用测点，保留改动前的回放结果。问题机改善与正常机保持原有能力要同时验证。详见[本轮四个问题](#现场新增的四个问题)和[报告第 9 节](../reports/胶囊泄漏预警方法与验证报告.md#现场验证)。
 
@@ -297,5 +325,9 @@
 | 2026-12-29 | 1.37 版记录 [B05 首轮低频刷新自适应升级](plans/T01-non-pinhole-leak/active/B05-cadence-aware-adaptive-window/REPORT.md) | 现场确认老机台 10s 刷新；Gate 1 八机刷新最佳（`<= 0.70‰`），Gate 2 `CU107` 跃升至 `7/8` 胎 `4/4` 事件但 `CU215` 反弹至 `9.45‰`，诚实止步并查明早回温悬崖根因，保持冻结 H0 |
 | 2026-12-29 | 1.38 版正式立项新大任务 [T02 全厂跨机台池化非沙眼泄漏预警体系](plans/T02-fleet-cross-machine-leak-pred/PLAN.md) | 突破单机 5 天无监督反复打补丁瓶颈，完成全网深度调研与全厂 401 机/1,140 起台账摸底，确立“去背景残差 + 多机有监督池化 + 本机共形/NP 标定”四层架构与 LOMO-CV 路线，待批启动 `T02/B01` |
 | 2026-12-29 | 1.39 版完成 [T02 / B01–B02 第一阶段 12 机严格 LOMO-CV 与单机长历史对照](plans/T02-fleet-cross-machine-leak-pred/active/B01-B02-12m-lomo-foundation/REPORT.md) | 一期门禁全面通过：建成 `.venv` 与 12 机因果残差数据湖（9/9 单测全过），测明 59 胎物理盲区上限（12 胎）；`F1_T02_XGBOD_Fleet_LOMO` 在严格留一机盲测下达 12/12 `<= 5‰`（总误报 29、老三机 `1/1/0`）、首胎 `30/36`、事件 `34/36`、逐胎 `42/59`；6 机 OOT 证伪纯单机独训并证实全厂池化完胜；淘汰 `MiniROCKET`；待批启动 `T02/B03` 全厂扩池取数 |
+| 2026-12-29 | 1.40 版记录 [T02 / B02-R3 纠错复验](plans/T02-fleet-cross-machine-leak-pred/active/B01-B02-12m-lomo-foundation/REPORT.md#r3-repair) | 修正新增排气压力参考池和训练负例，撤回旧特征排名与淘汰结论。第四阶段与 B03 启动条件不变。 |
+| 2026-12-29 | 1.41 版统一[项目命名](#naming)和[方案对照](plans/T02-fleet-cross-machine-leak-pred/REPORT.md#comparison) | 区分六个研发阶段、研究任务、子任务、轮次和方案。按首胎检出与误报展示开发结果，保留历史编号、冻结基准及原验收条件。 |
+| 2026-12-29 | 1.42 版记录[第 4 轮首胎补检](plans/T02-fleet-cross-machine-leak-pred/active/B01-B02-12m-lomo-foundation/REPORT.md#first-tire) | 6 起漏检未补回。两种补检均有机台误报超限，保留第 3 轮开发候选。 |
+| 2026-12-30 | 1.43 版登记[四台新机测试准备](plans/T02-fleet-cross-machine-leak-pred/active/B01-B02-12m-lomo-foundation/REPORT.md#case-replay) | 分开记录非沙眼测试与沙眼专项。CU215 复现通过，四机曲线待收。 |
 
 相关材料可从[多机台数据计划](archive/stage1_3_foundation/2026-12-15-multi-machine-wide-tables-v1.md)、[在线排气实验](archive/stage1_3_foundation/2026-12-15-online-p4a-report.md)、[冷启动初筛](archive/stage4_h0_history/phase_coldstart_screen_v1.md)和[分阶段筛查计划](archive/stage4_h0_history/2026-12-16-stage-feature-selection-v1.md)查阅。

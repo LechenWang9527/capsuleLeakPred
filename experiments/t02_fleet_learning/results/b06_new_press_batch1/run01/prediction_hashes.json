@@ -1,0 +1,14 @@
+{
+  "stage": "T02-B06-Batch1",
+  "labels_read_before_lock": 0,
+  "frozen_c1_model_sha256": "6cc73b7a105ee29a8650f78973904e95d816883d4f9fc2d018af0bef8a012f29",
+  "fit_end_day": 5,
+  "cal_end_day": 8,
+  "files_sha256": {
+    "CUB22_decisions.csv": "7300f1c18059a1e17367dfbcce63617a330399e925e296abc9f49b3ce1690efe",
+    "CUA06_decisions.csv": "ebfe1f1f2f969a2526236f721ad080ee316a7d706ca8839393db877ecde1c8f6",
+    "CUC11_decisions.csv": "a83f9b24b732f2b06f308dd5586f7a557a4755ce256ee14e54b37c6e4578a3ab",
+    "CUA13_decisions.csv": "5dfbbea18245bcbafe728254e618dd54664334ebac9afc803dc9478716772f3d",
+    "CUK19_decisions.csv": "e6f6931f6dcb01c4d016fb38b722946fae8ed08f261da175741860c4217b84c6"
+  }
+}

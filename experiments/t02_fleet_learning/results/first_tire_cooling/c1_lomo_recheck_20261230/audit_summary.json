@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "all_12_fold_memberships_verified": true,
+  "all_eval_keys_verified": true,
+  "all_prior_score_and_decision_files_byte_identical": true,
+  "totals": {
+    "total_cycles": 43118,
+    "eval_cycles": 35780,
+    "events": 36,
+    "first_hits": 30,
+    "event_hits": 33,
+    "leak_tires": 59,
+    "tire_hits": 41,
+    "ref_total": 35714,
+    "ref_scorable": 35529,
+    "ref_fa": 15,
+    "other_eval": 7,
+    "scorable_eval": 35595
+  },
+  "false_alarms_per_1000": 0.4221903233977877,
+  "ref_coverage_pct": 99.48199585596684,
+  "machines_within_5_per_1000": 12,
+  "max_machine_fa_per_1000": 2.968960863697706,
+  "first_hit_alarm_after_exhaust_s": {
+    "n": 30,
+    "min": 10.0,
+    "median": 10.0,
+    "max": 30.0
+  },
+  "first_hit_lead_to_next_cycle_s": {
+    "n": 30,
+    "min": 60.0,
+    "median": 3362.0,
+    "max": 5289.0
+  }
+}

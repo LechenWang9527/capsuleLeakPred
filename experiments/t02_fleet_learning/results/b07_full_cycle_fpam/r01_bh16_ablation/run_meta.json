@@ -1,0 +1,162 @@
+{
+  "CUG07": {
+    "batch": "R01_PT100",
+    "eval_n": 2471,
+    "b0_al": 13,
+    "b1_al": 12,
+    "p2_al": 8,
+    "p4_90_al": 554,
+    "p4_120_al": 526,
+    "elapsed_s": 58.1
+  },
+  "CUF02": {
+    "batch": "R01_PT100",
+    "eval_n": 2348,
+    "b0_al": 10,
+    "b1_al": 8,
+    "p2_al": 1,
+    "p4_90_al": 10,
+    "p4_120_al": 8,
+    "elapsed_s": 47.5
+  },
+  "CUC02": {
+    "batch": "R01_PT100",
+    "eval_n": 2488,
+    "b0_al": 3,
+    "b1_al": 3,
+    "p2_al": 1,
+    "p4_90_al": 3,
+    "p4_120_al": 3,
+    "elapsed_s": 56.2
+  },
+  "CUB22": {
+    "batch": "R01_Batch1",
+    "eval_n": 1431,
+    "b0_al": 10,
+    "b1_al": 10,
+    "p2_al": 1,
+    "p4_90_al": 1,
+    "p4_120_al": 0,
+    "elapsed_s": 28.5
+  },
+  "CUC11": {
+    "batch": "R01_Batch1",
+    "eval_n": 2440,
+    "b0_al": 4,
+    "b1_al": 4,
+    "p2_al": 1,
+    "p4_90_al": 1,
+    "p4_120_al": 2,
+    "elapsed_s": 48.2
+  },
+  "CUB03": {
+    "batch": "R02_Unseen5",
+    "eval_n": 2248,
+    "b0_al": 4,
+    "b1_al": 3,
+    "p2_al": 1,
+    "p4_90_al": 0,
+    "p4_120_al": 0,
+    "elapsed_s": 47.2
+  },
+  "CUD04": {
+    "batch": "R02_Unseen5",
+    "eval_n": 4952,
+    "b0_al": 29,
+    "b1_al": 23,
+    "p2_al": 3,
+    "p4_90_al": 0,
+    "p4_120_al": 3,
+    "elapsed_s": 66.9
+  },
+  "CUH15": {
+    "batch": "R02_Unseen5",
+    "eval_n": 1983,
+    "b0_al": 0,
+    "b1_al": 0,
+    "p2_al": 2,
+    "p4_90_al": 0,
+    "p4_120_al": 0,
+    "elapsed_s": 33.1
+  },
+  "CUF18": {
+    "batch": "R02_Unseen5",
+    "eval_n": 1972,
+    "b0_al": 3,
+    "b1_al": 3,
+    "p2_al": 2,
+    "p4_90_al": 0,
+    "p4_120_al": 0,
+    "elapsed_s": 37.8
+  },
+  "CUG09": {
+    "batch": "R02_Unseen5",
+    "eval_n": 2740,
+    "b0_al": 3,
+    "b1_al": 3,
+    "p2_al": 10,
+    "p4_90_al": 1570,
+    "p4_120_al": 1570,
+    "elapsed_s": 49.2
+  },
+  "CUF06": {
+    "batch": "R03_Batch2",
+    "eval_n": 1432,
+    "b0_al": 3,
+    "b1_al": 2,
+    "p2_al": 1,
+    "p4_90_al": 1,
+    "p4_120_al": 26,
+    "elapsed_s": 25.8
+  },
+  "CUG04": {
+    "batch": "R03_Batch2",
+    "eval_n": 3218,
+    "b0_al": 16,
+    "b1_al": 9,
+    "p2_al": 5,
+    "p4_90_al": 3,
+    "p4_120_al": 6,
+    "elapsed_s": 53.7
+  },
+  "CUD20": {
+    "batch": "R03_Batch2",
+    "eval_n": 799,
+    "b0_al": 1,
+    "b1_al": 1,
+    "p2_al": 1,
+    "p4_90_al": 0,
+    "p4_120_al": 13,
+    "elapsed_s": 23.7
+  },
+  "CUG15": {
+    "batch": "R03_Batch2",
+    "eval_n": 837,
+    "b0_al": 2,
+    "b1_al": 2,
+    "p2_al": 1,
+    "p4_90_al": 0,
+    "p4_120_al": 0,
+    "elapsed_s": 22.8
+  },
+  "CUB06": {
+    "batch": "R03_Batch2",
+    "eval_n": 695,
+    "b0_al": 5,
+    "b1_al": 5,
+    "p2_al": 1,
+    "p4_90_al": 0,
+    "p4_120_al": 0,
+    "elapsed_s": 23.0
+  },
+  "CUH12": {
+    "batch": "R03_Batch2",
+    "eval_n": 711,
+    "b0_al": 7,
+    "b1_al": 1,
+    "p2_al": 3,
+    "p4_90_al": 0,
+    "p4_120_al": 0,
+    "elapsed_s": 13.9
+  }
+}

@@ -47,6 +47,7 @@ data/processed/*
 *.xlsx
 *.xls
 *.csv
+*.csv.gz
 *.tsv
 *.parquet
 *.feather

@@ -1,0 +1,46 @@
+{
+  "directory": "data/interim/t02_dataset/case_replay_20261230",
+  "archive": "intake/01_Curves4.zip",
+  "sha256": "06d4d787598c46a997809a6392566da3c661d581efe89de2bf8af239deb0283d",
+  "epoch_local": "2026-11-28T00:00:00",
+  "last_local": "2026-12-30T09:05:53",
+  "model_dir": "results/case_replay/20261230_094743",
+  "fit_end_day": 5,
+  "cal_end_day": 8,
+  "git_base": "8e87f9466547801e3675d1c1b9060e99d7f9ed32",
+  "model_sha256": "6cc73b7a105ee29a8650f78973904e95d816883d4f9fc2d018af0bef8a012f29",
+  "results": {
+    "CUG07": {
+      "missing": [
+        "leak_temp",
+        "valve"
+      ],
+      "pt100_separate": true
+    },
+    "CUF02": {
+      "missing": [
+        "leak_temp",
+        "valve"
+      ],
+      "pt100_separate": true
+    },
+    "CU321": {
+      "cycles": 3107,
+      "fit": 522,
+      "cal": 222,
+      "cal_h0_valid": 221,
+      "cal_end": 9,
+      "evaluation": 2361,
+      "scorable": 2360,
+      "alarms": 2,
+      "cadence_s": 10.0
+    },
+    "CUC02": {
+      "missing": [
+        "leak_temp",
+        "valve"
+      ],
+      "pt100_separate": true
+    }
+  }
+}

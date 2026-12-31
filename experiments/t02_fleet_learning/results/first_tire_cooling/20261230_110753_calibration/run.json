@@ -1,0 +1,229 @@
+{
+  "stage": "T02-B03-R02",
+  "parent": "20261230_105511",
+  "config": {
+    "stage": "T02-B03-R01",
+    "reference": "results/case_replay/20261230_102257_pt100",
+    "output": "results/first_tire_cooling",
+    "machines": [
+      "CUG07",
+      "CUF02",
+      "CUC02"
+    ],
+    "window": 30,
+    "min_valid": 27,
+    "clock": 60,
+    "crossing_bar": 16.0,
+    "last_crossing_s": 109,
+    "history": 300,
+    "min_history": 20,
+    "floor_c": 0.5,
+    "min_fit": 20,
+    "iqr_factor": 1.349,
+    "min_cal": 199,
+    "alpha": 0.005
+  },
+  "git": "8e87f9466547801e3675d1c1b9060e99d7f9ed32",
+  "change": "physical gate on calibration checkpoints only",
+  "machines": {
+    "CUG07": {
+      "realized": {
+        "late_fit": [
+          -7.751169453443078,
+          0.5673476891276457
+        ],
+        "early_fit": [
+          -0.11667294064083615,
+          1.2486516690350988
+        ],
+        "n": 271,
+        "k": 271,
+        "threshold": 11.466531659392782,
+        "highest": [
+          {
+            "cycle_idx": 639,
+            "value": 11.466531659392782,
+            "late_raw_z": 11.466531659392782,
+            "early_z": 1.1616648083025585,
+            "physical_at_max": true,
+            "recipe": 146892.0,
+            "start_s": 507819
+          },
+          {
+            "cycle_idx": 691,
+            "value": 11.201463263817393,
+            "late_raw_z": 11.201463263817393,
+            "early_z": 0.09343914202348817,
+            "physical_at_max": true,
+            "recipe": 146892.0,
+            "start_s": 547384
+          }
+        ]
+      },
+      "comparison": {
+        "late_fit": [
+          -7.751169453443078,
+          0.5673476891276457
+        ],
+        "early_fit": [
+          -0.11667294064083615,
+          1.2486516690350988
+        ],
+        "n": 271,
+        "k": 271,
+        "threshold": 11.466531659392782,
+        "highest": [
+          {
+            "cycle_idx": 639,
+            "value": 11.466531659392782,
+            "late_raw_z": 11.466531659392782,
+            "early_z": 1.1616648083025585,
+            "physical_at_max": true
+          },
+          {
+            "cycle_idx": 691,
+            "value": 11.201463263817393,
+            "late_raw_z": 11.201463263817393,
+            "early_z": 0.09343914202348817,
+            "physical_at_max": true
+          }
+        ],
+        "empty": 0,
+        "physical_cycles": 5
+      }
+    },
+    "CUF02": {
+      "realized": {
+        "late_fit": [
+          -8.07469621228431,
+          0.43675867589562
+        ],
+        "early_fit": [
+          0.2803176597414333,
+          1.2095277055325853
+        ],
+        "n": 206,
+        "k": 206,
+        "threshold": 6.985394296327928,
+        "highest": [
+          {
+            "cycle_idx": 492,
+            "value": 6.985394296327928,
+            "late_raw_z": 6.985394296327928,
+            "early_z": -0.4408695232130809,
+            "physical_at_max": false,
+            "recipe": 165933.0,
+            "start_s": 572592
+          },
+          {
+            "cycle_idx": 505,
+            "value": 4.126468143642908,
+            "late_raw_z": 4.126468143642908,
+            "early_z": 1.7364621381630458,
+            "physical_at_max": false,
+            "recipe": 165933.0,
+            "start_s": 584275
+          }
+        ]
+      },
+      "comparison": {
+        "late_fit": [
+          -8.07469621228431,
+          0.43675867589562
+        ],
+        "early_fit": [
+          0.2803176597414333,
+          1.2095277055325853
+        ],
+        "n": 206,
+        "k": 206,
+        "threshold": 1.7960780895755053,
+        "highest": [
+          {
+            "cycle_idx": 492,
+            "value": 6.985394296327928,
+            "late_raw_z": 6.985394296327928,
+            "early_z": -0.4408695232130809,
+            "physical_at_max": false
+          },
+          {
+            "cycle_idx": 505,
+            "value": 4.126468143642908,
+            "late_raw_z": 4.126468143642908,
+            "early_z": 1.7364621381630458,
+            "physical_at_max": false
+          }
+        ],
+        "empty": 0,
+        "physical_cycles": 1
+      }
+    },
+    "CUC02": {
+      "realized": {
+        "late_fit": [
+          -7.809517380354174,
+          0.6049764578532875
+        ],
+        "early_fit": [
+          0.20001220703125,
+          0.8154219393380224
+        ],
+        "n": 257,
+        "k": 257,
+        "threshold": 4.068060301187353,
+        "highest": [
+          {
+            "cycle_idx": 687,
+            "value": 4.068060301187353,
+            "late_raw_z": 4.068060301187353,
+            "early_z": 1.471608294507377,
+            "physical_at_max": false,
+            "recipe": 162855.0,
+            "start_s": 580227
+          },
+          {
+            "cycle_idx": 684,
+            "value": 4.068060301187353,
+            "late_raw_z": 4.068060301187353,
+            "early_z": 2.084787773595113,
+            "physical_at_max": false,
+            "recipe": 162855.0,
+            "start_s": 577820
+          }
+        ]
+      },
+      "comparison": {
+        "late_fit": [
+          -7.809517380354174,
+          0.6049764578532875
+        ],
+        "early_fit": [
+          0.20001220703125,
+          0.8154219393380224
+        ],
+        "n": 257,
+        "k": 257,
+        "threshold": 2.084787773595113,
+        "highest": [
+          {
+            "cycle_idx": 687,
+            "value": 4.068060301187353,
+            "late_raw_z": 4.068060301187353,
+            "early_z": 1.471608294507377,
+            "physical_at_max": false
+          },
+          {
+            "cycle_idx": 684,
+            "value": 4.068060301187353,
+            "late_raw_z": 4.068060301187353,
+            "early_z": 2.084787773595113,
+            "physical_at_max": false
+          }
+        ],
+        "empty": 0,
+        "physical_cycles": 2
+      }
+    }
+  },
+  "status": "complete"
+}

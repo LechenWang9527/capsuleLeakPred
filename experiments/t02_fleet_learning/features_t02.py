@@ -89,6 +89,22 @@ BANNED_FEATURE_NAMES: frozenset[str] = frozenset(
 )
 
 
+def exhaust_baseline(temp: np.ndarray, t0: int) -> float:
+    """Return the pre-exhaust temperature used for both rolling pools."""
+    for seconds in (15, 60):
+        segment = temp[max(0, t0 - seconds) : max(0, t0 - 4)]
+        if np.any(np.isfinite(segment)):
+            return float(np.nanmedian(segment))
+    return np.nan
+
+
+def admit_early_rise(rise: np.ndarray, max_rise_c: float = 15.0) -> bool:
+    """Admit a completed cycle only for a measured rise below the limit at 0..29 s."""
+    early = rise[:30]
+    valid = early[np.isfinite(early)]
+    return bool(valid.size and np.max(valid) < max_rise_c)
+
+
 def extract_cycle_causal_raw(
     temp: np.ndarray,
     pressure: np.ndarray,
@@ -131,13 +147,9 @@ def extract_cycle_causal_raw(
         if avail_end <= t0:
             continue
 
-        # Baseline temperature strictly before exhaust: [t0-15, t0-4)
-        b_seg = temp[max(0, t0 - 15) : max(0, t0 - 4)]
-        if not np.any(np.isfinite(b_seg)):
-            b_seg = temp[max(0, t0 - 60) : max(0, t0 - 4)]
-        if not np.any(np.isfinite(b_seg)):
+        tb = exhaust_baseline(temp, t0)
+        if not np.isfinite(tb):
             continue
-        tb = float(np.nanmedian(b_seg))
         scalars["pre_t_med"][cid] = tb
         scalars["t0_rel"][cid] = float(t0 - s0)
 
@@ -352,9 +364,12 @@ def _short_median(pool: _DualPool, k: int = 5) -> tuple[np.ndarray, np.ndarray]:
         return np.full(TRACE_LEN, np.nan), np.full(len(SCALAR_KEYS), np.nan)
     tail_r = np.asarray(list(pool.rise_buf)[-k:], dtype=np.float64)
     tail_s = np.asarray(list(pool.scalar_buf)[-k:], dtype=np.float64)
-    with np.errstate(all="ignore"):
-        rm = np.nanmedian(tail_r, axis=0)
-        sm = np.nanmedian(tail_s, axis=0)
+    rm = np.full(tail_r.shape[1], np.nan)
+    sm = np.full(tail_s.shape[1], np.nan)
+    for tail, med in ((tail_r, rm), (tail_s, sm)):
+        valid = np.isfinite(tail).any(axis=0)
+        if valid.any():
+            med[valid] = np.nanmedian(tail[:, valid], axis=0)
     return rm, sm
 
 
@@ -823,9 +838,7 @@ def build_machine_causal_feature_table(
         prev_cycle_exc.append(cyc_best_exc)
         prev_cycle_fpca.append(cyc_fpca_z)
 
-        r30 = r_vec[:30]
-        r30_fin = r30[np.isfinite(r30)]
-        admit = eff_k >= 15 and r30_fin.size > 0 and float(np.max(r30_fin)) < float(max_admit_rise_c)
+        admit = eff_k >= 15 and admit_early_rise(r_vec, max_admit_rise_c)
         if admit:
             m_pool.add(r_vec, sc_vec, fp_cycle_max, eff_k)
             step_m = 10 if m_pool.total_admitted <= 100 else 25

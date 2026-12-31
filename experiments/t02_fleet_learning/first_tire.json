@@ -1,0 +1,22 @@
+{
+  "stage": "T02-B02-R04",
+  "baseline": "results/b02_r3_repair/20261229_194336/t02_b02_r3_feature_study_summary.csv",
+  "arm": "C1_NestedTop15_from71",
+  "pressure_anchor": 15.0,
+  "windows": {"high_early": [-240, -165], "high_late": [-165, -90], "hold": [-70, -10]},
+  "bands": {"high_early": [16, 17], "high_late": [16, 17], "hold": [11.5, 12.5]},
+  "min_valid_fraction": 0.9,
+  "pressure_tolerance": 0.1,
+  "history": 200,
+  "min_matches": 20,
+  "recent": 5,
+  "valve_scale_floor": 0.5,
+  "checkpoint": 20,
+  "min_calibration": 199,
+  "seed": 2026,
+  "logistic_C": 1.0,
+  "z_clip": 5,
+  "features": ["p2_p_z_short", "p3_p_z_short", "p2_v_z_short", "p3_v_z_short",
+               "p2_t_z_short", "p3_t_z_short", "p2_t_slope_z_short",
+               "ramp_v_z_short", "p_at_15s_z_short", "p_drop_0_15_z_short", "v_post_0_15_z_short"]
+}

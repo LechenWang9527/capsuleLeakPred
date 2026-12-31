@@ -1,0 +1,11 @@
+{
+  "stage": "T02-B03-R01",
+  "reference": "results/case_replay/20261230_102257_pt100",
+  "output": "results/first_tire_cooling",
+  "machines": ["CUG07", "CUF02", "CUC02"],
+  "window": 30, "min_valid": 27, "clock": 60,
+  "crossing_bar": 16.0, "last_crossing_s": 109,
+  "history": 300, "min_history": 20, "floor_c": 0.5,
+  "min_fit": 20, "iqr_factor": 1.349,
+  "min_cal": 199, "alpha": 0.005
+}

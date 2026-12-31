@@ -1,6 +1,16 @@
 # capsuleLeakPred
 
-胶囊泄露预测算法研究工程。
+本项目研究硫化机的非沙眼胶囊泄漏预警，重点看第一条泄漏胎能否报警，以及每千条正常参考胎误报多少次。
+
+| 想了解什么 | 从这里进入 |
+|---|---|
+| 项目现在做到哪、还有什么没做 | [项目台账](PROJECT_STATE.md) |
+| 六个阶段怎么划分，旧编号怎么读 | [总规划](docs/PROJECT_ROADMAP.md#stages) · [名称与编号](docs/PROJECT_ROADMAP.md#naming) |
+| 单机和跨机方法哪个更好 | [首胎与误报对照](docs/plans/T02-fleet-cross-machine-leak-pred/REPORT.md#comparison) |
+| 12 机开发与四台新机测试分别到哪一步 | [各轮进展](docs/plans/T02-fleet-cross-machine-leak-pred/REPORT.md#rounds) |
+| 沙眼专项从哪里继续 | [交接分工](PROJECT_STATE.md#交接记录) · [上一轮沙眼回放结果](experiments/pinhole_conditional_v3/results.md) |
+
+下面的“九阶段”指一条胎的硫化工艺过程。项目研发进度按总规划的六个阶段记录。
 
 ## 整台机自动划分九阶段
 

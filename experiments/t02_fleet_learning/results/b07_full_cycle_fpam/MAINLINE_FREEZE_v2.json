@@ -1,0 +1,60 @@
+{
+  "mainline_id": "T02_MAINLINE_B4_Combo_AB_v2",
+  "supersedes": "T02_MAINLINE_R02_Online_U2c_v1",
+  "status": "FROZEN_READ_ONLY_PRODUCTION_CANDIDATE",
+  "frozen_at": "2026-12-31 14:38:27",
+  "architecture": {
+    "c1_exhaust": "Frozen 12-press 10s LightGBM c1.model + U2c online dual-scale rolling conformal (alpha=0.005)",
+    "e1_early_cooling": "Engine 1 v2 + Module A stoppage margin (gap>=900s, k<=10 cycles, 1.6x threshold, alpha=0.004)",
+    "p2_mid_cure": "Module B v2 causal Phase II guard with zero-new-hyperparameter hot_state_gate=True (T_sm(t) > max(hi_q99, plat_med + 2.0C))",
+    "p4_open_mold": "Eliminated (falsified in T02-B07-R01 due to drift lock-in)"
+  },
+  "verified_metrics": {
+    "bh16_1s": {
+      "presses": 16,
+      "eval_norm_cycles": 32691,
+      "first_tire": "16/19 (84.2%)",
+      "event": "18/19 (94.7%)",
+      "tire": "24/33 (72.7%)",
+      "oog_fa": "65/32691 (1.99pm; 64/32690=1.96pm excluding true blowout precursor CUH12-1179)",
+      "worst_press": "CUB06 (5.78pm)",
+      "lt_5pm": "15/16",
+      "lt_10pm": "16/16"
+    },
+    "bh11_head_to_head_vs_faw": {
+      "our_t1": "15/18 (83.3%) vs FAW 13/18 (72.2%)",
+      "our_ev": "17/18 (94.4%) vs FAW 16/18 (88.9%)",
+      "our_tire": "23/32 (71.9%) vs FAW 16/32 (50.0%)",
+      "our_fa": "35/18832 (1.86pm; pure normal 1.81pm) vs FAW 22/18832 (1.17pm)",
+      "worst_press": "CUB06 (5.78pm) vs FAW CUB06 (7.23pm)"
+    },
+    "all_30_phase1": {
+      "presses": 30,
+      "eval_norm_cycles": 71136,
+      "first_tire": "52/60 (86.7%)",
+      "event": "57/60 (95.0%)",
+      "tire": "74/97 (76.3%)",
+      "oog_fa": "130/71136 (1.83pm vs v1 2.26pm, -19.3%)",
+      "worst_press": "CUB06 (5.78pm vs v1 CUH12 8.45pm)",
+      "lt_5pm": "29/30 (vs v1 26/30)",
+      "lt_10pm": "30/30"
+    }
+  },
+  "unit_tests_verified": {
+    "test_b06_universal.py": "6/6 PASS",
+    "test_b07_guards.py": "10/10 PASS"
+  },
+  "isolation_rule": "Zero modifications permitted to listed assets or locked R01/R01-R2/R02 results without explicit user approval and new freeze manifest.",
+  "assets_sha256": {
+    "experiments/t02_fleet_learning/results/case_replay/20261230_094743/c1.model": "6cc73b7a105ee29a8650f78973904e95d816883d4f9fc2d018af0bef8a012f29",
+    "experiments/t02_fleet_learning/b04_high_recall_10pm/config_r02.json": "9ed74afa8d7d1a68ff648b36fb3d0310159fb6df67caf341fff73e162edab014",
+    "experiments/t02_fleet_learning/b04_high_recall_10pm/engines_r02.py": "9729e9550b6cbc5a31f9f07e37d233a8eeed3f256114fa3ad747e53db76274db",
+    "experiments/t02_fleet_learning/b06_universal_calibration/universal_calibrator.py": "f28d02d967dfcb7b99c4c44b78f7d7695f5c20c176d7dd9f6766603b9ecc92ac",
+    "experiments/t02_fleet_learning/b06_universal_calibration/test_b06_universal.py": "0b2b4284e327dbf78b92c0abba0ed04b8ac2ca1b4a14bea53a3d6fface38aa79",
+    "experiments/t02_fleet_learning/b07_full_cycle_fpam/full_cycle_guards.py": "92e9738faf6732218dd330d6833928c63d8fe09978c43a7c0680f5124621e9bb",
+    "experiments/t02_fleet_learning/b07_full_cycle_fpam/test_b07_guards.py": "67bee67ad27ad9637433adb060063bbb7179fa1bc4cc50bf05e02e57a3a3da71",
+    "experiments/t02_fleet_learning/results/b07_full_cycle_fpam/r01_r2_p2_hot_guard/prediction_hashes.json": "0773a8daf66776597d0bc9c15294df3ec25e9c728ad240391cbab5be8e4fa2e9",
+    "experiments/t02_fleet_learning/results/b07_full_cycle_fpam/r02_30m_mainline_check/prediction_hashes.json": "49d8b99d78294289c14868c95948047468f6c7b75544d8c129979487a648a27e",
+    "experiments/t02_fleet_learning/results/b06_universal_calibration/MAINLINE_FREEZE_v1.json": "485e477b415cee59ddd40a9183203705f42fd2b14737f9bbdfe6f6530314eccc"
+  }
+}

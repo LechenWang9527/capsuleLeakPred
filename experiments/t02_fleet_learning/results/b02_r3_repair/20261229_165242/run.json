@@ -1,0 +1,12 @@
+{
+  "stage": "T02-B02-R3",
+  "seed": 2026,
+  "alpha": 0.005,
+  "folds": "LOMO",
+  "base_commit": "8e87f9466547801e3675d1c1b9060e99d7f9ed32",
+  "python": "3.12.10",
+  "lightgbm": "4.7.0",
+  "numpy": "2.6.0",
+  "pandas": "3.1.2",
+  "augmentation": "measured_cliff_rows"
+}

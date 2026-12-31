@@ -1,0 +1,130 @@
+{
+  "CUG07": {
+    "batch": "R01_PT100",
+    "eval_n": 2471,
+    "p2_v1_al": 8,
+    "p2_v2_al": 4,
+    "b4_v2_al": 12,
+    "elapsed_s": 9.0
+  },
+  "CUF02": {
+    "batch": "R01_PT100",
+    "eval_n": 2348,
+    "p2_v1_al": 1,
+    "p2_v2_al": 0,
+    "b4_v2_al": 8,
+    "elapsed_s": 8.6
+  },
+  "CUC02": {
+    "batch": "R01_PT100",
+    "eval_n": 2488,
+    "p2_v1_al": 1,
+    "p2_v2_al": 0,
+    "b4_v2_al": 3,
+    "elapsed_s": 8.9
+  },
+  "CUB22": {
+    "batch": "R01_Batch1",
+    "eval_n": 1431,
+    "p2_v1_al": 1,
+    "p2_v2_al": 0,
+    "b4_v2_al": 10,
+    "elapsed_s": 5.3
+  },
+  "CUC11": {
+    "batch": "R01_Batch1",
+    "eval_n": 2440,
+    "p2_v1_al": 1,
+    "p2_v2_al": 0,
+    "b4_v2_al": 4,
+    "elapsed_s": 9.0
+  },
+  "CUB03": {
+    "batch": "R02_Unseen5",
+    "eval_n": 2248,
+    "p2_v1_al": 1,
+    "p2_v2_al": 0,
+    "b4_v2_al": 3,
+    "elapsed_s": 10.7
+  },
+  "CUD04": {
+    "batch": "R02_Unseen5",
+    "eval_n": 4952,
+    "p2_v1_al": 3,
+    "p2_v2_al": 0,
+    "b4_v2_al": 23,
+    "elapsed_s": 18.7
+  },
+  "CUH15": {
+    "batch": "R02_Unseen5",
+    "eval_n": 1983,
+    "p2_v1_al": 2,
+    "p2_v2_al": 0,
+    "b4_v2_al": 0,
+    "elapsed_s": 8.3
+  },
+  "CUF18": {
+    "batch": "R02_Unseen5",
+    "eval_n": 1972,
+    "p2_v1_al": 2,
+    "p2_v2_al": 0,
+    "b4_v2_al": 3,
+    "elapsed_s": 7.3
+  },
+  "CUG09": {
+    "batch": "R02_Unseen5",
+    "eval_n": 2740,
+    "p2_v1_al": 10,
+    "p2_v2_al": 0,
+    "b4_v2_al": 3,
+    "elapsed_s": 9.0
+  },
+  "CUF06": {
+    "batch": "R03_Batch2",
+    "eval_n": 1432,
+    "p2_v1_al": 1,
+    "p2_v2_al": 0,
+    "b4_v2_al": 2,
+    "elapsed_s": 5.5
+  },
+  "CUG04": {
+    "batch": "R03_Batch2",
+    "eval_n": 3218,
+    "p2_v1_al": 5,
+    "p2_v2_al": 1,
+    "b4_v2_al": 9,
+    "elapsed_s": 12.4
+  },
+  "CUD20": {
+    "batch": "R03_Batch2",
+    "eval_n": 799,
+    "p2_v1_al": 1,
+    "p2_v2_al": 0,
+    "b4_v2_al": 1,
+    "elapsed_s": 3.8
+  },
+  "CUG15": {
+    "batch": "R03_Batch2",
+    "eval_n": 837,
+    "p2_v1_al": 1,
+    "p2_v2_al": 0,
+    "b4_v2_al": 2,
+    "elapsed_s": 3.7
+  },
+  "CUB06": {
+    "batch": "R03_Batch2",
+    "eval_n": 695,
+    "p2_v1_al": 1,
+    "p2_v2_al": 0,
+    "b4_v2_al": 5,
+    "elapsed_s": 4.1
+  },
+  "CUH12": {
+    "batch": "R03_Batch2",
+    "eval_n": 711,
+    "p2_v1_al": 3,
+    "p2_v2_al": 2,
+    "b4_v2_al": 2,
+    "elapsed_s": 4.1
+  }
+}

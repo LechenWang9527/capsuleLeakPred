@@ -1,0 +1,128 @@
+{
+  "CU109": {
+    "cohort": "OLD12_10s",
+    "eval_n": 2923,
+    "b0_al": 12,
+    "b1_al": 9,
+    "p2_v2_al": 1,
+    "b4_v2_al": 9,
+    "elapsed_s": 9.7
+  },
+  "CU119": {
+    "cohort": "OLD12_10s",
+    "eval_n": 2800,
+    "b0_al": 7,
+    "b1_al": 7,
+    "p2_v2_al": 2,
+    "b4_v2_al": 7,
+    "elapsed_s": 10.3
+  },
+  "CU308": {
+    "cohort": "OLD12_10s",
+    "eval_n": 2131,
+    "b0_al": 6,
+    "b1_al": 6,
+    "p2_v2_al": 0,
+    "b4_v2_al": 6,
+    "elapsed_s": 2.6
+  },
+  "CU914": {
+    "cohort": "OLD12_10s",
+    "eval_n": 2938,
+    "b0_al": 6,
+    "b1_al": 6,
+    "p2_v2_al": 2,
+    "b4_v2_al": 7,
+    "elapsed_s": 12.8
+  },
+  "CU920": {
+    "cohort": "OLD12_10s",
+    "eval_n": 1895,
+    "b0_al": 9,
+    "b1_al": 8,
+    "p2_v2_al": 0,
+    "b4_v2_al": 8,
+    "elapsed_s": 8.5
+  },
+  "CU214": {
+    "cohort": "OLD12_10s",
+    "eval_n": 3537,
+    "b0_al": 4,
+    "b1_al": 4,
+    "p2_v2_al": 0,
+    "b4_v2_al": 4,
+    "elapsed_s": 13.8
+  },
+  "CU421": {
+    "cohort": "OLD12_10s",
+    "eval_n": 3168,
+    "b0_al": 23,
+    "b1_al": 14,
+    "p2_v2_al": 2,
+    "b4_v2_al": 16,
+    "elapsed_s": 13.2
+  },
+  "CU511": {
+    "cohort": "OLD12_10s",
+    "eval_n": 2854,
+    "b0_al": 6,
+    "b1_al": 6,
+    "p2_v2_al": 0,
+    "b4_v2_al": 6,
+    "elapsed_s": 13.2
+  },
+  "CU512": {
+    "cohort": "OLD12_10s",
+    "eval_n": 2733,
+    "b0_al": 4,
+    "b1_al": 4,
+    "p2_v2_al": 2,
+    "b4_v2_al": 6,
+    "elapsed_s": 12.1
+  },
+  "CU809": {
+    "cohort": "OLD12_10s",
+    "eval_n": 2682,
+    "b0_al": 11,
+    "b1_al": 11,
+    "p2_v2_al": 0,
+    "b4_v2_al": 11,
+    "elapsed_s": 20.2
+  },
+  "CU215": {
+    "cohort": "OLD12_10s",
+    "eval_n": 3719,
+    "b0_al": 23,
+    "b1_al": 23,
+    "p2_v2_al": 1,
+    "b4_v2_al": 23,
+    "elapsed_s": 18.8
+  },
+  "CU107": {
+    "cohort": "OLD12_10s",
+    "eval_n": 4400,
+    "b0_al": 5,
+    "b1_al": 5,
+    "p2_v2_al": 2,
+    "b4_v2_al": 7,
+    "elapsed_s": 23.9
+  },
+  "CUA06": {
+    "cohort": "AZONE2_10s",
+    "eval_n": 1238,
+    "b0_al": 3,
+    "b1_al": 3,
+    "p2_v2_al": 0,
+    "b4_v2_al": 3,
+    "elapsed_s": 7.1
+  },
+  "CUA13": {
+    "cohort": "AZONE2_10s",
+    "eval_n": 1675,
+    "b0_al": 6,
+    "b1_al": 4,
+    "p2_v2_al": 0,
+    "b4_v2_al": 4,
+    "elapsed_s": 8.1
+  }
+}

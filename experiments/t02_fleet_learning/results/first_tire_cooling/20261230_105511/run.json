@@ -1,0 +1,279 @@
+{
+  "config": {
+    "stage": "T02-B03-R01",
+    "reference": "results/case_replay/20261230_102257_pt100",
+    "output": "results/first_tire_cooling",
+    "machines": [
+      "CUG07",
+      "CUF02",
+      "CUC02"
+    ],
+    "window": 30,
+    "min_valid": 27,
+    "clock": 60,
+    "crossing_bar": 16.0,
+    "last_crossing_s": 109,
+    "history": 300,
+    "min_history": 20,
+    "floor_c": 0.5,
+    "min_fit": 20,
+    "iqr_factor": 1.349,
+    "min_cal": 199,
+    "alpha": 0.005
+  },
+  "git": "8e87f9466547801e3675d1c1b9060e99d7f9ed32",
+  "baseline": "20261230_105131_pt100_baseline",
+  "model_sha256": "6cc73b7a105ee29a8650f78973904e95d816883d4f9fc2d018af0bef8a012f29",
+  "seed": 2026,
+  "input_sha256": {
+    "CUG07": "5f6485aa5d3c21ed0625ea371f6341b80fcbcafbc958aa3be69f326bd89751ce",
+    "CUF02": "abe7e50820c03603473bc5a3d2e650b63aedf947d5effba123c1cfd658bf5d49",
+    "CUC02": "37b581d1a46b0213f790a21662f8ecbb66bddc4621e887ea2fbe50ac925522cd"
+  },
+  "archive_sha256": "06d4d787598c46a997809a6392566da3c661d581efe89de2bf8af239deb0283d",
+  "baseline_source_sha256": "0869809708ce15608b820cb2980ed9e1c249039cb1562770b3498394675c6d32",
+  "command": [
+    "experiments/t02_fleet_learning/first_tire_cooling/replay.py",
+    "experiments/t02_fleet_learning/results/first_tire_cooling/20261230_105131_pt100_baseline"
+  ],
+  "python": "3.12.10",
+  "numpy": "2.6.0",
+  "pandas": "3.1.2",
+  "calibration": {
+    "CUG07_B": {
+      "late_fit": [
+        -7.751169453443078,
+        0.5673476891276457
+      ],
+      "early_fit": null,
+      "n": 271,
+      "k": 271,
+      "threshold": 11.466531659392782,
+      "highest": [
+        {
+          "cycle_idx": 639,
+          "value": 11.466531659392782,
+          "recipe": 146892.0,
+          "start_s": 507819
+        },
+        {
+          "cycle_idx": 691,
+          "value": 11.201463263817393,
+          "recipe": 146892.0,
+          "start_s": 547384
+        }
+      ]
+    },
+    "CUG07_C": {
+      "late_fit": [
+        -7.751169453443078,
+        0.5673476891276457
+      ],
+      "early_fit": [
+        -0.15199754999935525,
+        1.2539799820295279
+      ],
+      "n": 271,
+      "k": 271,
+      "threshold": 11.466531659392782,
+      "highest": [
+        {
+          "cycle_idx": 639,
+          "value": 11.466531659392782,
+          "recipe": 146892.0,
+          "start_s": 507819
+        },
+        {
+          "cycle_idx": 691,
+          "value": 11.201463263817393,
+          "recipe": 146892.0,
+          "start_s": 547384
+        }
+      ]
+    },
+    "CUG07_D": {
+      "late_fit": [
+        -7.751169453443078,
+        0.5673476891276457
+      ],
+      "early_fit": [
+        -0.11667294064083615,
+        1.2486516690350988
+      ],
+      "n": 271,
+      "k": 271,
+      "threshold": 11.466531659392782,
+      "highest": [
+        {
+          "cycle_idx": 639,
+          "value": 11.466531659392782,
+          "recipe": 146892.0,
+          "start_s": 507819
+        },
+        {
+          "cycle_idx": 691,
+          "value": 11.201463263817393,
+          "recipe": 146892.0,
+          "start_s": 547384
+        }
+      ]
+    },
+    "CUF02_B": {
+      "late_fit": [
+        -8.07469621228431,
+        0.43675867589562
+      ],
+      "early_fit": null,
+      "n": 206,
+      "k": 206,
+      "threshold": 6.985394296327928,
+      "highest": [
+        {
+          "cycle_idx": 492,
+          "value": 6.985394296327928,
+          "recipe": 165933.0,
+          "start_s": 572592
+        },
+        {
+          "cycle_idx": 505,
+          "value": 4.126468143642908,
+          "recipe": 165933.0,
+          "start_s": 584275
+        }
+      ]
+    },
+    "CUF02_C": {
+      "late_fit": [
+        -8.07469621228431,
+        0.43675867589562
+      ],
+      "early_fit": [
+        0.32703748572379765,
+        1.1299099018739895
+      ],
+      "n": 206,
+      "k": 206,
+      "threshold": 6.985394296327928,
+      "highest": [
+        {
+          "cycle_idx": 492,
+          "value": 6.985394296327928,
+          "recipe": 165933.0,
+          "start_s": 572592
+        },
+        {
+          "cycle_idx": 504,
+          "value": 6.940349143507476,
+          "recipe": 165933.0,
+          "start_s": 583533
+        }
+      ]
+    },
+    "CUF02_D": {
+      "late_fit": [
+        -8.07469621228431,
+        0.43675867589562
+      ],
+      "early_fit": [
+        0.2803176597414333,
+        1.2095277055325853
+      ],
+      "n": 206,
+      "k": 206,
+      "threshold": 6.985394296327928,
+      "highest": [
+        {
+          "cycle_idx": 492,
+          "value": 6.985394296327928,
+          "recipe": 165933.0,
+          "start_s": 572592
+        },
+        {
+          "cycle_idx": 505,
+          "value": 4.126468143642908,
+          "recipe": 165933.0,
+          "start_s": 584275
+        }
+      ]
+    },
+    "CUC02_B": {
+      "late_fit": [
+        -7.809517380354174,
+        0.6049764578532875
+      ],
+      "early_fit": null,
+      "n": 256,
+      "k": 256,
+      "threshold": 4.068060301187353,
+      "highest": [
+        {
+          "cycle_idx": 687,
+          "value": 4.068060301187353,
+          "recipe": 162855.0,
+          "start_s": 580227
+        },
+        {
+          "cycle_idx": 684,
+          "value": 4.068060301187353,
+          "recipe": 162855.0,
+          "start_s": 577820
+        }
+      ]
+    },
+    "CUC02_C": {
+      "late_fit": [
+        -7.809517380354174,
+        0.6049764578532875
+      ],
+      "early_fit": [
+        0.3000030517578125,
+        0.8895201007908057
+      ],
+      "n": 257,
+      "k": 257,
+      "threshold": 5.283735932070841,
+      "highest": [
+        {
+          "cycle_idx": 711,
+          "value": 5.283735932070841,
+          "recipe": 162855.0,
+          "start_s": 719010
+        },
+        {
+          "cycle_idx": 708,
+          "value": 4.271961273258457,
+          "recipe": 162855.0,
+          "start_s": 716592
+        }
+      ]
+    },
+    "CUC02_D": {
+      "late_fit": [
+        -7.809517380354174,
+        0.6049764578532875
+      ],
+      "early_fit": [
+        0.20001220703125,
+        0.8154219393380224
+      ],
+      "n": 257,
+      "k": 257,
+      "threshold": 4.068060301187353,
+      "highest": [
+        {
+          "cycle_idx": 687,
+          "value": 4.068060301187353,
+          "recipe": 162855.0,
+          "start_s": 580227
+        },
+        {
+          "cycle_idx": 684,
+          "value": 4.068060301187353,
+          "recipe": 162855.0,
+          "start_s": 577820
+        }
+      ]
+    }
+  },
+  "status": "complete"
+}

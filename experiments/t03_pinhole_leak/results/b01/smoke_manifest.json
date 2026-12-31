@@ -1,0 +1,21 @@
+{
+  "stage": "T03-B01",
+  "labels_read_before_lock": 0,
+  "locked_npz": "smoke_locked_predictions.npz",
+  "locked_sha256": "2284da3477f16ae6513e41f0f5ee913e21e239df606857d7a97b2f4e3d83e386",
+  "machines": {
+    "CUF12": {
+      "family": "B_Letter_PT100",
+      "n_cycles": 2465,
+      "caps": {
+        "has_vacuum": true,
+        "has_valve": false,
+        "has_dm": true
+      },
+      "has_recipe_id": false,
+      "n_regimes": 8,
+      "dm_updated_post_e_frac": 0.0942,
+      "dm_update_rel_e_med_s": 63.5
+    }
+  }
+}

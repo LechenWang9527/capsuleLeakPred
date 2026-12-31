@@ -1,0 +1,22 @@
+{
+  "stage": "T02-B04-R02",
+  "run_id": "r02_run01",
+  "labels_read_before_lock": 0,
+  "files_sha256": {
+    "CU109_decisions.csv": "9d74784db304edbfeb8d1f3a62baf3f4406861a79486020d768d32a262516741",
+    "CU119_decisions.csv": "8e269a9a98bda574fb967a0ddfa4469c1d33a11f10a09e6b34ab93b03e12b7a0",
+    "CU308_decisions.csv": "ee2d8b15370086060bcf4d91e436a7cc59d2dd582c571254b2250eb8940ac28a",
+    "CU914_decisions.csv": "6d4c688d98bb7da1f747044443c5a571b7487fa72614858a638ac71a107e53f7",
+    "CU920_decisions.csv": "a98dff37964e09aebaa6ec9933f9f2c8c2cb26a7ad18dc4ec87a144a7e52fabf",
+    "CU214_decisions.csv": "31beb1de9426a745a4ca23784d4ee77aa560613310be61a208eb9075f3ebcfcd",
+    "CU421_decisions.csv": "82658599a09769fcb5edf15de0b07642bb3be54f3340cbb19cdad69f336961eb",
+    "CU511_decisions.csv": "f2842f0420c54d7134a07e2fe6d56f4bd1511014e4db08d68c06049e4efc293f",
+    "CU512_decisions.csv": "b31256bfee0ca7bd1158be61ff549ad66f775165c4321a6ed48e70742a894e41",
+    "CU809_decisions.csv": "3c4715ac7c971535d388ca3313a8fec90b1040d4d6fbe2392ce2ac216f44e678",
+    "CU215_decisions.csv": "b8be2989b150229cd86f70d076c6dedcbb3cc4855d325fe3d94535b8a6915b4c",
+    "CU107_decisions.csv": "934d2fabbb00f8d2923d08ea7f0cb19b5a7ee53e816bd6be8b17d083e91d8a64",
+    "pt100_CUG07_decisions.csv": "b875838ff700041cdcd3cbb00ab21332675f7c702f867d44378b91c2bac04260",
+    "pt100_CUF02_decisions.csv": "9b0358d556f006cc99993e19d65d372b0a82334b491254e5d38c96a4e9bd1c41",
+    "pt100_CUC02_decisions.csv": "ae99d5c649ea45fa2dbe0b4cb5d25ff9ffc5aa92602ac8357c5930fb7b57661f"
+  }
+}

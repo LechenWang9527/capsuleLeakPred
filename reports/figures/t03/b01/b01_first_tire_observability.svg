@@ -1,0 +1,342 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1703" height="660" viewBox="0 0 1703 660">
+<rect width="1703" height="660" fill="#FFFFFF"/>
+<style>
+text { font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif; }
+.title { font-size: 17px; font-weight: 700; fill: #0F172A; }
+.sub { font-size: 12px; fill: #475569; }
+.band { font-size: 11px; font-weight: 700; fill: #334155; }
+.hdr1 { font-size: 10px; font-weight: 700; fill: #64748B; }
+.hdr2 { font-size: 11px; font-weight: 600; fill: #0F172A; }
+.rowlbl { font-size: 11.5px; fill: #1E293B; }
+.sumlbl { font-size: 11px; fill: #334155; }
+.cell { font-size: 10.5px; }
+.hit { font-size: 9.5px; font-weight: 700; }
+</style>
+<text x="20" y="30" class="title">T03-B01 First-Tire (T1) Causal Observability Across 7 Local Presses (10 Pinhole Events)</text>
+<text x="20" y="50" class="sub">Zero-label blind streaming audit (21,454 cycles) | Cell = Full-Month Normal Top-% (lower = stronger) | [HIT] = Causal Single-Tire Alarm at alpha=0.005</text>
+<rect x="342" y="64" width="610" height="20" fill="#F1F5F9" rx="3"/>
+<text x="648.0" y="78" text-anchor="middle" class="band">Single Physical Channels (G1-G4)</text>
+<rect x="960" y="64" width="522" height="20" fill="#EFF6FF" rx="3"/>
+<text x="1220.0" y="78" text-anchor="middle" class="band">Zero-Label Unsupervised Routes (U1-U3)</text>
+<rect x="1494" y="64" width="185" height="20" fill="#F8FAFC" rx="3"/>
+<text x="1586.5" y="78" text-anchor="middle" class="band">Strongest T1 Signal</text>
+<text x="384.0" y="100" text-anchor="middle" class="hdr1">G1</text>
+<text x="384.0" y="114" text-anchor="middle" class="hdr2">P2 Valve</text>
+<text x="472.0" y="100" text-anchor="middle" class="hdr1">G1</text>
+<text x="472.0" y="114" text-anchor="middle" class="hdr2">PressUp s</text>
+<text x="560.0" y="100" text-anchor="middle" class="hdr1">G2</text>
+<text x="560.0" y="114" text-anchor="middle" class="hdr2">P3 Fluct</text>
+<text x="648.0" y="100" text-anchor="middle" class="hdr1">G3</text>
+<text x="648.0" y="114" text-anchor="middle" class="hdr2">Exh 20s</text>
+<text x="736.0" y="100" text-anchor="middle" class="hdr1">G3</text>
+<text x="736.0" y="114" text-anchor="middle" class="hdr2">Exh 60s</text>
+<text x="824.0" y="100" text-anchor="middle" class="hdr1">G4</text>
+<text x="824.0" y="114" text-anchor="middle" class="hdr2">P4B Vac</text>
+<text x="912.0" y="100" text-anchor="middle" class="hdr1">G4</text>
+<text x="912.0" y="114" text-anchor="middle" class="hdr2">DM AvgT</text>
+<text x="1000.0" y="100" text-anchor="middle" class="hdr1">U1</text>
+<text x="1000.0" y="114" text-anchor="middle" class="hdr2">FDI</text>
+<text x="1088.0" y="100" text-anchor="middle" class="hdr1">U2</text>
+<text x="1088.0" y="114" text-anchor="middle" class="hdr2">SPE30</text>
+<text x="1176.0" y="100" text-anchor="middle" class="hdr1">U2</text>
+<text x="1176.0" y="114" text-anchor="middle" class="hdr2">SPE60</text>
+<text x="1264.0" y="100" text-anchor="middle" class="hdr1">U2</text>
+<text x="1264.0" y="114" text-anchor="middle" class="hdr2">VacSPE</text>
+<text x="1352.0" y="100" text-anchor="middle" class="hdr1">U2</text>
+<text x="1352.0" y="114" text-anchor="middle" class="hdr2">Q+</text>
+<text x="1440.0" y="100" text-anchor="middle" class="hdr1">U3</text>
+<text x="1440.0" y="114" text-anchor="middle" class="hdr2">MinP</text>
+<line x1="956" y1="64" x2="956" y2="606" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="328" y="150.0" text-anchor="end" class="rowlbl">CU809_1128  (UpperShoulder, n=1, al=1)</text>
+<rect x="341.5" y="123.5" width="85" height="45" fill="#5177BC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="384.0" y="150" text-anchor="middle" fill="#FFFFFF" class="cell">0.46%</text>
+<rect x="429.5" y="123.5" width="85" height="45" fill="#4265AE" stroke="#D97706" stroke-width="2.2" rx="2"/>
+<text x="472.0" y="142" text-anchor="middle" fill="#FFFFFF" class="cell">0.30%</text>
+<text x="472.0" y="158" text-anchor="middle" fill="#FEF08A" class="hit">[HIT]</text>
+<rect x="517.5" y="123.5" width="85" height="45" fill="#BFDCFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="560.0" y="150" text-anchor="middle" fill="#0F172A" class="cell">14.46%</text>
+<rect x="605.5" y="123.5" width="85" height="45" fill="#1E3A8A" stroke="#D97706" stroke-width="2.2" rx="2"/>
+<text x="648.0" y="142" text-anchor="middle" fill="#FFFFFF" class="cell">0.03%</text>
+<text x="648.0" y="158" text-anchor="middle" fill="#FEF08A" class="hit">[HIT]</text>
+<rect x="693.5" y="123.5" width="85" height="45" fill="#CEE4FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="736.0" y="150" text-anchor="middle" fill="#0F172A" class="cell">23.94%</text>
+<rect x="781.5" y="123.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="824.0" y="150" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="869.5" y="123.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="912.0" y="150" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="957.5" y="123.5" width="85" height="45" fill="#577EC2" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1000.0" y="150" text-anchor="middle" fill="#FFFFFF" class="cell">0.55%</text>
+<rect x="1045.5" y="123.5" width="85" height="45" fill="#1E3A8A" stroke="#D97706" stroke-width="2.2" rx="2"/>
+<text x="1088.0" y="142" text-anchor="middle" fill="#FFFFFF" class="cell">0.03%</text>
+<text x="1088.0" y="158" text-anchor="middle" fill="#FEF08A" class="hit">[HIT]</text>
+<rect x="1133.5" y="123.5" width="85" height="45" fill="#1E3A8A" stroke="#D97706" stroke-width="2.2" rx="2"/>
+<text x="1176.0" y="142" text-anchor="middle" fill="#FFFFFF" class="cell">0.03%</text>
+<text x="1176.0" y="158" text-anchor="middle" fill="#FEF08A" class="hit">[HIT]</text>
+<rect x="1221.5" y="123.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1264.0" y="150" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="1309.5" y="123.5" width="85" height="45" fill="#1F3B8A" stroke="#D97706" stroke-width="2.2" rx="2"/>
+<text x="1352.0" y="142" text-anchor="middle" fill="#FFFFFF" class="cell">0.10%</text>
+<text x="1352.0" y="158" text-anchor="middle" fill="#FEF08A" class="hit">[HIT]</text>
+<rect x="1397.5" y="123.5" width="85" height="45" fill="#466AB2" stroke="#D97706" stroke-width="2.2" rx="2"/>
+<text x="1440.0" y="142" text-anchor="middle" fill="#FFFFFF" class="cell">0.34%</text>
+<text x="1440.0" y="158" text-anchor="middle" fill="#FEF08A" class="hit">[HIT]</text>
+<text x="1498" y="150.0" text-anchor="start" class="sumlbl">G3:dt_max_20 (0.03%)</text>
+<text x="328" y="198.0" text-anchor="end" class="rowlbl">CU511_1125  (UpperShoulder, n=1, al=1)</text>
+<rect x="341.5" y="171.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="384.0" y="198" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="429.5" y="171.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="472.0" y="198" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="517.5" y="171.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="560.0" y="198" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="605.5" y="171.5" width="85" height="45" fill="#C4DEFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="648.0" y="198" text-anchor="middle" fill="#0F172A" class="cell">17.13%</text>
+<rect x="693.5" y="171.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="736.0" y="198" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="781.5" y="171.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="824.0" y="198" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="869.5" y="171.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="912.0" y="198" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="957.5" y="171.5" width="85" height="45" fill="#E3EFFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1000.0" y="198" text-anchor="middle" fill="#0F172A" class="cell">48.94%</text>
+<rect x="1045.5" y="171.5" width="85" height="45" fill="#EAF2FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1088.0" y="198" text-anchor="middle" fill="#0F172A" class="cell">62.07%</text>
+<rect x="1133.5" y="171.5" width="85" height="45" fill="#EBF3FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1176.0" y="198" text-anchor="middle" fill="#0F172A" class="cell">64.82%</text>
+<rect x="1221.5" y="171.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1264.0" y="198" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="1309.5" y="171.5" width="85" height="45" fill="#D6E8FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1352.0" y="198" text-anchor="middle" fill="#0F172A" class="cell">32.11%</text>
+<rect x="1397.5" y="171.5" width="85" height="45" fill="#E8F1FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1440.0" y="198" text-anchor="middle" fill="#0F172A" class="cell">58.62%</text>
+<text x="1498" y="198.0" text-anchor="start" class="sumlbl">G1:p3_v_mean (9.05%)</text>
+<text x="328" y="246.0" text-anchor="end" class="rowlbl">CU512_1127  (Tread, n=4, al=0)</text>
+<rect x="341.5" y="219.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="384.0" y="246" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="429.5" y="219.5" width="85" height="45" fill="#CCE3FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="472.0" y="246" text-anchor="middle" fill="#0F172A" class="cell">22.37%</text>
+<rect x="517.5" y="219.5" width="85" height="45" fill="#A9D0FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="560.0" y="246" text-anchor="middle" fill="#0F172A" class="cell">6.75%</text>
+<rect x="605.5" y="219.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="648.0" y="246" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="693.5" y="219.5" width="85" height="45" fill="#D6E8FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="736.0" y="246" text-anchor="middle" fill="#0F172A" class="cell">31.81%</text>
+<rect x="781.5" y="219.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="824.0" y="246" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="869.5" y="219.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="912.0" y="246" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="957.5" y="219.5" width="85" height="45" fill="#EEF4FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1000.0" y="246" text-anchor="middle" fill="#0F172A" class="cell">71.21%</text>
+<rect x="1045.5" y="219.5" width="85" height="45" fill="#F1F6FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1088.0" y="246" text-anchor="middle" fill="#0F172A" class="cell">79.72%</text>
+<rect x="1133.5" y="219.5" width="85" height="45" fill="#E4EFFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1176.0" y="246" text-anchor="middle" fill="#0F172A" class="cell">51.34%</text>
+<rect x="1221.5" y="219.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1264.0" y="246" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="1309.5" y="219.5" width="85" height="45" fill="#EAF2FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1352.0" y="246" text-anchor="middle" fill="#0F172A" class="cell">62.38%</text>
+<rect x="1397.5" y="219.5" width="85" height="45" fill="#E0EDFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1440.0" y="246" text-anchor="middle" fill="#0F172A" class="cell">45.24%</text>
+<text x="1498" y="246.0" text-anchor="start" class="sumlbl">G2:p3_std (6.75%)</text>
+<text x="328" y="294.0" text-anchor="end" class="rowlbl">CUF12_0625  (LowerShoulder, n=6, al=0)</text>
+<rect x="341.5" y="267.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="384.0" y="294" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="429.5" y="267.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="472.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="517.5" y="267.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="560.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="605.5" y="267.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="648.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="693.5" y="267.5" width="85" height="45" fill="#E2EEFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="736.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">47.71%</text>
+<rect x="781.5" y="267.5" width="85" height="45" fill="#C0DCFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="824.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">15.04%</text>
+<rect x="869.5" y="267.5" width="85" height="45" fill="#DDECFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="912.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">40.18%</text>
+<rect x="957.5" y="267.5" width="85" height="45" fill="#EAF3FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1000.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">63.38%</text>
+<rect x="1045.5" y="267.5" width="85" height="45" fill="#D5E8FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1088.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">31.14%</text>
+<rect x="1133.5" y="267.5" width="85" height="45" fill="#CFE4FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1176.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">25.23%</text>
+<rect x="1221.5" y="267.5" width="85" height="45" fill="#E9F2FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1264.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">60.52%</text>
+<rect x="1309.5" y="267.5" width="85" height="45" fill="#EDF4FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1352.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">69.25%</text>
+<rect x="1397.5" y="267.5" width="85" height="45" fill="#F4F7FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1440.0" y="294" text-anchor="middle" fill="#0F172A" class="cell">87.64%</text>
+<text x="1498" y="294.0" text-anchor="start" class="sumlbl">G4:p4b_vac_med (6.87%)</text>
+<text x="328" y="342.0" text-anchor="end" class="rowlbl">CUF12_0710  (UpperShoulder, n=2, al=0)</text>
+<rect x="341.5" y="315.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="384.0" y="342" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="429.5" y="315.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="472.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="517.5" y="315.5" width="85" height="45" fill="#E1EEFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="560.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">46.86%</text>
+<rect x="605.5" y="315.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="648.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="693.5" y="315.5" width="85" height="45" fill="#C1DDFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="736.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">15.66%</text>
+<rect x="781.5" y="315.5" width="85" height="45" fill="#7EADE9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="824.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">1.75%</text>
+<rect x="869.5" y="315.5" width="85" height="45" fill="#E4EFFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="912.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">51.12%</text>
+<rect x="957.5" y="315.5" width="85" height="45" fill="#DFEDFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1000.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">43.40%</text>
+<rect x="1045.5" y="315.5" width="85" height="45" fill="#EEF5FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1088.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">73.34%</text>
+<rect x="1133.5" y="315.5" width="85" height="45" fill="#F2F7FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1176.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">82.29%</text>
+<rect x="1221.5" y="315.5" width="85" height="45" fill="#C5DFFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1264.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">17.48%</text>
+<rect x="1309.5" y="315.5" width="85" height="45" fill="#D8E9FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1352.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">33.92%</text>
+<rect x="1397.5" y="315.5" width="85" height="45" fill="#C5DFFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1440.0" y="342" text-anchor="middle" fill="#0F172A" class="cell">17.63%</text>
+<text x="1498" y="342.0" text-anchor="start" class="sumlbl">G4:p4_min (1.75%)</text>
+<text x="328" y="390.0" text-anchor="end" class="rowlbl">CUB17_0805  (UpperShoulder, n=3, al=0)</text>
+<rect x="341.5" y="363.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="384.0" y="390" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="429.5" y="363.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="472.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="517.5" y="363.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="560.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="605.5" y="363.5" width="85" height="45" fill="#90C1FA" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="648.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">2.92%</text>
+<rect x="693.5" y="363.5" width="85" height="45" fill="#DAEAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="736.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">36.43%</text>
+<rect x="781.5" y="363.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="824.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="869.5" y="363.5" width="85" height="45" fill="#D2E6FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="912.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">27.48%</text>
+<rect x="957.5" y="363.5" width="85" height="45" fill="#94C5FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1000.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">3.35%</text>
+<rect x="1045.5" y="363.5" width="85" height="45" fill="#E2EEFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1088.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">47.69%</text>
+<rect x="1133.5" y="363.5" width="85" height="45" fill="#E5F0FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1176.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">53.72%</text>
+<rect x="1221.5" y="363.5" width="85" height="45" fill="#EDF4FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1264.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">70.59%</text>
+<rect x="1309.5" y="363.5" width="85" height="45" fill="#BEDBFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1352.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">13.98%</text>
+<rect x="1397.5" y="363.5" width="85" height="45" fill="#DDECFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1440.0" y="390" text-anchor="middle" fill="#0F172A" class="cell">40.40%</text>
+<text x="1498" y="390.0" text-anchor="start" class="sumlbl">G3:dt_max_20 (2.92%)</text>
+<text x="328" y="438.0" text-anchor="end" class="rowlbl">CUB17_0814  (UpperShoulder, n=3, al=0)</text>
+<rect x="341.5" y="411.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="384.0" y="438" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="429.5" y="411.5" width="85" height="45" fill="#CCE3FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="472.0" y="438" text-anchor="middle" fill="#0F172A" class="cell">22.36%</text>
+<rect x="517.5" y="411.5" width="85" height="45" fill="#CBE2FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="560.0" y="438" text-anchor="middle" fill="#0F172A" class="cell">21.47%</text>
+<rect x="605.5" y="411.5" width="85" height="45" fill="#1E3A8A" stroke="#D97706" stroke-width="2.2" rx="2"/>
+<text x="648.0" y="430" text-anchor="middle" fill="#FFFFFF" class="cell">0.03%</text>
+<text x="648.0" y="446" text-anchor="middle" fill="#FEF08A" class="hit">[HIT]</text>
+<rect x="693.5" y="411.5" width="85" height="45" fill="#CAE1FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="736.0" y="438" text-anchor="middle" fill="#0F172A" class="cell">20.90%</text>
+<rect x="781.5" y="411.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="824.0" y="438" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="869.5" y="411.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="912.0" y="438" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="957.5" y="411.5" width="85" height="45" fill="#85B4EF" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1000.0" y="438" text-anchor="middle" fill="#0F172A" class="cell">2.10%</text>
+<rect x="1045.5" y="411.5" width="85" height="45" fill="#1F3B8A" stroke="#D97706" stroke-width="2.2" rx="2"/>
+<text x="1088.0" y="430" text-anchor="middle" fill="#FFFFFF" class="cell">0.10%</text>
+<text x="1088.0" y="446" text-anchor="middle" fill="#FEF08A" class="hit">[HIT]</text>
+<rect x="1133.5" y="411.5" width="85" height="45" fill="#1E3A8A" stroke="#D97706" stroke-width="2.2" rx="2"/>
+<text x="1176.0" y="430" text-anchor="middle" fill="#FFFFFF" class="cell">0.03%</text>
+<text x="1176.0" y="446" text-anchor="middle" fill="#FEF08A" class="hit">[HIT]</text>
+<rect x="1221.5" y="411.5" width="85" height="45" fill="#9CC9FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1264.0" y="438" text-anchor="middle" fill="#0F172A" class="cell">4.38%</text>
+<rect x="1309.5" y="411.5" width="85" height="45" fill="#1E3A8A" stroke="#D97706" stroke-width="2.2" rx="2"/>
+<text x="1352.0" y="430" text-anchor="middle" fill="#FFFFFF" class="cell">0.04%</text>
+<text x="1352.0" y="446" text-anchor="middle" fill="#FEF08A" class="hit">[HIT]</text>
+<rect x="1397.5" y="411.5" width="85" height="45" fill="#1E3A8A" stroke="#D97706" stroke-width="2.2" rx="2"/>
+<text x="1440.0" y="430" text-anchor="middle" fill="#FFFFFF" class="cell">0.03%</text>
+<text x="1440.0" y="446" text-anchor="middle" fill="#FEF08A" class="hit">[HIT]</text>
+<text x="1498" y="438.0" text-anchor="start" class="sumlbl">G3:dt_max_20 (0.03%)</text>
+<text x="328" y="486.0" text-anchor="end" class="rowlbl">CUH23_0921  (UpperShoulder, n=3, al=0)</text>
+<rect x="341.5" y="459.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="384.0" y="486" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="429.5" y="459.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="472.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="517.5" y="459.5" width="85" height="45" fill="#A5CEFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="560.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">5.96%</text>
+<rect x="605.5" y="459.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="648.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="693.5" y="459.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="736.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="781.5" y="459.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="824.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="869.5" y="459.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="912.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="957.5" y="459.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1000.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="1045.5" y="459.5" width="85" height="45" fill="#F4F8FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1088.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">90.08%</text>
+<rect x="1133.5" y="459.5" width="85" height="45" fill="#D7E8FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1176.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">32.92%</text>
+<rect x="1221.5" y="459.5" width="85" height="45" fill="#EFF5FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1264.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">75.71%</text>
+<rect x="1309.5" y="459.5" width="85" height="45" fill="#BEDBFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1352.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">14.11%</text>
+<rect x="1397.5" y="459.5" width="85" height="45" fill="#D1E5FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1440.0" y="486" text-anchor="middle" fill="#0F172A" class="cell">27.08%</text>
+<text x="1498" y="486.0" text-anchor="start" class="sumlbl">G3:dt_slope_20_45 (2.35%)</text>
+<text x="328" y="534.0" text-anchor="end" class="rowlbl">CUH23_0927  (UpperShoulder, n=3, al=0)</text>
+<rect x="341.5" y="507.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="384.0" y="534" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="429.5" y="507.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="472.0" y="534" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="517.5" y="507.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="560.0" y="534" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="605.5" y="507.5" width="85" height="45" fill="#B7D8FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="648.0" y="534" text-anchor="middle" fill="#0F172A" class="cell">11.12%</text>
+<rect x="693.5" y="507.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="736.0" y="534" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="781.5" y="507.5" width="85" height="45" fill="#DCEBFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="824.0" y="534" text-anchor="middle" fill="#0F172A" class="cell">38.63%</text>
+<rect x="869.5" y="507.5" width="85" height="45" fill="#C6E0FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="912.0" y="534" text-anchor="middle" fill="#0F172A" class="cell">18.69%</text>
+<rect x="957.5" y="507.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1000.0" y="534" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="1045.5" y="507.5" width="85" height="45" fill="#6690D1" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1088.0" y="534" text-anchor="middle" fill="#FFFFFF" class="cell">0.85%</text>
+<rect x="1133.5" y="507.5" width="85" height="45" fill="#557CC1" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1176.0" y="534" text-anchor="middle" fill="#FFFFFF" class="cell">0.52%</text>
+<rect x="1221.5" y="507.5" width="85" height="45" fill="#BCDAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1264.0" y="534" text-anchor="middle" fill="#0F172A" class="cell">12.86%</text>
+<rect x="1309.5" y="507.5" width="85" height="45" fill="#F4F8FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1352.0" y="534" text-anchor="middle" fill="#0F172A" class="cell">88.05%</text>
+<rect x="1397.5" y="507.5" width="85" height="45" fill="#EDF4FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1440.0" y="534" text-anchor="middle" fill="#0F172A" class="cell">70.94%</text>
+<text x="1498" y="534.0" text-anchor="start" class="sumlbl">U2_Exh_SPE60 (0.52%)</text>
+<text x="328" y="582.0" text-anchor="end" class="rowlbl">CUG02_1110  (Tread, n=13, al=0)</text>
+<rect x="341.5" y="555.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="384.0" y="582" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="429.5" y="555.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="472.0" y="582" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="517.5" y="555.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="560.0" y="582" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="605.5" y="555.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="648.0" y="582" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="693.5" y="555.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="736.0" y="582" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="781.5" y="555.5" width="85" height="45" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="824.0" y="582" text-anchor="middle" fill="#0F172A" class="cell">100.00%</text>
+<rect x="869.5" y="555.5" width="85" height="45" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="912.0" y="582" text-anchor="middle" fill="#94A3B8" class="cell">NA</text>
+<rect x="957.5" y="555.5" width="85" height="45" fill="#F1F6FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1000.0" y="582" text-anchor="middle" fill="#0F172A" class="cell">79.72%</text>
+<rect x="1045.5" y="555.5" width="85" height="45" fill="#F4F8FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1088.0" y="582" text-anchor="middle" fill="#0F172A" class="cell">90.19%</text>
+<rect x="1133.5" y="555.5" width="85" height="45" fill="#ECF4FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1176.0" y="582" text-anchor="middle" fill="#0F172A" class="cell">67.71%</text>
+<rect x="1221.5" y="555.5" width="85" height="45" fill="#F0F6FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1264.0" y="582" text-anchor="middle" fill="#0F172A" class="cell">78.02%</text>
+<rect x="1309.5" y="555.5" width="85" height="45" fill="#EDF4FC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1352.0" y="582" text-anchor="middle" fill="#0F172A" class="cell">69.69%</text>
+<rect x="1397.5" y="555.5" width="85" height="45" fill="#E0EDFC" stroke="#E2E8F0" stroke-width="0.8" rx="2"/>
+<text x="1440.0" y="582" text-anchor="middle" fill="#0F172A" class="cell">44.41%</text>
+<text x="1498" y="582.0" text-anchor="start" class="sumlbl">G2:p3_dp100s (14.06%)</text>
+<text x="20" y="636" class="sub">Shading: white (&gt;20% normal) to deep navy (&lt;=0.5% top tail); amber [HIT] = causal single-tire alarm at alpha=0.005; NA = sensor absent/clipped (A: 0-bar clipped, B/C: no prop. valve).</text>
+</svg>

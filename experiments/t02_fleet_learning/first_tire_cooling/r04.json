@@ -1,0 +1,29 @@
+{
+  "stage": "T02-B03-R04",
+  "source": "20261230_111408_screening",
+  "folds": "r04_c1_02",
+  "baseline": "results/b02_r3_repair/20261229_194336/t02_b02_r3_feature_study_summary.csv",
+  "arm": "C1_NestedTop15_from71",
+  "output": "results/first_tire_cooling",
+  "lake": "data/interim/t02_dataset",
+  "raw_legacy": "data/raw/batch_20261215",
+  "cu308_cache": "data/interim/cu308_channels_cache",
+  "cu308_core": "experiments/b02_cu914_cu920_h0_v1/snapshot/configs/joint_core.yaml",
+  "temperature": "TemperatureLeakyBladder_Actual",
+  "pressure": "PressureInBladder_Actual",
+  "switch_n": 50,
+  "machines": {
+    "CU109": ["2026-11-01", "data/interim/batch_candidates_v1"],
+    "CU119": ["2026-11-01", "data/interim/batch_candidates_v1"],
+    "CU308": ["2026-11-01", "fresh"],
+    "CU914": ["2026-11-15", "data/interim/b03_cache"],
+    "CU920": ["2026-11-25", "data/interim/b03_cache"],
+    "CU214": ["2026-11-15", "data/interim/b03_cache"],
+    "CU421": ["2026-11-15", "data/interim/b03_cache"],
+    "CU511": ["2026-11-15", "data/interim/b03_cache"],
+    "CU512": ["2026-11-15", "data/interim/b04_intake_20261228"],
+    "CU809": ["2026-11-15", "data/interim/b04_intake_20261228"],
+    "CU215": ["2026-08-13", "experiments/b04_independent_blind_test/batch02/inputs"],
+    "CU107": ["2026-10-20", "experiments/b04_independent_blind_test/batch02/inputs"]
+  }
+}

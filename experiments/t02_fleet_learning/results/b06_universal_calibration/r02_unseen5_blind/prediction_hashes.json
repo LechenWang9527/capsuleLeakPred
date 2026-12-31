@@ -1,0 +1,13 @@
+{
+  "stage": "T02-B06-R02",
+  "winner_mode": "U2c",
+  "labels_read_before_lock": 0,
+  "frozen_c1_sha256": "6cc73b7a105ee29a8650f78973904e95d816883d4f9fc2d018af0bef8a012f29",
+  "files_sha256": {
+    "CUB03_decisions.csv": "d95252fce611f6c34d469fc113650168d8e6f8032b215bbbe3521ab7bf2d183f",
+    "CUD04_decisions.csv": "f90fad91c0153db3d0578df4f5286614e56182890f9472558743db110f7c372d",
+    "CUH15_decisions.csv": "29e32813df8b93b61cda541e6d02d815c0de15772937767660088e3d15ac61f0",
+    "CUF18_decisions.csv": "cf52625257d3f2e9368633e9e835acd18eecde81c7f7a39a4c0a3d40b9b844b5",
+    "CUG09_decisions.csv": "74d9fa51fd35fedd6f752f92002894d03c38e9dce9d580404410b5909f16818e"
+  }
+}

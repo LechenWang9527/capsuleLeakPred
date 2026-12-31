@@ -1,0 +1,124 @@
+{
+  "stage": "T03-B01-R02",
+  "labels_read_before_lock": 0,
+  "locked_npz": "locked_predictions_r02.npz",
+  "locked_sha256": "9998a09473167b6ca1bd6817c1e1a67d46167eaf5e712dbc2447c31fa8869122",
+  "machines": {
+    "CU809": {
+      "family": "A_Digital",
+      "n_cycles": 3256,
+      "caps": {
+        "has_vacuum": false,
+        "has_valve": true,
+        "has_dm": false
+      },
+      "has_recipe_id": true,
+      "is_high_freq_temp": false,
+      "n_regimes": 3,
+      "active_tracks": [
+        "TrackA_PreExh",
+        "TrackB_Exhaust"
+      ]
+    },
+    "CU511": {
+      "family": "A_Digital",
+      "n_cycles": 3448,
+      "caps": {
+        "has_vacuum": false,
+        "has_valve": true,
+        "has_dm": false
+      },
+      "has_recipe_id": true,
+      "is_high_freq_temp": false,
+      "n_regimes": 3,
+      "active_tracks": [
+        "TrackA_PreExh",
+        "TrackB_Exhaust"
+      ]
+    },
+    "CU512": {
+      "family": "A_Digital",
+      "n_cycles": 3177,
+      "caps": {
+        "has_vacuum": false,
+        "has_valve": true,
+        "has_dm": false
+      },
+      "has_recipe_id": true,
+      "is_high_freq_temp": false,
+      "n_regimes": 8,
+      "active_tracks": [
+        "TrackA_PreExh",
+        "TrackB_Exhaust"
+      ]
+    },
+    "CUF12": {
+      "family": "B_Letter_PT100",
+      "n_cycles": 2465,
+      "caps": {
+        "has_vacuum": true,
+        "has_valve": false,
+        "has_dm": true
+      },
+      "has_recipe_id": false,
+      "is_high_freq_temp": true,
+      "n_regimes": 8,
+      "active_tracks": [
+        "TrackA_PreExh",
+        "TrackB_Exhaust",
+        "TrackC_Vacuum"
+      ]
+    },
+    "CUB17": {
+      "family": "B_Letter_PT100",
+      "n_cycles": 3248,
+      "caps": {
+        "has_vacuum": true,
+        "has_valve": false,
+        "has_dm": true
+      },
+      "has_recipe_id": false,
+      "is_high_freq_temp": true,
+      "n_regimes": 13,
+      "active_tracks": [
+        "TrackA_PreExh",
+        "TrackB_Exhaust",
+        "TrackC_Vacuum"
+      ]
+    },
+    "CUH23": {
+      "family": "B_Letter_PT100",
+      "n_cycles": 2503,
+      "caps": {
+        "has_vacuum": true,
+        "has_valve": false,
+        "has_dm": true
+      },
+      "has_recipe_id": false,
+      "is_high_freq_temp": true,
+      "n_regimes": 11,
+      "active_tracks": [
+        "TrackA_PreExh",
+        "TrackB_Exhaust",
+        "TrackC_Vacuum"
+      ]
+    },
+    "CUG02": {
+      "family": "C_Letter_1sLBDS",
+      "n_cycles": 3360,
+      "caps": {
+        "has_vacuum": true,
+        "has_valve": false,
+        "has_dm": false
+      },
+      "has_recipe_id": false,
+      "is_high_freq_temp": true,
+      "n_regimes": 7,
+      "active_tracks": [
+        "TrackA_PreExh",
+        "TrackB_Exhaust",
+        "TrackC_Vacuum"
+      ]
+    }
+  }
+}
